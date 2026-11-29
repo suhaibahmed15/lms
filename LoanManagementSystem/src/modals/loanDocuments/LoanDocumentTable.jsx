@@ -51,9 +51,9 @@ export default function LoanDocumentTable({
     onRefresh
 }) {
     return (
-        <div className="overflow-hidden rounded-3xl border border-pink-200/80 bg-white shadow-xl shadow-pink-500/5">
+        <div className="overflow-hidden rounded-3xl border border-sky-200/80 bg-white shadow-xl shadow-sky-500/5">
 
-            <div className="flex flex-col justify-between gap-4 border-b border-pink-100 p-5 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 border-b border-sky-100 p-5 sm:flex-row sm:items-center">
                 <div>
                     <h2 className="text-lg font-bold text-zinc-900">
                         Loan Documents
@@ -71,7 +71,7 @@ export default function LoanDocumentTable({
                         type="button"
                         onClick={onRefresh}
                         disabled={!selectedApplication || loading}
-                        className="flex items-center gap-2 rounded-xl border border-pink-100 px-4 py-2.5 text-sm text-zinc-700 hover:bg-pink-50/40 disabled:opacity-40"
+                        className="flex items-center gap-2 rounded-xl border border-sky-100 px-4 py-2.5 text-sm text-zinc-700 hover:bg-sky-50/40 disabled:opacity-40"
                     >
                         <RefreshCw size={16} />
                         Refresh
@@ -82,7 +82,7 @@ export default function LoanDocumentTable({
                             type="button"
                             onClick={onUpload}
                             disabled={!selectedApplication}
-                            className="rounded-xl bg-pink-600 px-4 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-pink-500 disabled:opacity-40"
+                            className="rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-sky-500 disabled:opacity-40"
                         >
                             Upload Document
                         </button>
@@ -123,7 +123,7 @@ export default function LoanDocumentTable({
             ) : (
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[900px] text-left">
-                        <thead className="bg-pink-50/40">
+                        <thead className="bg-sky-50/40">
                             <tr className="text-xs uppercase tracking-wider text-zinc-500">
                                 <th className="px-5 py-4">Document</th>
                                 <th className="px-5 py-4">Type</th>
@@ -135,7 +135,7 @@ export default function LoanDocumentTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-pink-50">
+                        <tbody className="divide-y divide-sky-50">
                             {documents.map((document) => {
                                 const isPending =
                                     document.statusKey?.toUpperCase() === "DOCUMENT_PENDING";
@@ -148,13 +148,13 @@ export default function LoanDocumentTable({
                                 return (
                                     <tr
                                         key={document.id}
-                                        className="text-sm transition hover:bg-pink-50/30"
+                                        className="text-sm transition hover:bg-sky-50/30"
                                     >
                                         <td className="px-5 py-4">
                                             <div className="flex max-w-[220px] items-center gap-3">
                                                 <FileText
                                                     size={20}
-                                                    className="shrink-0 text-pink-400"
+                                                    className="shrink-0 text-sky-400"
                                                 />
 
                                                 <span className="truncate font-medium text-zinc-900">
@@ -197,7 +197,7 @@ export default function LoanDocumentTable({
                                                     type="button"
                                                     onClick={() => onDownload(document)}
                                                     title="Download document"
-                                                    className="rounded-lg border border-pink-100 p-2 text-zinc-700 hover:border-pink-500/40 hover:text-pink-400"
+                                                    className="rounded-lg border border-sky-100 p-2 text-zinc-700 hover:border-sky-500/40 hover:text-sky-400"
                                                 >
                                                     <Download size={16} />
                                                 </button>

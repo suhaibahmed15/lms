@@ -62,9 +62,9 @@ function Dashboard() {
     const totalApps = dashboardData?.totalApplications || 0;
     const applicationStatusData = [
         { label: "Approved", value: dashboardData?.approvedApplications || 0, color: "#10b981" },
-        { label: "Under Review", value: dashboardData?.applicationsUnderReview || 0, color: "#ec4899" },
-        { label: "Docs Required", value: dashboardData?.applicationsAwaitingDocuments || 0, color: "#f472b6" },
-        { label: "Pending", value: dashboardData?.pendingApplications || 0, color: "#db2777" },
+        { label: "Under Review", value: dashboardData?.applicationsUnderReview || 0, color: "#0ea5e9" },
+        { label: "Docs Required", value: dashboardData?.applicationsAwaitingDocuments || 0, color: "#38bdf8" },
+        { label: "Pending", value: dashboardData?.pendingApplications || 0, color: "#0284c7" },
         { label: "Rejected", value: dashboardData?.rejectedApplications || 0, color: "#e11d48" }
     ];
 
@@ -87,7 +87,7 @@ function Dashboard() {
                             <h1 className="text-2xl font-black tracking-tight text-zinc-900">
                                 Executive Overview
                             </h1>
-                            <span className="inline-flex rounded-full border border-pink-200 bg-pink-100/70 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-pink-700">
+                            <span className="inline-flex rounded-full border border-sky-200 bg-sky-100/70 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-sky-700">
                                 {roleKey || "Authorized"}
                             </span>
                         </div>
@@ -101,7 +101,7 @@ function Dashboard() {
                             type="button"
                             onClick={fetchDashboard}
                             disabled={loading}
-                            className="rounded-xl border border-pink-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 shadow-sm transition hover:bg-pink-50 hover:text-pink-600"
+                            className="rounded-xl border border-sky-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 shadow-sm transition hover:bg-sky-50 hover:text-sky-600"
                         >
                             Refresh Metrics
                         </button>
@@ -116,7 +116,7 @@ function Dashboard() {
                         <button
                             type="button"
                             onClick={fetchDashboard}
-                            className="mt-3 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-pink-500/25 transition hover:opacity-95"
+                            className="mt-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:opacity-95"
                         >
                             Try Again
                         </button>
@@ -126,10 +126,10 @@ function Dashboard() {
                         {/* 1. Primary Capital KPI Cards */}
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {/* Total Disbursed */}
-                            <div className="relative overflow-hidden rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5 transition hover:border-pink-300">
+                            <div className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5 transition hover:border-sky-300">
                                 <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
                                     <span>Total Capital Disbursed</span>
-                                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-600">
+                                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600">
                                         <Landmark size={18} />
                                     </div>
                                 </div>
@@ -142,14 +142,14 @@ function Dashboard() {
                             </div>
 
                             {/* Total Outstanding */}
-                            <div className="relative overflow-hidden rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5 transition hover:border-pink-300">
+                            <div className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5 transition hover:border-sky-300">
                                 <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
                                     <span>Outstanding Portfolio</span>
-                                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600">
+                                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700">
                                         <Wallet size={18} />
                                     </div>
                                 </div>
-                                <h3 className="mt-3 text-2xl font-black text-rose-600 font-mono">
+                                <h3 className="mt-3 text-2xl font-black text-sky-700 font-mono">
                                     PKR {formatAmount(outstanding)}
                                 </h3>
                                 <p className="mt-1 text-xs text-zinc-500">
@@ -158,7 +158,7 @@ function Dashboard() {
                             </div>
 
                             {/* Total Collected */}
-                            <div className="relative overflow-hidden rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5 transition hover:border-pink-300">
+                            <div className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5 transition hover:border-sky-300">
                                 <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
                                     <span>Repayment Collections</span>
                                     <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600">
@@ -174,14 +174,14 @@ function Dashboard() {
                             </div>
 
                             {/* Applications Flow */}
-                            <div className="relative overflow-hidden rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5 transition hover:border-pink-300">
+                            <div className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5 transition hover:border-sky-300">
                                 <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
                                     <span>Active Pipeline Cases</span>
-                                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-600">
+                                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600">
                                         <FileText size={18} />
                                     </div>
                                 </div>
-                                <h3 className="mt-3 text-2xl font-black text-pink-600 font-mono">
+                                <h3 className="mt-3 text-2xl font-black text-sky-600 font-mono">
                                     {totalApps}
                                 </h3>
                                 <p className="mt-1 text-xs text-zinc-500">
@@ -201,18 +201,18 @@ function Dashboard() {
                         {/* 3. Interactive Charts Grid */}
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             {/* Chart A: Application Status Donut */}
-                            <div className="rounded-3xl border border-pink-200/80 bg-white p-6 shadow-lg shadow-pink-500/5">
-                                <div className="flex items-center justify-between border-b border-pink-100 pb-4 mb-4">
+                            <div className="rounded-3xl border border-sky-200/80 bg-white p-6 shadow-lg shadow-sky-500/5">
+                                <div className="flex items-center justify-between border-b border-sky-100 pb-4 mb-4">
                                     <div>
                                         <h3 className="text-base font-bold text-zinc-900 flex items-center gap-2">
-                                            <PieChart size={18} className="text-pink-600" />
+                                            <PieChart size={18} className="text-sky-600" />
                                             Application Lifecycle Distribution
                                         </h3>
                                         <p className="text-xs text-zinc-500 mt-0.5">
                                             Proportional breakdown of submitted applications by stage.
                                         </p>
                                     </div>
-                                    <span className="text-xs font-mono font-bold text-zinc-700 bg-pink-50 border border-pink-100 px-2.5 py-1 rounded-lg">
+                                    <span className="text-xs font-mono font-bold text-zinc-700 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg">
                                         {totalApps} Total
                                     </span>
                                 </div>
@@ -224,18 +224,18 @@ function Dashboard() {
                             </div>
 
                             {/* Chart B: Capital Flow Multi-Bar */}
-                            <div className="rounded-3xl border border-pink-200/80 bg-white p-6 shadow-lg shadow-pink-500/5">
-                                <div className="flex items-center justify-between border-b border-pink-100 pb-4 mb-4">
+                            <div className="rounded-3xl border border-sky-200/80 bg-white p-6 shadow-lg shadow-sky-500/5">
+                                <div className="flex items-center justify-between border-b border-sky-100 pb-4 mb-4">
                                     <div>
                                         <h3 className="text-base font-bold text-zinc-900 flex items-center gap-2">
-                                            <Activity size={18} className="text-pink-600" />
+                                            <Activity size={18} className="text-sky-600" />
                                             Capital Portfolio Dynamics
                                         </h3>
                                         <p className="text-xs text-zinc-500 mt-0.5">
                                             Disbursed loans vs outstanding risk vs collected revenue.
                                         </p>
                                     </div>
-                                    <span className="text-xs font-mono font-bold text-pink-700 bg-pink-100/70 border border-pink-200 px-2.5 py-1 rounded-lg">
+                                    <span className="text-xs font-mono font-bold text-sky-700 bg-sky-100/70 border border-sky-200 px-2.5 py-1 rounded-lg">
                                         {recoveryRate.toFixed(1)}% Recovered
                                     </span>
                                 </div>
@@ -254,17 +254,17 @@ function Dashboard() {
                         )}
 
                         {/* 5. Quick Navigation Action Hub */}
-                        <div className="rounded-3xl border border-pink-200/80 bg-white p-6 shadow-lg shadow-pink-500/5 space-y-4">
+                        <div className="rounded-3xl border border-sky-200/80 bg-white p-6 shadow-lg shadow-sky-500/5 space-y-4">
                             <h3 className="text-base font-bold text-zinc-900">
                                 Quick Management Navigation
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <Link
                                     to="/loans/applications"
-                                    className="group flex items-center justify-between p-4 rounded-2xl border border-pink-100 bg-pink-50/30 hover:bg-pink-50 hover:border-pink-300 transition shadow-sm"
+                                    className="group flex items-center justify-between p-4 rounded-2xl border border-sky-100 bg-sky-50/30 hover:bg-sky-50 hover:border-sky-300 transition shadow-sm"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <div className="p-2.5 rounded-xl bg-pink-100 text-pink-600 group-hover:scale-110 transition">
+                                        <div className="p-2.5 rounded-xl bg-sky-100 text-sky-600 group-hover:scale-110 transition">
                                             <FileText size={20} />
                                         </div>
                                         <div>
@@ -272,15 +272,15 @@ function Dashboard() {
                                             <p className="text-xs text-zinc-500">Review & approve cases</p>
                                         </div>
                                     </div>
-                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-pink-600 transition" />
+                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-sky-600 transition" />
                                 </Link>
 
                                 <Link
                                     to="/loans"
-                                    className="group flex items-center justify-between p-4 rounded-2xl border border-pink-100 bg-pink-50/30 hover:bg-pink-50 hover:border-pink-300 transition shadow-sm"
+                                    className="group flex items-center justify-between p-4 rounded-2xl border border-sky-100 bg-sky-50/30 hover:bg-sky-50 hover:border-sky-300 transition shadow-sm"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <div className="p-2.5 rounded-xl bg-pink-100 text-pink-600 group-hover:scale-110 transition">
+                                        <div className="p-2.5 rounded-xl bg-sky-100 text-sky-600 group-hover:scale-110 transition">
                                             <Landmark size={20} />
                                         </div>
                                         <div>
@@ -288,15 +288,15 @@ function Dashboard() {
                                             <p className="text-xs text-zinc-500">Schedule & balances</p>
                                         </div>
                                     </div>
-                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-pink-600 transition" />
+                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-sky-600 transition" />
                                 </Link>
 
                                 <Link
                                     to="/repayments"
-                                    className="group flex items-center justify-between p-4 rounded-2xl border border-pink-100 bg-pink-50/30 hover:bg-pink-50 hover:border-pink-300 transition shadow-sm"
+                                    className="group flex items-center justify-between p-4 rounded-2xl border border-sky-100 bg-sky-50/30 hover:bg-sky-50 hover:border-sky-300 transition shadow-sm"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <div className="p-2.5 rounded-xl bg-pink-100 text-pink-600 group-hover:scale-110 transition">
+                                        <div className="p-2.5 rounded-xl bg-sky-100 text-sky-600 group-hover:scale-110 transition">
                                             <CreditCard size={20} />
                                         </div>
                                         <div>
@@ -304,15 +304,15 @@ function Dashboard() {
                                             <p className="text-xs text-zinc-500">Verify client receipts</p>
                                         </div>
                                     </div>
-                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-pink-600 transition" />
+                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-sky-600 transition" />
                                 </Link>
 
                                 <Link
                                     to="/reports"
-                                    className="group flex items-center justify-between p-4 rounded-2xl border border-pink-100 bg-pink-50/30 hover:bg-pink-50 hover:border-pink-300 transition shadow-sm"
+                                    className="group flex items-center justify-between p-4 rounded-2xl border border-sky-100 bg-sky-50/30 hover:bg-sky-50 hover:border-sky-300 transition shadow-sm"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <div className="p-2.5 rounded-xl bg-pink-100 text-pink-600 group-hover:scale-110 transition">
+                                        <div className="p-2.5 rounded-xl bg-sky-100 text-sky-600 group-hover:scale-110 transition">
                                             <FileSpreadsheet size={20} />
                                         </div>
                                         <div>
@@ -320,7 +320,7 @@ function Dashboard() {
                                             <p className="text-xs text-zinc-500">CSV portfolio exports</p>
                                         </div>
                                     </div>
-                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-pink-600 transition" />
+                                    <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-sky-600 transition" />
                                 </Link>
                             </div>
                         </div>

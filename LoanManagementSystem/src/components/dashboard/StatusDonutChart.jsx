@@ -20,7 +20,7 @@ export default function StatusDonutChart({ data = [], total = 0 }) {
                         cy="100"
                         r={radius}
                         fill="transparent"
-                        stroke="#fce7f3"
+                        stroke="#e0f2fe"
                         strokeWidth={strokeWidth}
                     />
 
@@ -74,7 +74,7 @@ export default function StatusDonutChart({ data = [], total = 0 }) {
                             onMouseEnter={() => setHoveredIndex(idx)}
                             onMouseLeave={() => setHoveredIndex(null)}
                             className={`flex items-center justify-between p-2.5 rounded-2xl transition cursor-pointer ${
-                                isHovered ? "bg-pink-100/60" : "hover:bg-pink-50"
+                                isHovered ? "bg-sky-100/60" : "hover:bg-sky-50"
                             }`}
                         >
                             <div className="flex items-center gap-2.5">

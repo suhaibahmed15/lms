@@ -27,13 +27,13 @@ const getStatusStyle = (statusKey) => {
         case "APPLICATION_REJECTED":
             return "bg-red-50 text-red-600 border border-red-200";
         case "APPLICATION_SUBMITTED":
-            return "bg-pink-100/60 text-zinc-900 border border-pink-200";
+            return "bg-sky-100/60 text-zinc-900 border border-sky-200";
         case "APPLICATION_UNDER_REVIEW":
-            return "bg-pink-100/70 text-pink-700 border border-pink-500/20";
+            return "bg-sky-100/70 text-sky-700 border border-sky-500/20";
         case "APPLICATION_DOCUMENTS_REQUIRED":
-            return "bg-pink-100/70 text-pink-700 border border-pink-500/30";
+            return "bg-sky-100/70 text-sky-700 border border-sky-500/30";
         case "APPLICATION_DISBURSED":
-            return "bg-gradient-to-r from-pink-500/20 to-rose-500/20 text-pink-300 border border-pink-500/30";
+            return "bg-gradient-to-r from-sky-500/20 to-blue-500/20 text-sky-300 border border-sky-500/30";
         default:
             return "bg-zinc-500/10 text-zinc-500 border border-zinc-500/20";
     }
@@ -99,8 +99,8 @@ export default function LoanApplicationTable({
                 </div>
             )}
 
-            <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white">
-                <div className="flex flex-col gap-3 border-b border-pink-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white">
+                <div className="flex flex-col gap-3 border-b border-sky-100 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="relative w-full sm:max-w-sm">
                         <Search
                             size={17}
@@ -111,7 +111,7 @@ export default function LoanApplicationTable({
                             value={search}
                             onChange={(e) => onSearchChange(e.target.value)}
                             placeholder="Search by number or applicant..."
-                            className="w-full rounded-xl border border-pink-100 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-pink-500/70 focus:ring-2 focus:ring-pink-500/20"
+                            className="w-full rounded-xl border border-sky-100 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-sky-500/70 focus:ring-2 focus:ring-sky-500/20"
                         />
                     </div>
 
@@ -119,7 +119,7 @@ export default function LoanApplicationTable({
                         <select
                             value={pageSize}
                             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-                            className="rounded-xl border border-pink-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
+                            className="rounded-xl border border-sky-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
                         >
                             <option value={5}>5 per page</option>
                             <option value={10}>10 per page</option>
@@ -141,7 +141,7 @@ export default function LoanApplicationTable({
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-pink-100 bg-pink-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                            <tr className="border-b border-sky-100 bg-sky-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                                 <th className="px-5 py-4">Application #</th>
                                 <th className="px-5 py-4">Applicant</th>
                                 <th className="px-5 py-4">Loan Type</th>
@@ -154,7 +154,7 @@ export default function LoanApplicationTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-pink-50 text-sm">
+                        <tbody className="divide-y divide-sky-50 text-sm">
                             {loading ? (
                                 <tr>
                                     <td colSpan={9} className="py-12 text-center text-zinc-500">
@@ -199,7 +199,7 @@ export default function LoanApplicationTable({
                                     return (
                                         <tr
                                             key={application.id}
-                                            className="transition hover:bg-pink-50/30"
+                                            className="transition hover:bg-sky-50/30"
                                         >
                                             <td className="px-5 py-4">
                                                 <p className="font-semibold text-zinc-900">
@@ -241,7 +241,7 @@ export default function LoanApplicationTable({
                                                             Verified
                                                         </span>
                                                     ) : (application.guarantorCount || 0) > 0 ? (
-                                                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-pink-100/70 text-pink-700 border border-pink-500/20">
+                                                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-sky-100/70 text-sky-700 border border-sky-500/20">
                                                             Pending Verification
                                                         </span>
                                                     ) : (
@@ -253,7 +253,7 @@ export default function LoanApplicationTable({
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => onAddGuarantor(application)}
-                                                                    className="text-xs font-medium text-pink-400 hover:text-pink-300 underline cursor-pointer"
+                                                                    className="text-xs font-medium text-sky-400 hover:text-sky-300 underline cursor-pointer"
                                                                     title="Submit Guarantor for this application"
                                                                 >
                                                                     + Add
@@ -355,7 +355,7 @@ export default function LoanApplicationTable({
                     </table>
                 </div>
 
-                <div className="flex flex-col gap-3 border-t border-pink-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-t border-sky-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm text-zinc-500">
                         Total applications:{" "}
                         <span className="font-semibold text-zinc-900">

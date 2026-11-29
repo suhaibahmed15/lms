@@ -293,7 +293,7 @@ export default function LoanDocuments() {
         <MainLayout user={user}>
             <div className="space-y-6">
 
-                <div className="rounded-3xl border border-pink-200/80 bg-white p-5 shadow-xl shadow-pink-500/5">
+                <div className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-xl shadow-sky-500/5">
                     <h1 className="text-xl font-bold text-zinc-900">
                         Loan Documents
                     </h1>
@@ -315,7 +315,7 @@ export default function LoanDocuments() {
                                 setError("");
                                 setSuccess("");
                             }}
-                            className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:border-pink-500"
+                            className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:border-sky-500"
                         >
                             <option value="">
                                 Select an application

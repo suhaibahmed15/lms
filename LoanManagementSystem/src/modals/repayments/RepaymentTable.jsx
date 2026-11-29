@@ -97,14 +97,14 @@ export default function RepaymentTable({
 
             {/* Navigation Tabs */}
             {canVerify && (
-                <div className="flex gap-2 border-b border-pink-100 pb-3">
+                <div className="flex gap-2 border-b border-sky-100 pb-3">
                     <button
                         type="button"
                         onClick={() => onTabChange("all")}
                         className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                             activeTab === "all"
-                                ? "bg-pink-500 text-zinc-900"
-                                : "text-zinc-500 hover:bg-pink-50/40 hover:text-zinc-900"
+                                ? "bg-sky-500 text-zinc-900"
+                                : "text-zinc-500 hover:bg-sky-50/40 hover:text-zinc-900"
                         }`}
                     >
                         All Repayments
@@ -114,8 +114,8 @@ export default function RepaymentTable({
                         onClick={() => onTabChange("pending")}
                         className={`relative rounded-xl px-4 py-2 text-sm font-semibold transition ${
                             activeTab === "pending"
-                                ? "bg-pink-500 text-zinc-900"
-                                : "text-zinc-500 hover:bg-pink-50/40 hover:text-zinc-900"
+                                ? "bg-sky-500 text-zinc-900"
+                                : "text-zinc-500 hover:bg-sky-50/40 hover:text-zinc-900"
                         }`}
                     >
                         Pending Verification
@@ -128,9 +128,9 @@ export default function RepaymentTable({
                 </div>
             )}
 
-            <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white">
+            <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white">
                 {!isPendingTab && (
-                    <div className="flex flex-col gap-3 border-b border-pink-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 border-b border-sky-100 p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex flex-1 flex-col sm:flex-row gap-3">
                             <div className="relative w-full sm:max-w-sm">
                                 <Search
@@ -142,14 +142,14 @@ export default function RepaymentTable({
                                     value={search}
                                     onChange={(e) => onSearchChange(e.target.value)}
                                     placeholder="Search by ref # or borrower..."
-                                    className="w-full rounded-xl border border-pink-100 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-pink-500/70"
+                                    className="w-full rounded-xl border border-sky-100 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-sky-500/70"
                                 />
                             </div>
 
                             <select
                                 value={statusFilter}
                                 onChange={(e) => onStatusFilterChange(e.target.value)}
-                                className="rounded-xl border border-pink-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
+                                className="rounded-xl border border-sky-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
                             >
                                 <option value="">All Statuses</option>
                                 <option value="REPAYMENT_PENDING">Pending</option>
@@ -162,7 +162,7 @@ export default function RepaymentTable({
                             <select
                                 value={pageSize}
                                 onChange={(e) => onPageSizeChange(Number(e.target.value))}
-                                className="rounded-xl border border-pink-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
+                                className="rounded-xl border border-sky-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
                             >
                                 <option value={5}>5 per page</option>
                                 <option value={10}>10 per page</option>
@@ -175,7 +175,7 @@ export default function RepaymentTable({
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-pink-100 bg-pink-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                            <tr className="border-b border-sky-100 bg-sky-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                                 <th className="px-5 py-4">Reference #</th>
                                 <th className="px-5 py-4">Borrower</th>
                                 <th className="px-5 py-4">Amount (PKR)</th>
@@ -187,7 +187,7 @@ export default function RepaymentTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-pink-50 text-sm">
+                        <tbody className="divide-y divide-sky-50 text-sm">
                             {loading ? (
                                 <tr>
                                     <td colSpan={8} className="py-12 text-center text-zinc-500">
@@ -207,7 +207,7 @@ export default function RepaymentTable({
                                     return (
                                         <tr
                                             key={payment.id}
-                                            className="transition hover:bg-pink-50/30"
+                                            className="transition hover:bg-sky-50/30"
                                         >
                                             <td className="px-5 py-4 font-mono font-medium text-zinc-900">
                                                 {payment.paymentReference}
@@ -284,7 +284,7 @@ export default function RepaymentTable({
                 </div>
 
                 {!isPendingTab && (
-                    <div className="flex flex-col gap-3 border-t border-pink-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 border-t border-sky-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-sm text-zinc-500">
                             Total repayments:{" "}
                             <span className="font-semibold text-zinc-900">

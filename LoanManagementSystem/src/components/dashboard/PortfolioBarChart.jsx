@@ -10,8 +10,8 @@ export default function PortfolioBarChart({
     collected = 0
 }) {
     const values = [
-        { label: "Disbursed Capital", value: Number(disbursed) || 0, color: "from-pink-500 via-rose-500 to-pink-600", barBg: "bg-pink-500" },
-        { label: "Outstanding Balance", value: Number(outstanding) || 0, color: "from-rose-400 to-rose-600", barBg: "bg-rose-500" },
+        { label: "Disbursed Capital", value: Number(disbursed) || 0, color: "from-sky-500 via-blue-500 to-sky-600", barBg: "bg-sky-500" },
+        { label: "Outstanding Balance", value: Number(outstanding) || 0, color: "from-blue-400 to-blue-600", barBg: "bg-sky-500" },
         { label: "Collected Repayments", value: Number(collected) || 0, color: "from-emerald-400 to-emerald-600", barBg: "bg-emerald-500" }
     ];
 
@@ -32,7 +32,7 @@ export default function PortfolioBarChart({
                                 </span>
                             </div>
 
-                            <div className="h-4 w-full rounded-full bg-pink-100 overflow-hidden p-0.5 border border-pink-200">
+                            <div className="h-4 w-full rounded-full bg-sky-100 overflow-hidden p-0.5 border border-sky-200">
                                 <div
                                     className={`h-full rounded-full bg-gradient-to-r ${item.color} transition-all duration-700 ease-out`}
                                     style={{ width: `${Math.max(percentage, 2)}%` }}
@@ -43,7 +43,7 @@ export default function PortfolioBarChart({
                 })}
             </div>
 
-            <div className="pt-2 border-t border-pink-100 flex justify-between text-xs text-zinc-500 font-medium">
+            <div className="pt-2 border-t border-sky-100 flex justify-between text-xs text-zinc-500 font-medium">
                 <span>0 PKR</span>
                 <span>Peak: PKR {formatAmount(maxValue)}</span>
             </div>

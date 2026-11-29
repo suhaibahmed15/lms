@@ -14,8 +14,8 @@ export default function ConfirmDialog({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-pink-950/25 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md rounded-2xl border border-pink-200 bg-white p-6 shadow-2xl shadow-pink-500/10">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-sky-950/25 p-4 backdrop-blur-sm">
+            <div className="w-full max-w-md rounded-2xl border border-sky-200 bg-white p-6 shadow-2xl shadow-sky-500/10">
                 {/* Header */}
                 <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-500">

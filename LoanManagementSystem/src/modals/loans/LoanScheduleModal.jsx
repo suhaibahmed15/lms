@@ -22,7 +22,7 @@ const getScheduleStatusBadge = (statusKey) => {
     if (key.includes("OVERDUE") || key.includes("DEFAULT")) {
         return "bg-red-50 text-red-600 border border-red-200";
     }
-    return "bg-pink-50 text-pink-700 border border-pink-200";
+    return "bg-sky-50 text-sky-700 border border-sky-200";
 };
 
 export default function LoanScheduleModal({
@@ -100,9 +100,9 @@ export default function LoanScheduleModal({
                     </div>
                 )}
 
-                <div className="max-h-[60vh] overflow-y-auto overflow-x-auto rounded-xl border border-pink-100">
+                <div className="max-h-[60vh] overflow-y-auto overflow-x-auto rounded-xl border border-sky-100">
                     <table className="w-full text-left text-sm">
-                        <thead className="sticky top-0 bg-white text-xs uppercase tracking-wider text-zinc-500 border-b border-pink-100">
+                        <thead className="sticky top-0 bg-white text-xs uppercase tracking-wider text-zinc-500 border-b border-sky-100">
                             <tr>
                                 <th className="px-4 py-3">#</th>
                                 <th className="px-4 py-3">Due Date</th>
@@ -113,7 +113,7 @@ export default function LoanScheduleModal({
                                 <th className="px-4 py-3">Status</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-pink-50">
+                        <tbody className="divide-y divide-sky-50">
                             {loading ? (
                                 <tr>
                                     <td colSpan={7} className="py-8 text-center text-zinc-500">
@@ -141,7 +141,7 @@ export default function LoanScheduleModal({
                                     const total = item.totalDue ?? item.totalAmount ?? (principal + interest);
 
                                     return (
-                                        <tr key={item.id} className="transition hover:bg-pink-50/30">
+                                        <tr key={item.id} className="transition hover:bg-sky-50/30">
                                             <td className="px-4 py-3 font-medium text-zinc-900">
                                                 {item.installmentNumber}
                                             </td>
@@ -173,12 +173,12 @@ export default function LoanScheduleModal({
                     </table>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-pink-100">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-sky-100">
                     <Button
                         type="button"
                         variant="primary"
                         onClick={() => setShowPreview(true)}
-                        className="bg-pink-600 hover:bg-pink-500 text-zinc-900 flex items-center gap-2"
+                        className="bg-sky-600 hover:bg-sky-500 text-zinc-900 flex items-center gap-2"
                     >
                         <Eye size={16} />
                         View & Download Loan Agreement

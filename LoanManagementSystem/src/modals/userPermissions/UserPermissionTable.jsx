@@ -48,14 +48,14 @@ export default function UserPermissionTable({
             return <ArrowUpDown size={14} className="text-zinc-400" />;
         }
         return sortDirection === "asc" ? (
-            <ArrowUp size={14} className="text-pink-600" />
+            <ArrowUp size={14} className="text-sky-600" />
         ) : (
-            <ArrowDown size={14} className="text-pink-600" />
+            <ArrowDown size={14} className="text-sky-600" />
         );
     };
 
     const controlClass =
-        "rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-pink-500 focus:ring-4 focus:ring-pink-500/15";
+        "rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15";
 
     const startRecord = totalRecords === 0 ? 0 : (pageNumber - 1) * pageSize + 1;
     const endRecord = Math.min(pageNumber * pageSize, totalRecords);
@@ -96,12 +96,12 @@ export default function UserPermissionTable({
             {/* Metric Summary Cards */}
             {summary && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div className="rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5">
+                    <div className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5">
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                                 Total Assignments
                             </span>
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-600">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600">
                                 <KeyRound size={18} />
                             </div>
                         </div>
@@ -110,7 +110,7 @@ export default function UserPermissionTable({
                         </div>
                     </div>
 
-                    <div className="rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5">
+                    <div className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5">
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                                 Active Permissions
@@ -124,7 +124,7 @@ export default function UserPermissionTable({
                         </div>
                     </div>
 
-                    <div className="rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5">
+                    <div className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5">
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                                 Revoked Permissions
@@ -141,9 +141,9 @@ export default function UserPermissionTable({
             )}
 
             {/* Table Card */}
-            <div className="overflow-hidden rounded-3xl border border-pink-200/80 bg-white shadow-xl shadow-pink-500/5">
+            <div className="overflow-hidden rounded-3xl border border-sky-200/80 bg-white shadow-xl shadow-sky-500/5">
                 {/* Search & Filters */}
-                <div className="flex flex-col gap-3 border-b border-pink-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-b border-sky-100 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 className="text-base font-bold text-zinc-900">
                             Permission Assignments
@@ -234,13 +234,13 @@ export default function UserPermissionTable({
                 {/* Table */}
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-pink-100 bg-pink-50/70 text-xs uppercase tracking-wider text-pink-900 font-bold">
+                        <thead className="border-b border-sky-100 bg-sky-50/70 text-xs uppercase tracking-wider text-sky-900 font-bold">
                             <tr>
                                 <th className="px-5 py-4">
                                     <button
                                         type="button"
                                         onClick={() => onSort("userName")}
-                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-pink-600"
+                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-sky-600"
                                     >
                                         User {renderSortIcon("userName")}
                                     </button>
@@ -249,7 +249,7 @@ export default function UserPermissionTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("permissionName")}
-                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-pink-600"
+                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-sky-600"
                                     >
                                         Permission {renderSortIcon("permissionName")}
                                     </button>
@@ -258,7 +258,7 @@ export default function UserPermissionTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("assignedAt")}
-                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-pink-600"
+                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-sky-600"
                                     >
                                         Assigned At {renderSortIcon("assignedAt")}
                                     </button>
@@ -267,7 +267,7 @@ export default function UserPermissionTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("isRevoked")}
-                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-pink-600"
+                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-sky-600"
                                     >
                                         Status {renderSortIcon("isRevoked")}
                                     </button>
@@ -278,7 +278,7 @@ export default function UserPermissionTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-pink-50">
+                        <tbody className="divide-y divide-sky-50">
                             {loading ? (
                                 <tr>
                                     <td colSpan={canManage ? 5 : 4} className="px-5 py-10 text-center text-zinc-400">
@@ -295,7 +295,7 @@ export default function UserPermissionTable({
                                 assignments.map((item) => (
                                     <tr
                                         key={item.id}
-                                        className="transition hover:bg-pink-50/50"
+                                        className="transition hover:bg-sky-50/50"
                                     >
                                         <td className="px-5 py-4">
                                             <div className="font-semibold text-zinc-900">
@@ -310,7 +310,7 @@ export default function UserPermissionTable({
                                             <div className="font-semibold text-zinc-900">
                                                 {item.permissionName || `Permission #${item.permissionId}`}
                                             </div>
-                                            <div className="mt-0.5 font-mono text-xs text-pink-600">
+                                            <div className="mt-0.5 font-mono text-xs text-sky-600">
                                                 {item.permissionKey}
                                             </div>
                                         </td>
@@ -358,7 +358,7 @@ export default function UserPermissionTable({
                 </div>
 
                 {/* Pagination Footer */}
-                <div className="flex flex-col items-center justify-between gap-3 border-t border-pink-100 px-5 py-4 sm:flex-row">
+                <div className="flex flex-col items-center justify-between gap-3 border-t border-sky-100 px-5 py-4 sm:flex-row">
                     <p className="text-xs text-zinc-500 font-medium">
                         Showing {startRecord}–{endRecord} of {totalRecords} assignments
                     </p>

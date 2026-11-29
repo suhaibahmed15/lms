@@ -141,7 +141,7 @@ export default function PermissionModal({
                             name="isActive"
                             checked={formData.isActive}
                             onChange={handleChange}
-                            className="h-4 w-4 cursor-pointer accent-pink-500"
+                            className="h-4 w-4 cursor-pointer accent-sky-500"
                         />
                         <label
                             htmlFor="permIsActive"
@@ -152,7 +152,7 @@ export default function PermissionModal({
                     </div>
                 )}
 
-                <div className="flex justify-end gap-3 border-t border-pink-100 pt-5">
+                <div className="flex justify-end gap-3 border-t border-sky-100 pt-5">
                     <Button
                         variant="secondary"
                         onClick={onClose}

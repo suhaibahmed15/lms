@@ -29,13 +29,13 @@ const Select = forwardRef(function Select(
                     className="mb-1.5 block text-xs sm:text-sm font-medium text-zinc-700"
                 >
                     {label}
-                    {required && <span className="ml-1 text-pink-500">*</span>}
+                    {required && <span className="ml-1 text-sky-500">*</span>}
                 </label>
             )}
 
             <div className="relative w-full min-w-0">
                 {Icon && (
-                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-pink-500">
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sky-500">
                         {typeof Icon === "function" ? <Icon size={16} /> : Icon}
                     </div>
                 )}
@@ -49,12 +49,12 @@ const Select = forwardRef(function Select(
                     required={required}
                     disabled={disabled}
                     style={{ colorScheme: "light" }}
-                    className={`w-full max-w-full min-w-0 appearance-none truncate text-ellipsis rounded-xl border bg-white px-3.5 py-2.5 pr-10 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition duration-150 focus:border-pink-500 focus:bg-white focus:ring-4 focus:ring-pink-500/15 disabled:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60 ${
+                    className={`w-full max-w-full min-w-0 appearance-none truncate text-ellipsis rounded-xl border bg-white px-3.5 py-2.5 pr-10 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition duration-150 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/15 disabled:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60 ${
                         Icon ? "pl-10" : ""
                     } ${
                         error
                             ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                            : "border-zinc-200 hover:border-pink-300"
+                            : "border-zinc-200 hover:border-sky-300"
                     } ${selectClassName}`}
                     {...props}
                 >

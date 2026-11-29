@@ -44,7 +44,7 @@ export default function LoanDetailsModal({
                     </div>
                     <div>
                         <span className="text-xs text-zinc-500">Outstanding Balance</span>
-                        <p className="font-bold text-lg text-pink-400">PKR {formatAmount(loan.outstandingBalance)}</p>
+                        <p className="font-bold text-lg text-sky-400">PKR {formatAmount(loan.outstandingBalance)}</p>
                     </div>
                     <div>
                         <span className="text-xs text-zinc-500">Interest Rate</span>
@@ -70,7 +70,7 @@ export default function LoanDetailsModal({
                         variant="primary"
                         icon={FileText}
                         onClick={() => setIsAgreementOpen(true)}
-                        className="bg-pink-600 hover:bg-pink-500 text-zinc-900"
+                        className="bg-sky-600 hover:bg-sky-500 text-zinc-900"
                     >
                         View & Download Agreement
                     </Button>

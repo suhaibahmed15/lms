@@ -23,7 +23,7 @@ const FormInput = ({
 }) => {
     return (
         <div className="relative group">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-pink-600">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-sky-600">
                 {icon}
             </div>
 
@@ -35,7 +35,7 @@ const FormInput = ({
                 placeholder={placeholder}
                 required={required}
                 autoComplete={autoComplete}
-                className="h-12 w-full rounded-xl border border-zinc-200 bg-white pl-12 pr-12 text-sm text-zinc-900 outline-none transition-all duration-300 placeholder:text-zinc-400 hover:border-pink-300 focus:border-pink-500 focus:bg-white focus:ring-4 focus:ring-pink-500/15"
+                className="h-12 w-full rounded-xl border border-zinc-200 bg-white pl-12 pr-12 text-sm text-zinc-900 outline-none transition-all duration-300 placeholder:text-zinc-400 hover:border-sky-300 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/15"
             />
         </div>
     );
@@ -104,7 +104,7 @@ const LoginForm = ({ onSubmit, onSwitch }) => {
                     <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-pink-600"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-sky-600"
                     >
                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -116,7 +116,7 @@ const LoginForm = ({ onSubmit, onSwitch }) => {
                             type="checkbox"
                             checked={remember}
                             onChange={(e) => setRemember(e.target.checked)}
-                            className="rounded accent-pink-600"
+                            className="rounded accent-sky-600"
                         />
                         Remember me
                     </label>
@@ -125,18 +125,18 @@ const LoginForm = ({ onSubmit, onSwitch }) => {
                 <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 py-3 text-sm font-bold text-zinc-900 shadow-lg shadow-pink-500/25 transition hover:from-pink-600 hover:to-rose-600"
+                    className="w-full rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 py-3 text-sm font-bold text-zinc-900 shadow-lg shadow-sky-500/25 transition hover:from-sky-600 hover:to-blue-600"
                 >
                     {isSubmitting ? "Signing in..." : "Sign In"}
                 </button>
             </form>
 
-            <div className="mt-6 border-t border-pink-100 pt-4 text-center text-sm text-zinc-600">
+            <div className="mt-6 border-t border-sky-100 pt-4 text-center text-sm text-zinc-600">
                 Don't have an account?{" "}
                 <button
                     type="button"
                     onClick={onSwitch}
-                    className="font-bold text-pink-600 hover:text-pink-700"
+                    className="font-bold text-sky-600 hover:text-sky-700"
                 >
                     Sign Up
                 </button>

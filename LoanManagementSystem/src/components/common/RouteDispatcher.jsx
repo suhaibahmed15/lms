@@ -23,7 +23,7 @@ export default function RouteDispatcher() {
     const path = (location.pathname || "").toLowerCase().replace(/^\/+|\/+$/g, "");
 
     // Match by keywords in the route
-    if (path === "dashboard" || path === "") {
+    if (path === "dashboard") {
         return <Dashboard />;
     }
 

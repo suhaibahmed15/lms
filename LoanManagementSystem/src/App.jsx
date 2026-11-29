@@ -110,6 +110,12 @@ function AppRoutes() {
 
     return (
         <Routes>
+            {/* Public Website Landing Page - Default Root Route */}
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/home" element={<LandingPage />} />
+            <Route path="/landing" element={<LandingPage />} />
+
+            {/* Public Authentication Routes */}
             <Route
                 path="/login"
                 element={
@@ -135,6 +141,7 @@ function AppRoutes() {
                 }
             />
 
+            {/* Protected Management Routes */}
             <Route element={<ProtectedRoute authenticated={authenticated} />}>
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/roles" element={<Roles />} />
@@ -190,18 +197,14 @@ function AppRoutes() {
                 <Route path="/status" element={<Statuses />} />
                 <Route path="/workflow-statuses" element={<Statuses />} />
 
-                {/* Smart catch-all dispatcher for any database menu route */}
-                <Route path="*" element={<RouteDispatcher />} />
+                {/* Smart dispatcher for any database menu route when authenticated */}
+                <Route path="/portal/*" element={<RouteDispatcher />} />
             </Route>
 
-            <Route
-                path="/"
-                element={<LandingPage />}
-            />
-
+            {/* Unmatched routes redirect to website landing page */}
             <Route
                 path="*"
-                element={<Navigate to={authenticated ? "/dashboard" : "/login"} replace />}
+                element={<Navigate to="/" replace />}
             />
         </Routes>
     );
