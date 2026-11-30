@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import {
     Briefcase,
     Car,
@@ -119,15 +119,15 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
     const getProductIcon = (item) => {
         const text = `${item.name} ${item.code}`.toLowerCase();
         if (text.includes("auto") || text.includes("car") || text.includes("vehicle")) {
-            return <Car size={22} className="text-sky-600" />;
+            return <Car size={22} className="text-pink-600" />;
         }
         if (text.includes("biz") || text.includes("business") || text.includes("commercial")) {
-            return <Briefcase size={22} className="text-sky-600" />;
+            return <Briefcase size={22} className="text-pink-600" />;
         }
         if (text.includes("home") || text.includes("mortgage") || text.includes("property")) {
-            return <Home size={22} className="text-sky-500" />;
+            return <Home size={22} className="text-pink-500" />;
         }
-        return <User size={22} className="text-sky-600" />;
+        return <User size={22} className="text-pink-600" />;
     };
 
     const handleCalculateClick = (loanType) => {
@@ -141,16 +141,16 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
     };
 
     return (
-        <section id="loan-types" className="relative py-24 bg-white border-t border-sky-100 text-zinc-900">
+        <section id="loan-types" className="relative py-24 bg-white border-t border-pink-100 text-zinc-900">
             {/* Background accent light */}
-            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[900px] rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.12),transparent_70%)] blur-3xl" />
+            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[900px] rounded-full bg-[radial-gradient(circle_at_center,rgba(244,114,182,0.12),transparent_70%)] blur-3xl" />
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Header */}
                 <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-100/70 px-3.5 py-1 text-xs font-bold text-sky-700 shadow-sm">
-                        <Sparkles size={13} className="text-sky-600" />
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-100/70 px-3.5 py-1 text-xs font-bold text-pink-700 shadow-sm">
+                        <Sparkles size={13} className="text-pink-600" />
                         <span>Tailored Financing Facilities</span>
                     </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
@@ -166,21 +166,21 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                     {loanTypes.map((type) => (
                         <div
                             key={type.id}
-                            className="group relative flex flex-col justify-between rounded-3xl border border-sky-200/80 bg-white p-6 transition-all duration-300 hover:border-sky-400 hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1"
+                            className="group relative flex flex-col justify-between rounded-3xl border border-pink-200/80 bg-white p-6 transition-all duration-300 hover:border-pink-400 hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1"
                         >
                             <div>
                                 {/* Icon & Code Badge */}
                                 <div className="flex items-center justify-between mb-4">
-                                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-200 bg-sky-50/70 shadow-sm group-hover:border-sky-400 transition-colors">
+                                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-pink-200 bg-pink-50/70 shadow-sm group-hover:border-pink-400 transition-colors">
                                         {getProductIcon(type)}
                                     </div>
-                                    <span className="font-mono text-[11px] font-bold text-sky-700 bg-sky-100/70 px-2.5 py-1 rounded-lg border border-sky-200">
+                                    <span className="font-mono text-[11px] font-bold text-pink-700 bg-pink-100/70 px-2.5 py-1 rounded-lg border border-pink-200">
                                         {type.code || "LOAN"}
                                     </span>
                                 </div>
 
                                 {/* Name & Description */}
-                                <h3 className="text-lg font-bold text-zinc-900 group-hover:text-sky-600 transition-colors">
+                                <h3 className="text-lg font-bold text-zinc-900 group-hover:text-pink-600 transition-colors">
                                     {type.name}
                                 </h3>
                                 <p className="mt-2 text-xs text-zinc-600 line-clamp-3 leading-relaxed min-h-[48px]">
@@ -188,18 +188,18 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                                 </p>
 
                                 {/* Financial Key Metrics */}
-                                <div className="mt-5 space-y-2.5 rounded-2xl border border-sky-100 bg-sky-50/40 p-3.5 text-xs">
+                                <div className="mt-5 space-y-2.5 rounded-2xl border border-pink-100 bg-pink-50/40 p-3.5 text-xs">
                                     <div className="flex items-center justify-between">
                                         <span className="text-zinc-500 font-medium flex items-center gap-1.5">
-                                            <TrendingUp size={13} className="text-sky-600" />
+                                            <TrendingUp size={13} className="text-pink-600" />
                                             Interest Rate
                                         </span>
-                                        <span className="font-mono font-bold text-sky-600 text-sm">
+                                        <span className="font-mono font-bold text-pink-600 text-sm">
                                             {type.interestRate}% p.a.
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center justify-between border-t border-sky-100/80 pt-2">
+                                    <div className="flex items-center justify-between border-t border-pink-100/80 pt-2">
                                         <span className="text-zinc-500 font-medium flex items-center gap-1.5">
                                             <Coins size={13} className="text-zinc-500" />
                                             Sanction Limits
@@ -209,7 +209,7 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center justify-between border-t border-sky-100/80 pt-2">
+                                    <div className="flex items-center justify-between border-t border-pink-100/80 pt-2">
                                         <span className="text-zinc-500 font-medium flex items-center gap-1.5">
                                             <Calendar size={13} className="text-zinc-500" />
                                             Max Tenure
@@ -224,7 +224,7 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                                 <div className="mt-4 flex items-center justify-between">
                                     <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                                         type.requiresGuarantor
-                                            ? "bg-sky-100 text-sky-700 border border-sky-200"
+                                            ? "bg-pink-100 text-pink-700 border border-pink-200"
                                             : "bg-zinc-50 text-zinc-700 border border-zinc-200"
                                     }`}>
                                         {type.requiresGuarantor ? (
@@ -243,11 +243,11 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="mt-6 pt-4 border-t border-sky-100 space-y-2">
+                            <div className="mt-6 pt-4 border-t border-pink-100 space-y-2">
                                 <button
                                     type="button"
                                     onClick={() => onOpenApplyModal(type)}
-                                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 py-2.5 px-4 text-xs font-bold text-white shadow-md shadow-sky-500/25 hover:from-sky-600 hover:to-blue-600 transition-all cursor-pointer"
+                                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 py-2.5 px-4 text-xs font-bold text-white shadow-md shadow-pink-500/25 hover:from-pink-600 hover:to-rose-500 transition-all cursor-pointer"
                                 >
                                     <span>Apply Now</span>
                                     <ArrowRight size={14} />
@@ -256,9 +256,9 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                                 <button
                                     type="button"
                                     onClick={() => handleCalculateClick(type)}
-                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-200 bg-white py-2 px-3 text-xs font-semibold text-zinc-700 hover:bg-sky-50 hover:text-sky-600 transition-colors cursor-pointer shadow-sm"
+                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-pink-200 bg-white py-2 px-3 text-xs font-semibold text-zinc-700 hover:bg-pink-50 hover:text-pink-600 transition-colors cursor-pointer shadow-sm"
                                 >
-                                    <Calculator size={13} className="text-sky-600" />
+                                    <Calculator size={13} className="text-pink-600" />
                                     <span>Calculate Installment</span>
                                 </button>
                             </div>

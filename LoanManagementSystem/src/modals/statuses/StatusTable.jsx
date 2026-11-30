@@ -1,4 +1,4 @@
-import {
+﻿import {
     Plus,
     Search,
     RefreshCw,
@@ -63,13 +63,13 @@ export default function StatusTable({
                 </div>
             )}
 
-            <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white">
-                <div className="flex flex-col gap-3 border-b border-sky-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white">
+                <div className="flex flex-col gap-3 border-b border-pink-100 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="w-full sm:max-w-xs">
                         <select
                             value={categoryFilter}
                             onChange={(e) => onCategoryFilterChange(e.target.value)}
-                            className="w-full rounded-xl border border-sky-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
+                            className="w-full rounded-xl border border-pink-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
                         >
                             <option value="">All Categories</option>
                             <option value="Application">Application</option>
@@ -89,7 +89,7 @@ export default function StatusTable({
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-sky-100 bg-sky-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                            <tr className="border-b border-pink-100 bg-pink-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                                 <th className="px-5 py-4">Sort</th>
                                 <th className="px-5 py-4">Category</th>
                                 <th className="px-5 py-4">Status Name</th>
@@ -99,7 +99,7 @@ export default function StatusTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-sky-50 text-sm">
+                        <tbody className="divide-y divide-pink-50 text-sm">
                             {loading ? (
                                 <tr>
                                     <td colSpan={6} className="py-12 text-center text-zinc-500">
@@ -114,11 +114,11 @@ export default function StatusTable({
                                 </tr>
                             ) : (
                                 statuses.map((item) => (
-                                    <tr key={item.id} className="transition hover:bg-sky-50/30">
+                                    <tr key={item.id} className="transition hover:bg-pink-50/30">
                                         <td className="px-5 py-4 text-xs font-mono text-zinc-500">
                                             #{item.sortOrder || 1}
                                         </td>
-                                        <td className="px-5 py-4 font-medium text-sky-400">
+                                        <td className="px-5 py-4 font-medium text-pink-600">
                                             {item.category}
                                         </td>
                                         <td className="px-5 py-4 font-semibold text-zinc-900">

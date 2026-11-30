@@ -9,6 +9,7 @@ import FaqSection from "../components/landing/FaqSection";
 import ContactSection from "../components/landing/ContactSection";
 import LandingFooter from "../components/landing/LandingFooter";
 import ApplyLoanModal from "../components/landing/ApplyLoanModal";
+import FloatingAIChatbot from "../components/common/FloatingAIChatbot";
 import "../components/landing/LandingPage.css";
 
 export default function LandingPage() {
@@ -31,7 +32,7 @@ export default function LandingPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] text-zinc-900 flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+        <div className="min-h-screen bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] text-zinc-900 flex flex-col font-sans selection:bg-pink-500 selection:text-white">
             {/* Top Navigation */}
             <LandingNavbar onOpenApplyModal={() => handleOpenApplyModal()} />
 
@@ -74,6 +75,9 @@ export default function LandingPage() {
                 onClose={handleCloseApplyModal}
                 selectedLoanType={selectedLoanTypeForModal}
             />
+
+            {/* Public Floating AI Assistant */}
+            <FloatingAIChatbot />
         </div>
     );
 }

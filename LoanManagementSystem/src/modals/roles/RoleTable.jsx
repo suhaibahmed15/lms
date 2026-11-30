@@ -1,4 +1,4 @@
-import {
+﻿import {
     Plus,
     Search,
     Trash2,
@@ -45,14 +45,14 @@ export default function RoleTable({
             return <ArrowUpDown size={14} className="text-zinc-500" />;
         }
         return sortDirection === "asc" ? (
-            <ArrowUp size={14} className="text-sky-400" />
+            <ArrowUp size={14} className="text-pink-600" />
         ) : (
-            <ArrowDown size={14} className="text-sky-400" />
+            <ArrowDown size={14} className="text-pink-600" />
         );
     };
 
     const controlClass =
-        "rounded-xl border border-sky-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-sky-500/70 focus:bg-sky-100/60 focus:ring-4 focus:ring-sky-500/10";
+        "rounded-xl border border-pink-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-pink-500/70 focus:bg-pink-100/60 focus:ring-4 focus:ring-pink-500/10";
 
     const startRecord = totalRecords === 0 ? 0 : (pageNumber - 1) * pageSize + 1;
     const endRecord = Math.min(pageNumber * pageSize, totalRecords);
@@ -93,7 +93,7 @@ export default function RoleTable({
             {/* Summary Cards */}
             {summary && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-sky-100 bg-white p-5 shadow-xl shadow-sky-500/5">
+                    <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-xl shadow-pink-500/5">
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-zinc-500">Total Roles</p>
@@ -101,13 +101,13 @@ export default function RoleTable({
                                     {summary.total}
                                 </h2>
                             </div>
-                            <div className="rounded-xl border border-sky-500/25 bg-sky-500/15 p-3 text-sky-400">
+                            <div className="rounded-xl border border-pink-500/25 bg-pink-500/15 p-3 text-pink-600">
                                 <ShieldCheck size={24} />
                             </div>
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-sky-100 bg-white p-5 shadow-xl shadow-sky-500/5">
+                    <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-xl shadow-pink-500/5">
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-zinc-500">Active Roles</p>
@@ -124,9 +124,9 @@ export default function RoleTable({
             )}
 
             {/* Roles Table */}
-            <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-xl shadow-sky-500/5">
+            <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-xl shadow-pink-500/5">
                 {/* Table Header Controls */}
-                <div className="flex flex-col gap-3 border-b border-sky-100 p-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-3 border-b border-pink-100 p-5 lg:flex-row lg:items-center lg:justify-between">
                     <div>
                         <h2 className="font-semibold text-zinc-900">All Roles</h2>
                         <p className="mt-1 text-xs text-zinc-500">
@@ -185,13 +185,13 @@ export default function RoleTable({
                 {/* Table */}
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-sky-100 bg-sky-50/50 text-xs uppercase tracking-wider text-zinc-500">
+                        <thead className="border-b border-pink-100 bg-pink-50/50 text-xs uppercase tracking-wider text-zinc-500">
                             <tr>
                                 <th className="px-6 py-4">
                                     <button
                                         type="button"
                                         onClick={() => onSort("name")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Role {renderSortIcon("name")}
                                     </button>
@@ -201,7 +201,7 @@ export default function RoleTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("key")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Role Key {renderSortIcon("key")}
                                     </button>
@@ -213,7 +213,7 @@ export default function RoleTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("isActive")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Status {renderSortIcon("isActive")}
                                     </button>
@@ -223,7 +223,7 @@ export default function RoleTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-sky-50">
+                        <tbody className="divide-y divide-pink-50">
                             {loading ? (
                                 <tr>
                                     <td colSpan="5" className="px-6 py-12 text-center text-zinc-500">
@@ -240,11 +240,11 @@ export default function RoleTable({
                                 roles.map((role) => (
                                     <tr
                                         key={role.id}
-                                        className="transition hover:bg-sky-50/50"
+                                        className="transition hover:bg-pink-50/50"
                                     >
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/15 text-sky-400">
+                                                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-pink-500/25 bg-pink-500/15 text-pink-600">
                                                     <ShieldCheck size={19} />
                                                 </div>
                                                 <span className="font-semibold text-zinc-900">
@@ -254,7 +254,7 @@ export default function RoleTable({
                                         </td>
 
                                         <td className="px-6 py-4">
-                                            <span className="rounded-lg border border-sky-100 bg-sky-50/60 px-3 py-1 text-xs font-semibold text-sky-300">
+                                            <span className="rounded-lg border border-pink-100 bg-pink-50/60 px-3 py-1 text-xs font-semibold text-pink-700">
                                                 {role.key}
                                             </span>
                                         </td>
@@ -280,7 +280,7 @@ export default function RoleTable({
                                                     <button
                                                         type="button"
                                                         onClick={() => onEdit(role)}
-                                                        className="rounded-lg p-2 text-sky-400 transition hover:bg-sky-500/15 hover:text-sky-300"
+                                                        className="rounded-lg p-2 text-pink-600 transition hover:bg-pink-500/15 hover:text-pink-700"
                                                         title="Edit role"
                                                     >
                                                         <Pencil size={17} />
@@ -307,7 +307,7 @@ export default function RoleTable({
                 </div>
 
                 {/* Pagination Footer */}
-                <div className="flex flex-col items-center justify-between gap-3 border-t border-sky-100 px-6 py-4 sm:flex-row">
+                <div className="flex flex-col items-center justify-between gap-3 border-t border-pink-100 px-6 py-4 sm:flex-row">
                     <p className="text-xs text-zinc-500">
                         Showing {startRecord}–{endRecord} of {totalRecords} roles
                     </p>

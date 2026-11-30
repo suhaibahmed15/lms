@@ -37,7 +37,7 @@ export const generateLoanAgreementPdf = (loan, schedules = [], options = {}) => 
     const contentWidth = pageWidth - (margin * 2);
 
     const primaryColor = [18, 24, 38]; // Dark Charcoal/Navy
-    const accentColor = [2, 132, 199]; // Sky Blue Accent (#0284c7)
+    const accentColor = [219, 39, 119]; // Pink-600 Accent
     const textDark = [30, 41, 59];
     const textMuted = [100, 116, 139];
     const borderGray = [226, 232, 240];
@@ -179,17 +179,17 @@ export const generateLoanAgreementPdf = (loan, schedules = [], options = {}) => 
     // 4. Terms, Grace Period & Overdue Penalty Clause
     // -------------------------------------------------------------------------
     doc.setFillColor(240, 249, 255); // Subtle sky blue tint
-    doc.setDrawColor(56, 189, 248); // sky-400 border
+    doc.setDrawColor(56, 189, 248); // pink-400 border
     doc.roundedRect(margin, currentY, contentWidth, 54, 4, 4, "FD");
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
-    doc.setTextColor(3, 105, 161); // sky-700
+    doc.setTextColor(3, 105, 161); // pink-700
     doc.text("TERMS, REPAYMENT SCHEDULE & OVERDUE PENALTY CLAUSE", margin + 10, currentY + 14);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
-    doc.setTextColor(12, 74, 110); // sky-900
+    doc.setTextColor(12, 74, 110); // pink-900
     doc.text(
         "1. Installments must be paid on or before the designated Due Date. A standard grace period of 7 calendar days is granted.\n" +
         "2. If payment is delayed beyond 7 days, an overdue surcharge penalty of 2.0% per month shall accrue on the delinquent amount.\n" +
@@ -328,7 +328,7 @@ export const generateLoanAgreementPdf = (loan, schedules = [], options = {}) => 
     doc.text("LMS CAPITAL FINANCING", stampX + (sigColWidth / 2), finalY + 30, { align: "center" });
     doc.text("CREDIT SANCTION DIVISION", stampX + (sigColWidth / 2), finalY + 40, { align: "center" });
     doc.setFont("helvetica", "bold");
-    doc.setTextColor(16, 149, 193);
+    doc.setTextColor(219, 39, 119);
     doc.text("DIGITALLY SIGNED & VERIFIED", stampX + (sigColWidth / 2), finalY + 54, { align: "center" });
 
     // 3. Authorized Loan Officer Signature (Right)
@@ -339,21 +339,24 @@ export const generateLoanAgreementPdf = (loan, schedules = [], options = {}) => 
     doc.text("LOAN OFFICER SANCTION", offX, finalY);
 
     // Calligraphic style simulated for officer signature
+    const signingOfficer = options.officerName || loan?.assignedOfficerName || loan?.officerName || loan?.assignedToUserName || "Ayesha Fatima";
+    const officerDesignation = options.officerTitle || "Authorized Loan Officer";
+
     doc.setFont("times", "bolditalic");
     doc.setFontSize(13);
-    doc.setTextColor(30, 58, 138); // Deep Navy Ink
-    doc.text(options.officerName || "Muhammad Ovais", offX + 10, finalY + 32);
+    doc.setTextColor(219, 39, 119); // Pink Theme Signature Ink
+    doc.text(signingOfficer, offX + 10, finalY + 32);
 
-    doc.setDrawColor(148, 163, 184);
+    doc.setDrawColor(244, 114, 182);
     doc.line(offX, finalY + 44, offX + sigColWidth, finalY + 44);
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
     doc.setTextColor(...textDark);
-    doc.text(options.officerName || "Muhammad Ovais", offX, finalY + 56);
+    doc.text(signingOfficer, offX, finalY + 56);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7);
-    doc.text("Senior Loan & Credit Officer (Branch Credit Head)", offX, finalY + 66);
+    doc.text(officerDesignation, offX, finalY + 66);
 
     // Trigger download
     const fileName = `Loan_Agreement_${loan?.loanNumber || "LMS"}.pdf`;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 
 export default function StatusDonutChart({ data = [], total = 0 }) {
     const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -74,7 +74,7 @@ export default function StatusDonutChart({ data = [], total = 0 }) {
                             onMouseEnter={() => setHoveredIndex(idx)}
                             onMouseLeave={() => setHoveredIndex(null)}
                             className={`flex items-center justify-between p-2.5 rounded-2xl transition cursor-pointer ${
-                                isHovered ? "bg-sky-100/60" : "hover:bg-sky-50"
+                                isHovered ? "bg-pink-100/60" : "hover:bg-pink-50"
                             }`}
                         >
                             <div className="flex items-center gap-2.5">

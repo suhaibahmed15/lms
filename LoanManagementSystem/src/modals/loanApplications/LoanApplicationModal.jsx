@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Modal, Button, Input, Select, Textarea, Form } from "../../components/common";
 import { UserCheck, ShieldAlert, Sparkles } from "lucide-react";
 
@@ -161,7 +161,7 @@ export default function LoanApplicationModal({
                                     </span>
                                     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${
                                         selectedLoanType.requiresGuarantor
-                                            ? "bg-sky-100/70 text-sky-700 border border-sky-500/20"
+                                            ? "bg-pink-100/70 text-pink-700 border border-pink-500/20"
                                             : "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                     }`}>
                                         {selectedLoanType.requiresGuarantor ? "Guarantor Mandatory" : "No Guarantor Needed"}
@@ -175,7 +175,7 @@ export default function LoanApplicationModal({
                                         Term: <strong className="text-zinc-900 block">{selectedLoanType.minTermMonths} - {selectedLoanType.maxTermMonths} mos</strong>
                                     </p>
                                     <p>
-                                        Interest Rate: <strong className="text-sky-400 block">{selectedLoanType.interestRate}% Fixed APR</strong>
+                                        Interest Rate: <strong className="text-pink-600 block">{selectedLoanType.interestRate}% Fixed APR</strong>
                                     </p>
                                 </div>
                             </div>
@@ -220,14 +220,14 @@ export default function LoanApplicationModal({
 
                         {/* Guarantor Section when Loan Product requires one */}
                         {requiresGuarantor && (
-                            <div className="rounded-xl border border-sky-500/30 bg-sky-500/[0.04] p-4.5 space-y-4">
-                                <div className="flex items-start gap-2.5 text-sky-300 border-b border-sky-500/20 pb-3">
-                                    <ShieldAlert size={18} className="mt-0.5 shrink-0 text-sky-400" />
+                            <div className="rounded-xl border border-pink-500/30 bg-pink-500/[0.04] p-4.5 space-y-4">
+                                <div className="flex items-start gap-2.5 text-pink-700 border-b border-pink-500/20 pb-3">
+                                    <ShieldAlert size={18} className="mt-0.5 shrink-0 text-pink-600" />
                                     <div>
                                         <h4 className="font-semibold text-sm text-zinc-900">
                                             Guarantor Particulars Required
                                         </h4>
-                                        <p className="text-xs text-sky-200/80 mt-0.5">
+                                        <p className="text-xs text-pink-200/80 mt-0.5">
                                             This loan scheme requires a verified guarantor. Please provide your guarantor's details below to ensure seamless underwriting approval.
                                         </p>
                                     </div>
@@ -332,7 +332,7 @@ export default function LoanApplicationModal({
                         type="submit"
                         loading={loading}
                         loadingText="Submitting..."
-                        className="bg-sky-600 hover:bg-sky-500 text-zinc-900 shadow-lg shadow-sky-600/20"
+                        className="bg-pink-600 hover:bg-pink-500 text-zinc-900 shadow-lg shadow-pink-600/20"
                     >
                         {mode === "create" ? "Submit Application" : "Submit Review"}
                     </Button>

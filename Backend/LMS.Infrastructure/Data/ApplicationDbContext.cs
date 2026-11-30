@@ -37,12 +37,11 @@ public class ApplicationDbContext : DbContext
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<UserPermission> UserPermissions => Set<UserPermission>();
     public DbSet<UserMenu> UserMenus => Set<UserMenu>();
-    public DbSet<AIPrompt> AIPrompts => Set<AIPrompt>();
-
     public DbSet<LoanApplicationAssignment> LoanApplicationAssignments
     => Set<LoanApplicationAssignment>();
 
-    public DbSet<AIAnalysisResult> AIAnalysisResults => Set<AIAnalysisResult>();
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+    public DbSet<KnowledgeDocument> KnowledgeDocuments => Set<KnowledgeDocument>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

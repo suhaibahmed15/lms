@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Modal, Button } from "../../components/common";
 import { getLoanRepayments } from "../../services/loanService";
 
@@ -67,9 +67,9 @@ export default function LoanRepaymentsModal({
                     </div>
                 )}
 
-                <div className="max-h-[60vh] overflow-y-auto overflow-x-auto rounded-xl border border-sky-100">
+                <div className="max-h-[60vh] overflow-y-auto overflow-x-auto rounded-xl border border-pink-100">
                     <table className="w-full text-left text-sm">
-                        <thead className="sticky top-0 bg-white text-xs uppercase tracking-wider text-zinc-500 border-b border-sky-100">
+                        <thead className="sticky top-0 bg-white text-xs uppercase tracking-wider text-zinc-500 border-b border-pink-100">
                             <tr>
                                 <th className="px-4 py-3">Reference #</th>
                                 <th className="px-4 py-3">Amount (PKR)</th>
@@ -79,7 +79,7 @@ export default function LoanRepaymentsModal({
                                 <th className="px-4 py-3">Remarks</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-sky-50">
+                        <tbody className="divide-y divide-pink-50">
                             {loading ? (
                                 <tr>
                                     <td colSpan={6} className="py-8 text-center text-zinc-500">
@@ -94,7 +94,7 @@ export default function LoanRepaymentsModal({
                                 </tr>
                             ) : (
                                 repayments.map((item) => (
-                                    <tr key={item.id} className="transition hover:bg-sky-50/30">
+                                    <tr key={item.id} className="transition hover:bg-pink-50/30">
                                         <td className="px-4 py-3 font-mono font-medium text-zinc-900">
                                             {item.paymentReference || "—"}
                                         </td>
@@ -122,7 +122,7 @@ export default function LoanRepaymentsModal({
                     </table>
                 </div>
 
-                <div className="flex justify-end pt-4 border-t border-sky-100">
+                <div className="flex justify-end pt-4 border-t border-pink-100">
                     <Button variant="secondary" onClick={onClose}>
                         Close
                     </Button>

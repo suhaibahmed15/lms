@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Modal, Input, Select, Button } from "../../components/common";
 
 export default function UserModal({
@@ -155,7 +155,7 @@ export default function UserModal({
                     required
                 />
 
-                <div className="flex justify-end gap-3 border-t border-sky-100 pt-5">
+                <div className="flex justify-end gap-3 border-t border-pink-100 pt-5">
                     <Button
                         variant="secondary"
                         onClick={onClose}

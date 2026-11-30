@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
     ShieldCheck,
@@ -65,8 +65,8 @@ export default function LandingNavbar({ onOpenApplyModal }) {
         <header
             className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
                 scrolled
-                    ? "bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-md shadow-sky-500/5 py-3.5"
-                    : "bg-white/70 backdrop-blur-sm border-b border-sky-100/60 py-5"
+                    ? "bg-white/90 backdrop-blur-md border-b border-pink-100 shadow-md shadow-pink-500/5 py-3.5"
+                    : "bg-white/70 backdrop-blur-sm border-b border-pink-100/60 py-5"
             }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -91,7 +91,7 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                                 key={link.label}
                                 href={link.href}
                                 onClick={(e) => handleNavClick(e, link.href)}
-                                className="px-3 py-1.5 text-xs font-semibold text-zinc-600 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition-all"
+                                className="px-3 py-1.5 text-xs font-semibold text-zinc-600 hover:text-pink-600 hover:bg-pink-50 rounded-lg transition-all"
                             >
                                 {link.label}
                             </a>
@@ -104,14 +104,14 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                             <>
                                 <Link
                                     to="/dashboard"
-                                    className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50/60 px-4 py-2 text-xs font-semibold text-sky-700 hover:bg-sky-100 transition-all shadow-sm"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-50/60 px-4 py-2 text-xs font-semibold text-pink-700 hover:bg-pink-100 transition-all shadow-sm"
                                 >
-                                    <LayoutDashboard size={14} className="text-sky-600" />
+                                    <LayoutDashboard size={14} className="text-pink-600" />
                                     <span>Portal Dashboard</span>
                                 </Link>
                                 <button
                                     onClick={() => onOpenApplyModal()}
-                                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-sky-500/25 hover:from-sky-600 hover:to-blue-600 transition-all cursor-pointer"
+                                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/25 hover:from-pink-600 hover:to-rose-500 transition-all cursor-pointer"
                                 >
                                     <span>Apply Now</span>
                                     <ArrowRight size={14} />
@@ -121,14 +121,14 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                             <>
                                 <Link
                                     to="/login"
-                                    className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-sky-300 hover:text-sky-600 hover:bg-sky-50/60 transition-all shadow-sm"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-pink-300 hover:text-pink-600 hover:bg-pink-50/60 transition-all shadow-sm"
                                 >
-                                    <LogIn size={14} className="text-sky-500" />
+                                    <LogIn size={14} className="text-pink-500" />
                                     <span>Login</span>
                                 </Link>
                                 <button
                                     onClick={() => onOpenApplyModal()}
-                                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 px-4.5 py-2 text-xs font-bold text-white shadow-md shadow-sky-500/25 hover:from-sky-600 hover:to-blue-600 hover:shadow-sky-500/40 transition-all cursor-pointer"
+                                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/25 hover:from-pink-600 hover:to-rose-500 hover:shadow-pink-500/40 transition-all cursor-pointer"
                                 >
                                     <span>Apply Now</span>
                                     <ArrowRight size={14} />
@@ -141,13 +141,13 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                     <div className="flex md:hidden items-center gap-2">
                         <button
                             onClick={() => onOpenApplyModal()}
-                            className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
+                            className="rounded-lg bg-pink-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
                         >
                             Apply
                         </button>
                         <button
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                            className="rounded-lg border border-sky-200 bg-white p-2 text-zinc-700 hover:text-sky-600 focus:outline-none"
+                            className="rounded-lg border border-pink-200 bg-white p-2 text-zinc-700 hover:text-pink-600 focus:outline-none"
                             aria-label="Toggle navigation menu"
                         >
                             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -158,28 +158,28 @@ export default function LandingNavbar({ onOpenApplyModal }) {
 
             {/* Mobile Drawer */}
             {mobileMenuOpen && (
-                <div className="md:hidden border-b border-sky-100 bg-white/95 backdrop-blur-xl animate-in slide-in-from-top-4 duration-200 shadow-xl">
+                <div className="md:hidden border-b border-pink-100 bg-white/95 backdrop-blur-xl animate-in slide-in-from-top-4 duration-200 shadow-xl">
                     <div className="px-4 pt-3 pb-6 space-y-2">
                         {navLinks.map((link) => (
                             <a
                                 key={link.label}
                                 href={link.href}
                                 onClick={(e) => handleNavClick(e, link.href)}
-                                className="block rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-sky-50 hover:text-sky-600 transition-colors"
+                                className="block rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-pink-50 hover:text-pink-600 transition-colors"
                             >
                                 {link.label}
                             </a>
                         ))}
 
-                        <div className="pt-4 mt-2 border-t border-sky-100 space-y-2.5">
+                        <div className="pt-4 mt-2 border-t border-pink-100 space-y-2.5">
                             {isLoggedIn ? (
                                 <>
                                     <Link
                                         to="/dashboard"
                                         onClick={() => setMobileMenuOpen(false)}
-                                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-sky-50/60 px-4 py-2.5 text-sm font-semibold text-sky-700 shadow-sm"
+                                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-pink-200 bg-pink-50/60 px-4 py-2.5 text-sm font-semibold text-pink-700 shadow-sm"
                                     >
-                                        <LayoutDashboard size={16} className="text-sky-600" />
+                                        <LayoutDashboard size={16} className="text-pink-600" />
                                         <span>Portal Dashboard</span>
                                     </Link>
                                     <button
@@ -187,7 +187,7 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                                             setMobileMenuOpen(false);
                                             onOpenApplyModal();
                                         }}
-                                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-sky-500/25"
+                                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-pink-500/25"
                                     >
                                         <span>Apply for Loan</span>
                                         <ArrowRight size={16} />
@@ -198,9 +198,9 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                                     <Link
                                         to="/login"
                                         onClick={() => setMobileMenuOpen(false)}
-                                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 shadow-sm"
+                                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-pink-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 shadow-sm"
                                     >
-                                        <LogIn size={16} className="text-sky-500" />
+                                        <LogIn size={16} className="text-pink-500" />
                                         <span>Login to Account</span>
                                     </Link>
                                     <button
@@ -208,7 +208,7 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                                             setMobileMenuOpen(false);
                                             onOpenApplyModal();
                                         }}
-                                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-sky-500/25"
+                                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-pink-500/25"
                                     >
                                         <span>Apply Now</span>
                                         <ArrowRight size={16} />

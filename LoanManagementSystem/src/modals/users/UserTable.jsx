@@ -1,4 +1,4 @@
-import {
+﻿import {
     Plus,
     Search,
     Trash2,
@@ -54,14 +54,14 @@ export default function UserTable({
             return <ArrowUpDown size={14} className="text-zinc-400" />;
         }
         return sortDirection === "asc" ? (
-            <ArrowUp size={14} className="text-sky-600" />
+            <ArrowUp size={14} className="text-pink-600" />
         ) : (
-            <ArrowDown size={14} className="text-sky-600" />
+            <ArrowDown size={14} className="text-pink-600" />
         );
     };
 
     const controlClass =
-        "rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15";
+        "rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-pink-500 focus:ring-4 focus:ring-pink-500/15";
 
     const startRecord = totalRecords === 0 ? 0 : (pageNumber - 1) * pageSize + 1;
     const endRecord = Math.min(pageNumber * pageSize, totalRecords);
@@ -96,12 +96,12 @@ export default function UserTable({
             {/* Metric Summary Cards */}
             {summary && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5">
+                    <div className="rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5">
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                                 Total Users
                             </span>
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-600">
                                 <UsersIcon size={18} />
                             </div>
                         </div>
@@ -110,7 +110,7 @@ export default function UserTable({
                         </div>
                     </div>
 
-                    <div className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5">
+                    <div className="rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5">
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                                 Active Users
@@ -124,7 +124,7 @@ export default function UserTable({
                         </div>
                     </div>
 
-                    <div className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-500/5">
+                    <div className="rounded-3xl border border-pink-200/80 bg-white p-5 shadow-lg shadow-pink-500/5">
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                                 Inactive Users
@@ -141,9 +141,9 @@ export default function UserTable({
             )}
 
             {/* Table Card */}
-            <div className="overflow-hidden rounded-3xl border border-sky-200/80 bg-white shadow-xl shadow-sky-500/5">
+            <div className="overflow-hidden rounded-3xl border border-pink-200/80 bg-white shadow-xl shadow-pink-500/5">
                 {/* Search & Filters */}
-                <div className="flex flex-col gap-3 border-b border-sky-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-b border-pink-100 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 className="text-base font-bold text-zinc-900">
                             All Users
@@ -219,13 +219,13 @@ export default function UserTable({
                 {/* Table */}
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-sky-100 bg-sky-50/70 text-xs uppercase tracking-wider text-sky-900 font-bold">
+                        <thead className="border-b border-pink-100 bg-pink-50/70 text-xs uppercase tracking-wider text-pink-900 font-bold">
                             <tr>
                                 <th className="px-5 py-4">
                                     <button
                                         type="button"
                                         onClick={() => onSort("fullName")}
-                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-sky-600"
+                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-pink-600"
                                     >
                                         Name / Email {renderSortIcon("fullName")}
                                     </button>
@@ -236,7 +236,7 @@ export default function UserTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("isActive")}
-                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-sky-600"
+                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-pink-600"
                                     >
                                         Status {renderSortIcon("isActive")}
                                     </button>
@@ -245,7 +245,7 @@ export default function UserTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("createdAt")}
-                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-sky-600"
+                                        className="inline-flex items-center gap-1.5 font-bold uppercase hover:text-pink-600"
                                     >
                                         Created At {renderSortIcon("createdAt")}
                                     </button>
@@ -256,7 +256,7 @@ export default function UserTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-sky-50">
+                        <tbody className="divide-y divide-pink-50">
                             {loading ? (
                                 <tr>
                                     <td colSpan={(canUpdate || canDelete) ? 6 : 5} className="px-5 py-10 text-center text-zinc-400">
@@ -273,7 +273,7 @@ export default function UserTable({
                                 users.map((item) => (
                                     <tr
                                         key={item.id}
-                                        className="transition hover:bg-sky-50/50"
+                                        className="transition hover:bg-pink-50/50"
                                     >
                                         <td className="px-5 py-4">
                                             <div className="font-semibold text-zinc-900">
@@ -289,7 +289,7 @@ export default function UserTable({
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <span className="rounded-full border border-sky-200 bg-sky-100/70 px-3 py-1 text-xs font-semibold text-sky-700">
+                                            <span className="rounded-full border border-pink-200 bg-pink-100/70 px-3 py-1 text-xs font-semibold text-pink-700">
                                                 {getRoleName(item)}
                                             </span>
                                         </td>
@@ -320,7 +320,7 @@ export default function UserTable({
                                                             type="button"
                                                             onClick={() => onEdit(item)}
                                                             title="Edit User"
-                                                            className="rounded-lg p-2 text-sky-600 transition hover:bg-sky-100/60"
+                                                            className="rounded-lg p-2 text-pink-600 transition hover:bg-pink-100/60"
                                                         >
                                                             <Pencil size={17} />
                                                         </button>
@@ -346,7 +346,7 @@ export default function UserTable({
                 </div>
 
                 {/* Pagination Footer */}
-                <div className="flex flex-col items-center justify-between gap-3 border-t border-sky-100 px-5 py-4 sm:flex-row">
+                <div className="flex flex-col items-center justify-between gap-3 border-t border-pink-100 px-5 py-4 sm:flex-row">
                     <p className="text-xs text-zinc-500 font-medium">
                         Showing {startRecord}–{endRecord} of {totalRecords} users
                     </p>

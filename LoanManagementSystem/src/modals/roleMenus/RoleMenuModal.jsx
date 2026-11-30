@@ -72,8 +72,15 @@ export default function RoleMenuModal({
             label: `${role.name} (${role.key})`
         }));
 
+    const seenMenuOptionKeys = new Set();
     const menuOptions = menus
-        .filter((menu) => menu.isActive && !menu.isDeleted)
+        .filter((menu) => {
+            if (!menu.isActive || menu.isDeleted) return false;
+            const uniqueKey = (menu.key || menu.name || "").trim().toLowerCase();
+            if (uniqueKey && seenMenuOptionKeys.has(uniqueKey)) return false;
+            if (uniqueKey) seenMenuOptionKeys.add(uniqueKey);
+            return true;
+        })
         .map((menu) => ({
             value: menu.id,
             label: `${menu.name} (${menu.key})`
@@ -113,7 +120,7 @@ export default function RoleMenuModal({
                     required
                 />
 
-                <div className="flex justify-end gap-3 border-t border-sky-100 pt-5">
+                <div className="flex justify-end gap-3 border-t border-pink-100 pt-5">
                     <Button
                         variant="secondary"
                         onClick={onClose}

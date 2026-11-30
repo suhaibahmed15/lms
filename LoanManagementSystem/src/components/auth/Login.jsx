@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../services/api";
 import UIAuthLayout from "../ui/UIAuthLayout";
@@ -50,7 +50,7 @@ export default function Login({ onSwitch, onLoginSuccess }) {
         >
             {/* Form Heading */}
             <div className="mb-7">
-                <p className="mb-2 text-xs font-bold uppercase tracking-[2px] text-sky-600">
+                <p className="mb-2 text-xs font-bold uppercase tracking-[2px] text-pink-600">
                     Secure Login
                 </p>
 
@@ -98,7 +98,7 @@ export default function Login({ onSwitch, onLoginSuccess }) {
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="cursor-pointer text-zinc-400 transition hover:text-sky-600"
+                            className="cursor-pointer text-zinc-400 transition hover:text-pink-600"
                             aria-label="Toggle password visibility"
                         >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -113,7 +113,7 @@ export default function Login({ onSwitch, onLoginSuccess }) {
                             type="checkbox"
                             checked={remember}
                             onChange={(e) => setRemember(e.target.checked)}
-                            className="h-4 w-4 cursor-pointer accent-sky-600 rounded"
+                            className="h-4 w-4 cursor-pointer accent-pink-600 rounded"
                         />
                         Remember me
                     </label>
@@ -126,30 +126,30 @@ export default function Login({ onSwitch, onLoginSuccess }) {
                     size="lg"
                     loading={loading}
                     loadingText="Signing In..."
-                    className="w-full py-3.5 text-sm font-bold shadow-lg shadow-sky-500/25"
+                    className="w-full py-3.5 text-sm font-bold shadow-lg shadow-pink-500/25"
                 >
                     Sign In
                 </Button>
             </form>
 
             {/* Signup Link */}
-            <div className="mt-7 border-t border-sky-100 pt-5 text-center">
+            <div className="mt-7 border-t border-pink-100 pt-5 text-center">
                 <p className="text-sm text-zinc-600">
                     Don't have an account?{" "}
                     <button
                         type="button"
                         onClick={onSwitch}
-                        className="font-bold text-sky-600 transition hover:text-sky-700"
+                        className="font-bold text-pink-600 transition hover:text-pink-700"
                     >
                         Create Account
                     </button>
                 </p>
 
                 {/* Return to Landing Page Button */}
-                <div className="mt-4 pt-3 border-t border-sky-100 flex items-center justify-center">
+                <div className="mt-4 pt-3 border-t border-pink-100 flex items-center justify-center">
                     <Link
                         to="/"
-                        className="inline-flex items-center gap-2 text-xs font-semibold text-sky-600 hover:text-sky-700 hover:underline transition"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-pink-600 hover:text-pink-700 hover:underline transition"
                     >
                         <Home size={14} /> Back to Website Landing Page
                     </Link>

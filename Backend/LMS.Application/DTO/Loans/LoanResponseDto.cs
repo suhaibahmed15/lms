@@ -20,6 +20,7 @@ public class LoanResponseDto
     public DateTime? DisbursedAt { get; set; }
     public int? DisbursedByUserId { get; set; }
     public string? DisbursedByName { get; set; }
+    public string? AssignedOfficerName { get; set; }
     public DateTime? ClosedAt { get; set; }
     public DateTime CreatedAt { get; set; }
 }

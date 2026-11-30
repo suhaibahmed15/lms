@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+﻿import { useState, useEffect, useMemo } from "react";
 import {
     Calculator,
     RotateCcw,
@@ -211,17 +211,17 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
     };
 
     return (
-        <section id="calculator" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-sky-100 text-zinc-900">
+        <section id="calculator" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-pink-100 text-zinc-900">
             {/* Ambient background glows */}
-            <div className="pointer-events-none absolute top-10 left-1/4 h-96 w-96 rounded-full bg-sky-200/30 blur-3xl" />
-            <div className="pointer-events-none absolute bottom-10 right-1/4 h-96 w-96 rounded-full bg-sky-200/25 blur-3xl" />
+            <div className="pointer-events-none absolute top-10 left-1/4 h-96 w-96 rounded-full bg-pink-200/30 blur-3xl" />
+            <div className="pointer-events-none absolute bottom-10 right-1/4 h-96 w-96 rounded-full bg-pink-200/25 blur-3xl" />
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-100/70 px-3.5 py-1 text-xs font-bold text-sky-700 shadow-sm">
-                        <Calculator size={13} className="text-sky-600" />
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-100/70 px-3.5 py-1 text-xs font-bold text-pink-700 shadow-sm">
+                        <Calculator size={13} className="text-pink-600" />
                         <span>Interactive Loan Repayment Estimator</span>
                     </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
@@ -236,7 +236,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     
                     {/* Left Form: Inputs & Sliders (7 cols) */}
-                    <div className="lg:col-span-7 rounded-3xl border border-sky-200/90 bg-white p-6 sm:p-8 backdrop-blur-md shadow-xl shadow-sky-500/5 space-y-7">
+                    <div className="lg:col-span-7 rounded-3xl border border-pink-200/90 bg-white p-6 sm:p-8 backdrop-blur-md shadow-xl shadow-pink-500/5 space-y-7">
                         
                         {/* 1. Loan Scheme Selector */}
                         <div>
@@ -247,7 +247,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 value={selectedTypeId}
                                 onChange={(e) => handleLoanTypeChange(e.target.value)}
                                 style={{ colorScheme: "light" }}
-                                className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-zinc-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/15 transition-colors"
+                                className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-zinc-900 focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500/15 transition-colors"
                             >
                                 {loanTypes.map((type) => (
                                     <option key={type.id} value={type.id}>
@@ -269,7 +269,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 <label className="text-xs font-bold uppercase tracking-wider text-zinc-700">
                                     Desired Loan Amount (PKR)
                                 </label>
-                                <div className="flex items-center gap-1 rounded-xl border border-sky-200 bg-sky-50/60 px-3 py-1.5 font-mono text-sm font-bold text-sky-600 shadow-sm">
+                                <div className="flex items-center gap-1 rounded-xl border border-pink-200 bg-pink-50/60 px-3 py-1.5 font-mono text-sm font-bold text-pink-600 shadow-sm">
                                     <span className="text-xs text-zinc-500">PKR</span>
                                     <input
                                         type="number"
@@ -281,7 +281,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                             const v = Number(e.target.value);
                                             setAmount(v);
                                         }}
-                                        className="w-32 bg-transparent text-right font-mono font-bold text-sky-600 focus:outline-none"
+                                        className="w-32 bg-transparent text-right font-mono font-bold text-pink-600 focus:outline-none"
                                     />
                                 </div>
                             </div>
@@ -293,7 +293,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 step="10000"
                                 value={amount}
                                 onChange={(e) => setAmount(Number(e.target.value))}
-                                className="w-full accent-sky-500 h-2 bg-sky-100 rounded-lg cursor-pointer"
+                                className="w-full accent-pink-500 h-2 bg-pink-100 rounded-lg cursor-pointer"
                             />
 
                             <div className="flex justify-between text-[11px] text-zinc-500 font-mono font-medium">
@@ -308,7 +308,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 <label className="text-xs font-bold uppercase tracking-wider text-zinc-700">
                                     Loan Tenure / Duration
                                 </label>
-                                <div className="flex items-center gap-1 rounded-xl border border-sky-200 bg-sky-50/60 px-3 py-1.5 font-mono text-sm font-bold text-zinc-900 shadow-sm">
+                                <div className="flex items-center gap-1 rounded-xl border border-pink-200 bg-pink-50/60 px-3 py-1.5 font-mono text-sm font-bold text-zinc-900 shadow-sm">
                                     <input
                                         type="number"
                                         min={minTenure}
@@ -318,7 +318,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                         className="w-16 bg-transparent text-right font-mono font-bold text-zinc-900 focus:outline-none"
                                     />
                                     <span className="text-xs text-zinc-500">Months</span>
-                                    <span className="text-xs text-sky-600 font-semibold ml-1">
+                                    <span className="text-xs text-pink-600 font-semibold ml-1">
                                         ({(tenureMonths / 12).toFixed(1)} yrs)
                                     </span>
                                 </div>
@@ -331,7 +331,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 step="1"
                                 value={tenureMonths}
                                 onChange={(e) => setTenureMonths(Number(e.target.value))}
-                                className="w-full accent-sky-500 h-2 bg-sky-100 rounded-lg cursor-pointer"
+                                className="w-full accent-pink-500 h-2 bg-pink-100 rounded-lg cursor-pointer"
                             />
 
                             <div className="flex justify-between text-[11px] text-zinc-500 font-mono font-medium">
@@ -342,28 +342,28 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
 
                         {/* 4. Interest Rate & Scheme Badges */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div className="rounded-2xl border border-sky-100 bg-sky-50/50 p-4">
+                            <div className="rounded-2xl border border-pink-100 bg-pink-50/50 p-4">
                                 <div className="flex items-center justify-between text-xs text-zinc-500 mb-1 font-medium">
                                     <span>Configured Interest Rate (APR)</span>
-                                    <Percent size={14} className="text-sky-600" />
+                                    <Percent size={14} className="text-pink-600" />
                                 </div>
                                 <div className="flex items-baseline gap-2">
-                                    <span className="text-xl font-extrabold text-sky-600 font-mono">
+                                    <span className="text-xl font-extrabold text-pink-600 font-mono">
                                         {effectiveRate.toFixed(2)}%
                                     </span>
                                     <span className="text-xs text-zinc-500">p.a. (Reducing Balance)</span>
                                 </div>
                             </div>
 
-                            <div className="rounded-2xl border border-sky-100 bg-sky-50/50 p-4">
+                            <div className="rounded-2xl border border-pink-100 bg-pink-50/50 p-4">
                                 <div className="flex items-center justify-between text-xs text-zinc-500 mb-1 font-medium">
                                     <span>Guarantor Policy</span>
-                                    <ShieldAlert size={14} className="text-sky-600" />
+                                    <ShieldAlert size={14} className="text-pink-600" />
                                 </div>
                                 <div>
                                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                                         activeLoanType?.requiresGuarantor
-                                            ? "bg-sky-100 text-sky-700 border border-sky-200"
+                                            ? "bg-pink-100 text-pink-700 border border-pink-200"
                                             : "bg-white text-zinc-700 border border-zinc-200 shadow-sm"
                                     }`}>
                                         {activeLoanType?.requiresGuarantor ? "Guarantor Required" : "No Guarantor Needed"}
@@ -373,11 +373,11 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                         </div>
 
                         {/* Reset button */}
-                        <div className="flex items-center justify-end pt-2 border-t border-sky-100">
+                        <div className="flex items-center justify-end pt-2 border-t border-pink-100">
                             <button
                                 type="button"
                                 onClick={handleReset}
-                                className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-sky-600 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-pink-600 transition-colors cursor-pointer"
                             >
                                 <RotateCcw size={13} />
                                 <span>Reset to Default Values</span>
@@ -387,18 +387,18 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                     </div>
 
                     {/* Right Summary Card (5 cols) */}
-                    <div className="lg:col-span-5 rounded-3xl border border-sky-200/90 bg-white p-6 sm:p-8 backdrop-blur-xl shadow-2xl shadow-sky-500/10 space-y-6">
+                    <div className="lg:col-span-5 rounded-3xl border border-pink-200/90 bg-white p-6 sm:p-8 backdrop-blur-xl shadow-2xl shadow-pink-500/10 space-y-6">
                         
                         <div>
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold uppercase tracking-wider text-sky-600">
+                                <span className="text-xs font-bold uppercase tracking-wider text-pink-600">
                                     Estimated Monthly Repayment
                                 </span>
                                 <span className="text-[11px] font-mono text-zinc-500 font-medium">
                                     {tenureMonths} installments
                                 </span>
                             </div>
-                            <div className="mt-2 text-3xl sm:text-4xl font-extrabold text-sky-600 tracking-tight">
+                            <div className="mt-2 text-3xl sm:text-4xl font-extrabold text-pink-600 tracking-tight">
                                 PKR {formatCurrency(emi)}
                                 <span className="text-xs font-normal text-zinc-500 ml-1">/ month</span>
                             </div>
@@ -413,43 +413,43 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 <span className="text-zinc-900 font-bold">Payment Breakdown</span>
                                 <span className="text-zinc-500">{principalRatio}% Principal • {interestRatio}% Interest</span>
                             </div>
-                            <div className="h-3 w-full rounded-full bg-sky-100 overflow-hidden flex">
+                            <div className="h-3 w-full rounded-full bg-pink-100 overflow-hidden flex">
                                 <div
                                     style={{ width: `${principalRatio}%` }}
-                                    className="bg-gradient-to-r from-sky-500 to-blue-600 h-full transition-all duration-300"
+                                    className="bg-gradient-to-r from-pink-500 to-rose-500 h-full transition-all duration-300"
                                     title={`Principal: ${principalRatio}%`}
                                 />
                                 <div
                                     style={{ width: `${interestRatio}%` }}
-                                    className="bg-sky-300 h-full transition-all duration-300"
+                                    className="bg-pink-300 h-full transition-all duration-300"
                                     title={`Interest: ${interestRatio}%`}
                                 />
                             </div>
                             <div className="flex items-center justify-between text-[11px] text-zinc-500 pt-1 font-medium">
                                 <span className="flex items-center gap-1.5">
-                                    <span className="h-2.5 w-2.5 rounded-full bg-sky-500" />
+                                    <span className="h-2.5 w-2.5 rounded-full bg-pink-500" />
                                     Principal Loan Amount
                                 </span>
                                 <span className="flex items-center gap-1.5">
-                                    <span className="h-2.5 w-2.5 rounded-full bg-sky-300" />
+                                    <span className="h-2.5 w-2.5 rounded-full bg-pink-300" />
                                     Total Interest
                                 </span>
                             </div>
                         </div>
 
                         {/* Breakdown Metrics Grid */}
-                        <div className="rounded-2xl border border-sky-100 bg-sky-50/50 p-4 space-y-3 text-xs">
+                        <div className="rounded-2xl border border-pink-100 bg-pink-50/50 p-4 space-y-3 text-xs">
                             <div className="flex justify-between items-center text-zinc-700">
                                 <span className="text-zinc-500 font-medium">Principal Sanction Amount:</span>
                                 <span className="font-mono font-bold text-zinc-900">PKR {formatCurrency(amount)}</span>
                             </div>
                             <div className="flex justify-between items-center text-zinc-700">
                                 <span className="text-zinc-500 font-medium">Total Interest Charge:</span>
-                                <span className="font-mono font-bold text-sky-600">PKR {formatCurrency(totalInterest)}</span>
+                                <span className="font-mono font-bold text-pink-600">PKR {formatCurrency(totalInterest)}</span>
                             </div>
-                            <div className="flex justify-between items-center text-zinc-700 pt-2 border-t border-sky-100">
+                            <div className="flex justify-between items-center text-zinc-700 pt-2 border-t border-pink-100">
                                 <span className="font-bold text-zinc-900">Total Amount Payable:</span>
-                                <span className="font-mono font-black text-sky-600 text-sm">PKR {formatCurrency(totalRepayment)}</span>
+                                <span className="font-mono font-black text-pink-600 text-sm">PKR {formatCurrency(totalRepayment)}</span>
                             </div>
                         </div>
 
@@ -458,7 +458,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                             <button
                                 type="button"
                                 onClick={() => onOpenApplyModal(activeLoanType)}
-                                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-500/25 hover:from-sky-600 hover:to-blue-600 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+                                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-pink-500/25 hover:from-pink-600 hover:to-rose-500 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
                             >
                                 <span>Apply for this Loan</span>
                                 <ArrowRight size={16} />
@@ -466,8 +466,8 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                         </div>
 
                         {/* Mandatory Disclaimer */}
-                        <div className="rounded-2xl border border-sky-200 bg-sky-50/60 p-4 flex items-start gap-2.5 text-[11px] text-zinc-600 leading-relaxed">
-                            <AlertCircle size={15} className="text-sky-600 shrink-0 mt-0.5" />
+                        <div className="rounded-2xl border border-pink-200 bg-pink-50/60 p-4 flex items-start gap-2.5 text-[11px] text-zinc-600 leading-relaxed">
+                            <AlertCircle size={15} className="text-pink-600 shrink-0 mt-0.5" />
                             <span>
                                 <strong>Disclaimer:</strong> All figures provided by this calculator are illustrative estimates based on standard amortization formulas and do not constitute a formal loan offer or approval. Sanctioned amounts, interest rates, and final terms depend on credit appraisal and underwriting criteria.
                             </span>

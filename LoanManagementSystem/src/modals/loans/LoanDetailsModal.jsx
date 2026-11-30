@@ -27,7 +27,7 @@ export default function LoanDetailsModal({
             maxWidth="2xl"
         >
             <div className="space-y-6">
-                <div className="grid grid-cols-2 gap-4 rounded-xl border border-slate-700/80 bg-slate-900/60 p-4 text-sm">
+                <div className="grid grid-cols-2 gap-4 rounded-2xl border border-pink-200 bg-pink-50/50 p-4 text-sm">
                     <div>
                         <span className="text-xs text-zinc-500">Loan Status</span>
                         <p className="font-semibold text-zinc-900">{loan.statusName || loan.statusKey}</p>
@@ -44,7 +44,7 @@ export default function LoanDetailsModal({
                     </div>
                     <div>
                         <span className="text-xs text-zinc-500">Outstanding Balance</span>
-                        <p className="font-bold text-lg text-sky-400">PKR {formatAmount(loan.outstandingBalance)}</p>
+                        <p className="font-bold text-lg text-pink-600">PKR {formatAmount(loan.outstandingBalance)}</p>
                     </div>
                     <div>
                         <span className="text-xs text-zinc-500">Interest Rate</span>
@@ -64,13 +64,13 @@ export default function LoanDetailsModal({
                     </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-700/80">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-pink-100">
                     <Button
                         type="button"
                         variant="primary"
                         icon={FileText}
                         onClick={() => setIsAgreementOpen(true)}
-                        className="bg-sky-600 hover:bg-sky-500 text-zinc-900"
+                        className="bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/20"
                     >
                         View & Download Agreement
                     </Button>

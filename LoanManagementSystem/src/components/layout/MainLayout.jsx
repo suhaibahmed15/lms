@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Loading from "../common/Loading";
+import FloatingAIChatbot from "../common/FloatingAIChatbot";
 import { getMenusByUser } from "../../services/menuService";
 import {
     getUserId,
@@ -103,7 +104,7 @@ function MainLayout({ children, user, onLogout }) {
         <div className="relative min-h-screen bg-gradient-to-br from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] text-zinc-900">
 
             {/* Background glowing gradients */}
-            <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.15),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(14,165,233,0.12),transparent_50%)]" />
+            <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(244,114,182,0.15),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(251,113,133,0.12),transparent_50%)]" />
 
             {/* Desktop Sidebar */}
             <div className="fixed inset-y-0 left-0 z-30 hidden w-64 lg:block">
@@ -115,7 +116,7 @@ function MainLayout({ children, user, onLogout }) {
                 <div className="fixed inset-0 z-50 flex lg:hidden">
 
                     <div
-                        className="absolute inset-0 bg-sky-950/25 backdrop-blur-sm"
+                        className="absolute inset-0 bg-pink-950/25 backdrop-blur-sm"
                         onClick={() => setSidebarOpen(false)}
                     />
 
@@ -151,6 +152,9 @@ function MainLayout({ children, user, onLogout }) {
 
                 </main>
             </div>
+
+            {/* Global Floating AI Loan Copilot Widget */}
+            <FloatingAIChatbot />
         </div>
     );
 }

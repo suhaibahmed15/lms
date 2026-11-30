@@ -1,4 +1,4 @@
-import {
+﻿import {
     createElement,
     forwardRef,
     isValidElement
@@ -48,14 +48,14 @@ const Input = forwardRef(function Input(
                 >
                     {label}
                     {required && (
-                        <span className="ml-1 text-sky-500">*</span>
+                        <span className="ml-1 text-pink-500">*</span>
                     )}
                 </label>
             )}
 
             <div className="relative">
                 {Icon && (
-                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sky-500">
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-pink-500">
                         {renderIcon(Icon)}
                     </div>
                 )}
@@ -70,10 +70,10 @@ const Input = forwardRef(function Input(
                     placeholder={placeholder}
                     required={required}
                     disabled={disabled}
-                    className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition duration-150 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 disabled:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60 ${Icon ? "pl-10" : ""
+                    className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition duration-150 focus:border-pink-500 focus:ring-4 focus:ring-pink-500/15 disabled:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60 ${Icon ? "pl-10" : ""
                         } ${IconRight ? "pr-10" : ""} ${error
                             ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                            : "border-zinc-200 hover:border-sky-300 focus:border-sky-500"
+                            : "border-zinc-200 hover:border-pink-300 focus:border-pink-500"
                         } ${inputClassName}`}
                     {...props}
                 />

@@ -267,6 +267,7 @@ public class LoanService : ILoanService
             DisbursedAt = l.DisbursedAt,
             DisbursedByUserId = l.DisbursedByUserId,
             DisbursedByName = l.DisbursedByUser?.FullName,
+            AssignedOfficerName = l.LoanApplication?.AssignedToUser?.FullName,
             ClosedAt = l.ClosedAt,
             CreatedAt = l.CreatedAt
         };

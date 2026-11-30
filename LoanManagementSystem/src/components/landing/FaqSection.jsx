@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 
 export default function FaqSection() {
@@ -36,13 +36,13 @@ export default function FaqSection() {
     };
 
     return (
-        <section id="faq" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-sky-100 text-zinc-900">
+        <section id="faq" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-pink-100 text-zinc-900">
             <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Header */}
                 <div className="text-center mb-16 space-y-3">
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-100/70 px-3.5 py-1 text-xs font-bold text-sky-700 shadow-sm">
-                        <HelpCircle size={13} className="text-sky-600" />
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-100/70 px-3.5 py-1 text-xs font-bold text-pink-700 shadow-sm">
+                        <HelpCircle size={13} className="text-pink-600" />
                         <span>Common Borrower Inquiries</span>
                     </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
@@ -62,8 +62,8 @@ export default function FaqSection() {
                                 key={idx}
                                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                                     isOpen
-                                        ? "border-sky-300 bg-white shadow-lg shadow-sky-500/5"
-                                        : "border-sky-100 bg-white hover:border-sky-200 shadow-sm"
+                                        ? "border-pink-300 bg-white shadow-lg shadow-pink-500/5"
+                                        : "border-pink-100 bg-white hover:border-pink-200 shadow-sm"
                                 }`}
                             >
                                 <button
@@ -73,12 +73,12 @@ export default function FaqSection() {
                                     <span className="text-sm font-bold text-zinc-900 pr-4">
                                         {faq.q}
                                     </span>
-                                    <span className={`shrink-0 rounded-full p-1 border border-sky-200 transition-transform duration-200 ${isOpen ? "rotate-180 bg-sky-50 text-sky-600" : "text-zinc-400"}`}>
+                                    <span className={`shrink-0 rounded-full p-1 border border-pink-200 transition-transform duration-200 ${isOpen ? "rotate-180 bg-pink-50 text-pink-600" : "text-zinc-400"}`}>
                                         <ChevronDown size={16} />
                                     </span>
                                 </button>
                                 {isOpen && (
-                                    <div className="px-5 pb-5 pt-1 border-t border-sky-50 text-xs text-zinc-600 leading-relaxed">
+                                    <div className="px-5 pb-5 pt-1 border-t border-pink-50 text-xs text-zinc-600 leading-relaxed">
                                         {faq.a}
                                     </div>
                                 )}

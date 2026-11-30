@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import {
     FileDown,
     FileText,
@@ -173,7 +173,7 @@ export default function Reports() {
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-zinc-900 flex items-center gap-2">
-                            <PieChart className="text-sky-500" size={24} />
+                            <PieChart className="text-pink-500" size={24} />
                             Financial & Portfolio Reports
                         </h1>
                         <p className="mt-1 text-sm text-zinc-500">
@@ -187,7 +187,7 @@ export default function Reports() {
                             icon={FileText}
                             onClick={handleExportPdf}
                             disabled={loading || reportData.length === 0}
-                            className="bg-gradient-to-r from-sky-600 via-sky-500 to-blue-500 text-zinc-900 shadow-lg shadow-sky-500/25"
+                            className="bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400 text-zinc-900 shadow-lg shadow-pink-500/25"
                         >
                             Export PDF
                         </Button>
@@ -219,7 +219,7 @@ export default function Reports() {
                 )}
 
                 {/* Report Type Tabs */}
-                <div className="flex flex-wrap gap-2 border-b border-sky-100 pb-3">
+                <div className="flex flex-wrap gap-2 border-b border-pink-100 pb-3">
                     {[
                         { id: "loans", label: "Loans Portfolio", icon: Landmark },
                         { id: "repayments", label: "Repayments Collection", icon: CreditCard },
@@ -236,8 +236,8 @@ export default function Reports() {
                                 onClick={() => { setActiveTab(tab.id); setReportData([]); }}
                                 className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
                                     isCurrent
-                                        ? "bg-gradient-to-r from-sky-600 via-sky-500 to-blue-500 text-zinc-900 shadow-lg shadow-sky-500/25"
-                                        : "text-zinc-500 hover:bg-sky-50/40 hover:text-zinc-900"
+                                        ? "bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400 text-zinc-900 shadow-lg shadow-pink-500/25"
+                                        : "text-zinc-500 hover:bg-pink-50/40 hover:text-zinc-900"
                                 }`}
                             >
                                 <Icon size={16} />
@@ -249,10 +249,10 @@ export default function Reports() {
 
                 {/* Summary Cards */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div className="rounded-2xl border border-sky-100 bg-white p-5">
+                    <div className="rounded-2xl border border-pink-100 bg-white p-5">
                         <div className="flex items-center justify-between text-zinc-500 text-sm">
                             <span>Total Volume ({activeTab})</span>
-                            <Wallet size={18} className="text-sky-400" />
+                            <Wallet size={18} className="text-pink-600" />
                         </div>
                         <p className="mt-2 text-2xl font-bold text-zinc-900 font-mono">
                             PKR {formatAmount(totalVolume)}
@@ -260,18 +260,18 @@ export default function Reports() {
                         <p className="mt-1 text-xs text-zinc-500">{reportData.length} records in this view</p>
                     </div>
 
-                    <div className="rounded-2xl border border-sky-100 bg-white p-5">
+                    <div className="rounded-2xl border border-pink-100 bg-white p-5">
                         <div className="flex items-center justify-between text-zinc-500 text-sm">
                             <span>Outstanding Balance</span>
-                            <TrendingUp size={18} className="text-sky-400" />
+                            <TrendingUp size={18} className="text-pink-600" />
                         </div>
-                        <p className="mt-2 text-2xl font-bold text-sky-400 font-mono">
+                        <p className="mt-2 text-2xl font-bold text-pink-600 font-mono">
                             PKR {formatAmount(totalBalance)}
                         </p>
                         <p className="mt-1 text-xs text-zinc-500">Unpaid portfolio exposure</p>
                     </div>
 
-                    <div className="rounded-2xl border border-sky-100 bg-white p-5">
+                    <div className="rounded-2xl border border-pink-100 bg-white p-5">
                         <div className="flex items-center justify-between text-zinc-500 text-sm">
                             <span>Count</span>
                             <Calendar size={18} className="text-zinc-900" />
@@ -284,14 +284,14 @@ export default function Reports() {
                 </div>
 
                 {/* Filter Bar */}
-                <div className="rounded-2xl border border-sky-100 bg-white p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div className="rounded-2xl border border-pink-100 bg-white p-4 flex flex-col sm:flex-row items-center gap-4">
                     <div className="w-full sm:w-auto">
                         <label className="block text-xs font-medium text-zinc-500 mb-1">From Date</label>
                         <input
                             type="date"
                             value={fromDate}
                             onChange={(e) => setFromDate(e.target.value)}
-                            className="w-full rounded-xl border border-sky-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
+                            className="w-full rounded-xl border border-pink-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
                         />
                     </div>
 
@@ -301,17 +301,17 @@ export default function Reports() {
                             type="date"
                             value={toDate}
                             onChange={(e) => setToDate(e.target.value)}
-                            className="w-full rounded-xl border border-sky-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
+                            className="w-full rounded-xl border border-pink-100 bg-white px-3 py-2 text-sm text-zinc-900 outline-none"
                         />
                     </div>
                 </div>
 
                 {/* Dynamic Table */}
-                <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white">
+                <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left">
                             <thead>
-                                <tr className="border-b border-sky-100 bg-sky-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                                <tr className="border-b border-pink-100 bg-pink-50/30 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                                     <th className="px-5 py-4">Reference / ID</th>
                                     <th className="px-5 py-4">Customer / Borrower</th>
                                     <th className="px-5 py-4">Date</th>
@@ -319,7 +319,7 @@ export default function Reports() {
                                     <th className="px-5 py-4">Balance / Status</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-sky-50 text-sm">
+                            <tbody className="divide-y divide-pink-50 text-sm">
                                 {loading ? (
                                     <tr>
                                         <td colSpan={5} className="py-12 text-center text-zinc-500">
@@ -334,7 +334,7 @@ export default function Reports() {
                                     </tr>
                                 ) : (
                                     reportData.map((row, idx) => (
-                                        <tr key={row.id || idx} className="transition hover:bg-sky-50/30">
+                                        <tr key={row.id || idx} className="transition hover:bg-pink-50/30">
                                             <td className="px-5 py-4 font-mono font-medium text-zinc-900">
                                                 {row.loanNumber || row.paymentReference || `#${row.id || idx + 1}`}
                                             </td>

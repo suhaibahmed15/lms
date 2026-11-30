@@ -1,4 +1,4 @@
-import { Lock } from "lucide-react";
+﻿import { Lock } from "lucide-react";
 
 export default function LandingFooter() {
     const handleNavClick = (e, targetId) => {
@@ -10,7 +10,7 @@ export default function LandingFooter() {
     };
 
     return (
-        <footer className="bg-sky-50/60 border-t border-sky-100 text-zinc-600 text-xs">
+        <footer className="bg-pink-50/60 border-t border-pink-100 text-zinc-600 text-xs">
             {/* Top Footer Grid */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
@@ -24,7 +24,7 @@ export default function LandingFooter() {
                             Next-generation institutional credit management system delivering transparent loan calculations, structured reducing-balance amortization, and digital end-to-end loan administration.
                         </p>
                         <div className="flex items-center gap-2 text-[11px] text-zinc-500 pt-2 font-medium">
-                            <Lock size={13} className="text-sky-600" />
+                            <Lock size={13} className="text-pink-600" />
                             <span>Enterprise 256-Bit SSL Encrypted Financial Platform</span>
                         </div>
                     </div>
@@ -39,7 +39,7 @@ export default function LandingFooter() {
                                 <a
                                     href="#hero"
                                     onClick={(e) => handleNavClick(e, "#hero")}
-                                    className="hover:text-sky-600 transition-colors"
+                                    className="hover:text-pink-600 transition-colors"
                                 >
                                     Home
                                 </a>
@@ -48,7 +48,7 @@ export default function LandingFooter() {
                                 <a
                                     href="#loan-types"
                                     onClick={(e) => handleNavClick(e, "#loan-types")}
-                                    className="hover:text-sky-600 transition-colors"
+                                    className="hover:text-pink-600 transition-colors"
                                 >
                                     Loan Products
                                 </a>
@@ -57,7 +57,7 @@ export default function LandingFooter() {
                                 <a
                                     href="#calculator"
                                     onClick={(e) => handleNavClick(e, "#calculator")}
-                                    className="hover:text-sky-600 transition-colors"
+                                    className="hover:text-pink-600 transition-colors"
                                 >
                                     Repayment Calculator
                                 </a>
@@ -66,7 +66,7 @@ export default function LandingFooter() {
                                 <a
                                     href="#how-it-works"
                                     onClick={(e) => handleNavClick(e, "#how-it-works")}
-                                    className="hover:text-sky-600 transition-colors"
+                                    className="hover:text-pink-600 transition-colors"
                                 >
                                     How It Works
                                 </a>
@@ -102,7 +102,7 @@ export default function LandingFooter() {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-12 pt-8 border-t border-sky-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-500 font-medium">
+                <div className="mt-12 pt-8 border-t border-pink-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-500 font-medium">
                     <p>© {new Date().getFullYear()} LMS Capital Banking Corp. All rights reserved.</p>
                     <p className="text-[11px]">Strictly confidential & institutional grade banking software.</p>
                 </div>

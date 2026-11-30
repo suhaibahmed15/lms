@@ -287,23 +287,33 @@ export default function UserMenus() {
         }
     };
 
-    // Calculate available menus
+    // Calculate available menus - deduplicated by unique name and key
     const inheritedMenuIds = new Set(roleMenus.map((item) => Number(item.menuId)));
     const assignedMenuIds = new Set(allUserAssignedMenuIds);
 
+    const seenMenuKeys = new Set();
     const availableMenus = menus.filter((menu) => {
         const menuId = Number(menu.id);
         const isInherited = inheritedMenuIds.has(menuId);
         const isAssigned = assignedMenuIds.has(menuId);
         const matchesSearch =
-            menu.name.toLowerCase().includes(search.toLowerCase()) ||
-            menu.key.toLowerCase().includes(search.toLowerCase());
+            (menu.name || "").toLowerCase().includes(search.toLowerCase()) ||
+            (menu.key || "").toLowerCase().includes(search.toLowerCase());
 
-        return !isInherited && !isAssigned && matchesSearch;
+        const uniqueKey = (menu.key || menu.name || "").trim().toLowerCase();
+        if (uniqueKey && seenMenuKeys.has(uniqueKey)) {
+            return false;
+        }
+
+        if (!isInherited && !isAssigned && matchesSearch) {
+            if (uniqueKey) seenMenuKeys.add(uniqueKey);
+            return true;
+        }
+        return false;
     });
 
     const controlClass =
-        "rounded-xl border border-sky-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-sky-500/70 focus:bg-sky-100/60 focus:ring-4 focus:ring-sky-500/10";
+        "rounded-xl border border-pink-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-pink-500/70 focus:bg-pink-100/60 focus:ring-4 focus:ring-pink-500/10";
 
     return (
         <MainLayout user={user}>
@@ -345,15 +355,15 @@ export default function UserMenus() {
                 )}
 
                 {loading ? (
-                    <div className="rounded-2xl border border-sky-100 bg-white p-10 text-center text-zinc-500">
+                    <div className="rounded-2xl border border-pink-100 bg-white p-10 text-center text-zinc-500">
                         Loading users and menus...
                     </div>
                 ) : (
                     <>
                         {/* User Selection */}
-                        <div className="rounded-2xl border border-sky-100 bg-white p-5 shadow-xl shadow-sky-500/5">
+                        <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-xl shadow-pink-500/5">
                             <div className="mb-4 flex items-center gap-2">
-                                <UserRound size={20} className="text-sky-400" />
+                                <UserRound size={20} className="text-pink-600" />
                                 <h2 className="font-semibold text-zinc-900">Select User</h2>
                             </div>
 
@@ -375,7 +385,7 @@ export default function UserMenus() {
                             </select>
 
                             {selectedUser && (
-                                <div className="mt-4 rounded-xl border border-sky-100 bg-sky-50/50 p-4">
+                                <div className="mt-4 rounded-xl border border-pink-100 bg-pink-50/50 p-4">
                                     <p className="font-semibold text-zinc-900">
                                         {selectedUser.fullName}
                                     </p>
@@ -433,7 +443,7 @@ export default function UserMenus() {
                         )}
 
                         {!selectedUser && (
-                            <div className="rounded-2xl border border-sky-100 bg-white p-10 text-center text-zinc-500">
+                            <div className="rounded-2xl border border-pink-100 bg-white p-10 text-center text-zinc-500">
                                 No active users found. Please create a user first.
                             </div>
                         )}

@@ -75,18 +75,11 @@ public static class DependencyInjection
     IRepaymentScheduleRepository,
     RepaymentScheduleRepository>();
 
-        services.AddScoped<IAIAnalysisResultService, AIAnalysisResultService>();
-        services.AddScoped<IAIAnalysisResultRepository, AIAnalysisResultRepository>();
-        // Groq AI Integration
-        services.AddHttpClient(); 
-        services.AddScoped<IGroqAIService, GroqAIService>();
-
-
-
-
-        // AI Prompt Management
-        services.AddScoped<IAIPromptRepository, AIPromptRepository>();
-        services.AddScoped<IAIPromptService, AIPromptService>();
+        // AI Chatbot & RAG Engine Integration
+        services.AddHttpClient();
+        services.AddScoped<IChatMessageRepository, ChatMessageRepository>();
+        services.AddScoped<IRagService, RagService>();
+        services.AddScoped<IChatbotService, ChatbotService>();
         services.AddScoped<IRepaymentScheduleService,RepaymentScheduleService>();
 
         services.AddScoped<IRepaymentRepository, RepaymentRepository>();

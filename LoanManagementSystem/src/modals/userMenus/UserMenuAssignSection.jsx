@@ -11,15 +11,15 @@ export default function UserMenuAssignSection({
     assigning
 }) {
     const controlClass =
-        "rounded-xl border border-sky-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-sky-500/70 focus:bg-sky-100/60 focus:ring-4 focus:ring-sky-500/10";
+        "rounded-xl border border-pink-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-pink-500/70 focus:bg-pink-100/60 focus:ring-4 focus:ring-pink-500/10";
 
     return (
-        <div className="rounded-2xl border border-sky-100 bg-white shadow-xl shadow-sky-500/5">
-            <div className="border-b border-sky-100 p-5">
+        <div className="rounded-2xl border border-pink-100 bg-white shadow-xl shadow-pink-500/5">
+            <div className="border-b border-pink-100 p-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <div className="flex items-center gap-2">
-                            <Plus size={20} className="text-sky-400" />
+                            <Plus size={20} className="text-pink-600" />
                             <h2 className="font-semibold text-zinc-900">
                                 Assign Additional Menus
                             </h2>
@@ -29,7 +29,7 @@ export default function UserMenuAssignSection({
                         </p>
                     </div>
 
-                    <span className="text-sm font-semibold text-sky-400">
+                    <span className="text-sm font-semibold text-pink-600">
                         {selectedMenuIds.length} selected
                     </span>
                 </div>
@@ -63,15 +63,15 @@ export default function UserMenuAssignSection({
                                     key={menu.id}
                                     className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition ${
                                         isChecked
-                                            ? "border-sky-500/50 bg-sky-500/15"
-                                            : "border-sky-100 bg-sky-50/40 hover:border-sky-500/30 hover:bg-sky-50/60"
+                                            ? "border-pink-500/50 bg-pink-500/15"
+                                            : "border-pink-100 bg-pink-50/40 hover:border-pink-500/30 hover:bg-pink-50/60"
                                     }`}
                                 >
                                     <input
                                         type="checkbox"
                                         checked={isChecked}
                                         onChange={() => onToggleMenu(menu.id)}
-                                        className="h-4 w-4 cursor-pointer accent-sky-500"
+                                        className="h-4 w-4 cursor-pointer accent-pink-500"
                                     />
 
                                     <div className="min-w-0">

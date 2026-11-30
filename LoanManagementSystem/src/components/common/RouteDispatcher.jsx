@@ -10,21 +10,39 @@ import RoleMenus from "../../pages/RoleMenus";
 import RolePermissions from "../../pages/RolePermissions";
 import LoanTypes from "../../pages/LoanTypes";
 import LoanApplications from "../../pages/LoanApplications";
+import ApplicationAssignments from "../../pages/ApplicationAssignments";
+import LoanApprovals from "../../pages/LoanApprovals";
 import LoanDocuments from "../../pages/LoanDocuments";
 import LoanGuarantors from "../../pages/LoanGuarantors";
 import Loans from "../../pages/Loans";
 import Repayments from "../../pages/Repayments";
+import RepaymentSchedules from "../../pages/RepaymentSchedules";
 import AuditLogs from "../../pages/AuditLogs";
 import Reports from "../../pages/Reports";
 import Statuses from "../../pages/Statuses";
+import { openAIChatbot } from "./FloatingAIChatbot";
 
 export default function RouteDispatcher() {
     const location = useLocation();
     const path = (location.pathname || "").toLowerCase().replace(/^\/+|\/+$/g, "");
 
-    // Match by keywords in the route
-    if (path === "dashboard") {
+    // AI Loan Chatbot - Opens floating chatbot drawer instead of a separate page
+    if (path.includes("ai") || path.includes("chat") || path.includes("analysis") || path.includes("bot")) {
+        openAIChatbot();
+        return <Navigate to="/dashboard" replace />;
+    }
+
+    // Dashboard
+    if (path === "dashboard" || path === "") {
         return <Dashboard />;
+    }
+
+    // Repayment Schedules & Repayments - Dedicated Pages
+    if (path.includes("sched") || path.includes("schedule")) {
+        return <RepaymentSchedules />;
+    }
+    if (path.includes("repay") || path.includes("payment")) {
+        return <Repayments />;
     }
 
     // Role Menus & Permissions
@@ -41,7 +59,17 @@ export default function RouteDispatcher() {
         return <UserPermissions />;
     }
 
-    // Loan Sub-modules
+    // Application Assignments - Dedicated Assignment Desk
+    if (path.includes("assign")) {
+        return <ApplicationAssignments />;
+    }
+
+    // Loan Approvals & Credit Decisions - Dedicated Underwriting Desk
+    if (path.includes("approv") || path.includes("process") || path.includes("decision")) {
+        return <LoanApprovals />;
+    }
+
+    // Loan Applications Register
     if (path.includes("app") || path.includes("appl")) {
         return <LoanApplications />;
     }
@@ -51,11 +79,8 @@ export default function RouteDispatcher() {
     if (path.includes("guarant")) {
         return <LoanGuarantors />;
     }
-    if (path.includes("type")) {
+    if (path.includes("type") || path.includes("product")) {
         return <LoanTypes />;
-    }
-    if (path.includes("repay") || path.includes("payment") || path.includes("sched")) {
-        return <Repayments />;
     }
 
     // Audit Logs
@@ -93,6 +118,6 @@ export default function RouteDispatcher() {
         return <Users />;
     }
 
-    // Fallback to Dashboard
-    return <Navigate to="/dashboard" replace />;
+    // Fallback for any unknown authenticated URL - go to Dashboard, never to landing
+    return <Dashboard />;
 }

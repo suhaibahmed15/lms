@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { X } from "lucide-react";
 
 const maxWidths = {
@@ -59,18 +59,18 @@ export default function Modal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-sky-950/25 backdrop-blur-sm transition-all"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-pink-950/25 backdrop-blur-sm transition-all"
             onClick={closeOnClickOutside ? onClose : undefined}
             role="dialog"
             aria-modal="true"
         >
             <div
-                className={`relative flex flex-col w-full ${widthClass} max-h-[92vh] rounded-2xl border border-sky-200/90 bg-white shadow-2xl shadow-sky-500/10 animate-in fade-in zoom-in-95 duration-200 overflow-hidden ${className}`}
+                className={`relative flex flex-col w-full ${widthClass} max-h-[92vh] rounded-2xl border border-pink-200/90 bg-white shadow-2xl shadow-pink-500/10 animate-in fade-in zoom-in-95 duration-200 overflow-hidden ${className}`}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Fixed Header */}
                 {(title || onClose) && (
-                    <div className="flex shrink-0 items-center justify-between border-b border-sky-100 px-6 py-4.5 bg-gradient-to-r from-sky-50/70 via-white to-sky-50/30">
+                    <div className="flex shrink-0 items-center justify-between border-b border-pink-100 px-6 py-4.5 bg-gradient-to-r from-pink-50/70 via-white to-pink-50/30">
                         <div className="pr-4">
                             {title && (
                                 <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900">
@@ -89,7 +89,7 @@ export default function Modal({
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="shrink-0 rounded-xl p-2 text-zinc-400 transition hover:bg-sky-100/60 hover:text-sky-600"
+                                className="shrink-0 rounded-xl p-2 text-zinc-400 transition hover:bg-pink-100/60 hover:text-pink-600"
                                 aria-label="Close dialog"
                             >
                                 <X size={18} />
@@ -105,7 +105,7 @@ export default function Modal({
 
                 {/* Optional Fixed Footer */}
                 {footer && (
-                    <div className="flex shrink-0 items-center justify-end gap-3 border-t border-sky-100 px-6 py-3.5 bg-sky-50/40">
+                    <div className="flex shrink-0 items-center justify-end gap-3 border-t border-pink-100 px-6 py-3.5 bg-pink-50/40">
                         {footer}
                     </div>
                 )}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Upload, FileText } from "lucide-react";
 import { Modal, Button, Input, Form } from "../../components/common";
 
@@ -80,11 +80,11 @@ export default function LoanDocumentModal({
 
                 <div>
                     <label className="mb-2 block text-sm font-medium text-zinc-700">
-                        Select File <span className="text-sky-400">*</span>
+                        Select File <span className="text-pink-600">*</span>
                     </label>
 
-                    <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-sky-200 bg-sky-50/40 px-5 py-8 transition hover:border-sky-500/60">
-                        <Upload size={28} className="mb-3 text-sky-400" />
+                    <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-pink-200 bg-pink-50/40 px-5 py-8 transition hover:border-pink-500/60">
+                        <Upload size={28} className="mb-3 text-pink-600" />
                         <span className="text-sm font-medium text-zinc-900">
                             Click to select a file
                         </span>
@@ -106,8 +106,8 @@ export default function LoanDocumentModal({
                     </label>
 
                     {file && (
-                        <div className="mt-3 flex items-center gap-3 rounded-xl border border-sky-100 bg-sky-50/30 p-3 text-sm text-zinc-700">
-                            <FileText size={18} className="text-sky-400 shrink-0" />
+                        <div className="mt-3 flex items-center gap-3 rounded-xl border border-pink-100 bg-pink-50/30 p-3 text-sm text-zinc-700">
+                            <FileText size={18} className="text-pink-600 shrink-0" />
                             <div className="min-w-0 flex-1">
                                 <p className="truncate font-medium text-zinc-900">{file.name}</p>
                                 <p className="text-xs text-zinc-500">{(file.size / 1024).toFixed(1)} KB</p>
@@ -116,7 +116,7 @@ export default function LoanDocumentModal({
                     )}
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-sky-100">
+                <div className="flex justify-end gap-3 pt-4 border-t border-pink-100">
                     <Button
                         type="button"
                         variant="secondary"

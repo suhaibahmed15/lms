@@ -1,4 +1,4 @@
-import {
+﻿import {
     createElement,
     forwardRef,
     isValidElement
@@ -8,15 +8,15 @@ import { Loader2 } from "lucide-react";
 
 const variants = {
     primary:
-        "bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 text-white shadow-lg shadow-sky-500/25 hover:from-sky-600 hover:to-blue-600 border border-sky-400/30 active:scale-[0.98]",
+        "bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 text-white shadow-lg shadow-pink-500/25 hover:from-pink-600 hover:to-rose-500 border border-pink-400/30 active:scale-[0.98]",
     secondary:
-        "border border-sky-200 bg-white text-zinc-700 hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300 shadow-sm active:scale-[0.98]",
+        "border border-pink-200 bg-white text-zinc-700 hover:bg-pink-50 hover:text-pink-700 hover:border-pink-300 shadow-sm active:scale-[0.98]",
     danger:
         "border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 active:scale-[0.98]",
     outline:
-        "border border-sky-400 text-sky-600 hover:bg-sky-50 hover:border-sky-500 active:scale-[0.98]",
+        "border border-pink-400 text-pink-600 hover:bg-pink-50 hover:border-pink-500 active:scale-[0.98]",
     ghost:
-        "text-zinc-600 hover:bg-sky-50 hover:text-sky-600 active:scale-[0.98]",
+        "text-zinc-600 hover:bg-pink-50 hover:text-pink-600 active:scale-[0.98]",
     success:
         "border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 active:scale-[0.98]"
 };

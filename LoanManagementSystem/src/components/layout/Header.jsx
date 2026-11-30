@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronDown, LogOut } from "lucide-react";
+import { ChevronDown, LogOut, Bot, Sparkles } from "lucide-react";
 import { getMyRole } from "../../services/roleService";
 import { logoutUser } from "../../utils/auth";
+import { openAIChatbot } from "../common/FloatingAIChatbot";
 
 function Header({ user, onLogout, onMenuClick }) {
     const [showProfile, setShowProfile] = useState(false);
@@ -64,13 +65,13 @@ function Header({ user, onLogout, onMenuClick }) {
     const fullName = user?.fullName || user?.name || "User";
 
     return (
-        <header className="sticky top-0 z-20 flex h-20 shrink-0 items-center justify-between border-b border-sky-100 bg-white/90 px-4 backdrop-blur-xl sm:px-6 shadow-sm">
+        <header className="sticky top-0 z-20 flex h-20 shrink-0 items-center justify-between border-b border-pink-100 bg-white/90 px-4 backdrop-blur-xl sm:px-6 shadow-sm">
             {/* Left Section */}
             <div className="flex items-center gap-4">
                 <button
                     type="button"
                     onClick={onMenuClick}
-                    className="rounded-xl border border-sky-200/80 bg-sky-50/50 p-2 text-zinc-600 transition hover:bg-sky-100 hover:text-sky-700 lg:hidden"
+                    className="rounded-xl border border-pink-200/80 bg-pink-50/50 p-2 text-zinc-600 transition hover:bg-pink-100 hover:text-pink-700 lg:hidden"
                     aria-label="Open sidebar"
                 >
                     <svg
@@ -92,7 +93,7 @@ function Header({ user, onLogout, onMenuClick }) {
                 <div>
                     <h1 className="text-lg font-bold tracking-tight text-zinc-900 flex items-center gap-2">
                         <span>Welcome Back</span>
-                        <span className="text-sky-500">👋</span>
+                        <span className="text-pink-500">👋</span>
                     </h1>
 
                     <p className="hidden text-xs text-zinc-500 sm:block">
@@ -103,10 +104,22 @@ function Header({ user, onLogout, onMenuClick }) {
 
             {/* Right Section */}
             <div className="flex items-center gap-3">
+                {/* AI Copilot Quick Launch */}
+                <button
+                    type="button"
+                    onClick={() => openAIChatbot()}
+                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/25 hover:scale-[1.02] active:scale-[0.98] transition"
+                    title="Open AI Banking Assistant"
+                >
+                    <Bot size={15} />
+                    <span className="hidden sm:inline">AI Assistant</span>
+                    <Sparkles size={13} className="text-amber-300 animate-pulse" />
+                </button>
+
                 {/* Notifications */}
                 <button
                     type="button"
-                    className="relative rounded-xl border border-sky-200/80 bg-sky-50/50 p-2.5 text-zinc-500 transition hover:border-sky-300 hover:bg-sky-100 hover:text-sky-600"
+                    className="relative rounded-xl border border-pink-200/80 bg-pink-50/50 p-2.5 text-zinc-500 transition hover:border-pink-300 hover:bg-pink-100 hover:text-pink-600"
                     aria-label="Notifications"
                 >
                     <svg
@@ -124,7 +137,7 @@ function Header({ user, onLogout, onMenuClick }) {
                         />
                     </svg>
 
-                    <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-sky-500 animate-pulse"></span>
+                    <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-pink-500 animate-pulse"></span>
                 </button>
 
                 {/* User Profile */}
@@ -132,9 +145,9 @@ function Header({ user, onLogout, onMenuClick }) {
                     <button
                         type="button"
                         onClick={() => setShowProfile((prev) => !prev)}
-                        className="flex items-center gap-3 rounded-xl border border-sky-200/80 bg-sky-50/30 px-2.5 py-1.5 transition hover:border-sky-300 hover:bg-sky-50"
+                        className="flex items-center gap-3 rounded-xl border border-pink-200/80 bg-pink-50/30 px-2.5 py-1.5 transition hover:border-pink-300 hover:bg-pink-50"
                     >
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 text-sm font-bold text-white shadow-md shadow-sky-500/25">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-pink-500 to-rose-500 text-sm font-bold text-white shadow-md shadow-pink-500/25">
                             {fullName.charAt(0).toUpperCase()}
                         </div>
 
@@ -143,7 +156,7 @@ function Header({ user, onLogout, onMenuClick }) {
                                 {fullName}
                             </p>
 
-                            <p className="text-xs text-sky-600 font-medium">
+                            <p className="text-xs text-pink-600 font-medium">
                                 {roleName}
                             </p>
                         </div>
@@ -157,8 +170,8 @@ function Header({ user, onLogout, onMenuClick }) {
                     </button>
 
                     {showProfile && (
-                        <div className="absolute right-0 top-14 z-50 w-60 rounded-2xl border border-sky-200 bg-white p-2 shadow-2xl shadow-sky-500/10 backdrop-blur-xl">
-                            <div className="border-b border-sky-100 bg-sky-50/40 rounded-xl px-3 py-2.5">
+                        <div className="absolute right-0 top-14 z-50 w-60 rounded-2xl border border-pink-200 bg-white p-2 shadow-2xl shadow-pink-500/10 backdrop-blur-xl">
+                            <div className="border-b border-pink-100 bg-pink-50/40 rounded-xl px-3 py-2.5">
                                 <p className="text-sm font-semibold text-zinc-900">
                                     {fullName}
                                 </p>
@@ -167,7 +180,7 @@ function Header({ user, onLogout, onMenuClick }) {
                                     {user?.email || ""}
                                 </p>
 
-                                <span className="mt-2 inline-block rounded-full border border-sky-200 bg-sky-100/70 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">
+                                <span className="mt-2 inline-block rounded-full border border-pink-200 bg-pink-100/70 px-2.5 py-0.5 text-[11px] font-semibold text-pink-700">
                                     {roleName}
                                 </span>
                             </div>
@@ -175,7 +188,7 @@ function Header({ user, onLogout, onMenuClick }) {
                             <button
                                 type="button"
                                 onClick={handleLogout}
-                                className="mt-2 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-sky-600 transition hover:bg-sky-50 hover:text-sky-700"
+                                className="mt-2 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-pink-600 transition hover:bg-pink-50 hover:text-pink-700"
                             >
                                 <LogOut size={16} />
                                 Sign Out

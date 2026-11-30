@@ -1,4 +1,4 @@
-
+﻿
 import {
     Plus,
     Search,
@@ -47,14 +47,14 @@ export default function LoanTypeTable({
         }
 
         return sortDirection === "asc" ? (
-            <ArrowUp size={14} className="text-sky-400" />
+            <ArrowUp size={14} className="text-pink-600" />
         ) : (
-            <ArrowDown size={14} className="text-sky-400" />
+            <ArrowDown size={14} className="text-pink-600" />
         );
     };
 
     const controlClass =
-        "rounded-xl border border-sky-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-sky-500/70 focus:bg-sky-100/60 focus:ring-4 focus:ring-sky-500/10";
+        "rounded-xl border border-pink-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-pink-500/70 focus:bg-pink-100/60 focus:ring-4 focus:ring-pink-500/10";
 
     const startRecord =
         totalRecords === 0 ? 0 : (pageNumber - 1) * pageSize + 1;
@@ -100,9 +100,9 @@ export default function LoanTypeTable({
             )}
 
             {/* Loan Types Table */}
-            <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-xl shadow-sky-500/5">
+            <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-xl shadow-pink-500/5">
                 {/* Table Controls */}
-                <div className="flex flex-col gap-3 border-b border-sky-100 p-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-3 border-b border-pink-100 p-5 lg:flex-row lg:items-center lg:justify-between">
                     <div>
                         <h2 className="font-semibold text-zinc-900">
                             All Loan Types
@@ -166,13 +166,13 @@ export default function LoanTypeTable({
                 {/* Table */}
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-sky-100 bg-sky-50/50 text-xs uppercase tracking-wider text-zinc-500">
+                        <thead className="border-b border-pink-100 bg-pink-50/50 text-xs uppercase tracking-wider text-zinc-500">
                             <tr>
                                 <th className="px-6 py-4">
                                     <button
                                         type="button"
                                         onClick={() => onSort("name")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Loan Type {renderSortIcon("name")}
                                     </button>
@@ -182,7 +182,7 @@ export default function LoanTypeTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("code")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Code {renderSortIcon("code")}
                                     </button>
@@ -196,7 +196,7 @@ export default function LoanTypeTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("interestRate")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Interest {renderSortIcon("interestRate")}
                                     </button>
@@ -214,7 +214,7 @@ export default function LoanTypeTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("isActive")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Status {renderSortIcon("isActive")}
                                     </button>
@@ -226,7 +226,7 @@ export default function LoanTypeTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-sky-50">
+                        <tbody className="divide-y divide-pink-50">
                             {loading ? (
                                 <tr>
                                     <td
@@ -249,11 +249,11 @@ export default function LoanTypeTable({
                                 loanTypes.map((loanType) => (
                                     <tr
                                         key={loanType.id}
-                                        className="transition hover:bg-sky-50/50"
+                                        className="transition hover:bg-pink-50/50"
                                     >
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/15 text-sky-400">
+                                                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-pink-500/25 bg-pink-500/15 text-pink-600">
                                                     <Banknote size={19} />
                                                 </div>
 
@@ -269,7 +269,7 @@ export default function LoanTypeTable({
                                         </td>
 
                                         <td className="px-6 py-4">
-                                            <span className="rounded-lg border border-sky-100 bg-sky-50/60 px-3 py-1 text-xs font-semibold text-sky-300">
+                                            <span className="rounded-lg border border-pink-100 bg-pink-50/60 px-3 py-1 text-xs font-semibold text-pink-700">
                                                 {loanType.code}
                                             </span>
                                         </td>
@@ -296,7 +296,7 @@ export default function LoanTypeTable({
                                         <td className="px-6 py-4">
                                             <span className={
                                                 loanType.requiresGuarantor
-                                                    ? "text-sky-400"
+                                                    ? "text-pink-600"
                                                     : "text-zinc-500"
                                             }>
                                                 {loanType.requiresGuarantor ? "Required" : "Not required"}
@@ -322,7 +322,7 @@ export default function LoanTypeTable({
                                                         <button
                                                             type="button"
                                                             onClick={() => onEdit(loanType)}
-                                                            className="rounded-lg p-2 text-sky-400 transition hover:bg-sky-500/15 hover:text-sky-300"
+                                                            className="rounded-lg p-2 text-pink-600 transition hover:bg-pink-500/15 hover:text-pink-700"
                                                             title="Edit loan type"
                                                         >
                                                             <Pencil size={17} />
@@ -333,7 +333,7 @@ export default function LoanTypeTable({
                                                             onClick={() => onStatusChange(loanType)}
                                                             className={`rounded-lg p-2 transition ${
                                                                 loanType.isActive
-                                                                    ? "text-sky-400 hover:bg-sky-500/15"
+                                                                    ? "text-pink-600 hover:bg-pink-500/15"
                                                                     : "text-emerald-400 hover:bg-emerald-500/15"
                                                             }`}
                                                             title={loanType.isActive ? "Deactivate" : "Activate"}
@@ -361,7 +361,7 @@ export default function LoanTypeTable({
                 </div>
 
                 {/* Pagination */}
-                <div className="flex flex-col items-center justify-between gap-3 border-t border-sky-100 px-6 py-4 sm:flex-row">
+                <div className="flex flex-col items-center justify-between gap-3 border-t border-pink-100 px-6 py-4 sm:flex-row">
                     <p className="text-xs text-zinc-500">
                         Showing {startRecord}–{endRecord} of {totalRecords} loan types
                     </p>

@@ -25,12 +25,12 @@ function RoleMenuTable({
             return <ArrowUpDown size={14} className="text-zinc-500" />;
         }
         return sortDirection === "asc"
-            ? <ArrowUp size={14} className="text-sky-400" />
-            : <ArrowDown size={14} className="text-sky-400" />;
+            ? <ArrowUp size={14} className="text-pink-600" />
+            : <ArrowDown size={14} className="text-pink-600" />;
     };
 
     const controlClass =
-        "rounded-xl border border-sky-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-sky-500/70 focus:bg-sky-100/60 focus:ring-4 focus:ring-sky-500/10";
+        "rounded-xl border border-pink-100 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-pink-500/70 focus:bg-pink-100/60 focus:ring-4 focus:ring-pink-500/10";
 
     const startRecord = totalRecords === 0 ? 0 : (pageNumber - 1) * pageSize + 1;
     const endRecord = Math.min(pageNumber * pageSize, totalRecords);
@@ -71,7 +71,7 @@ function RoleMenuTable({
 
             {/* Summary Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-sky-100 bg-white p-5 shadow-xl shadow-sky-500/5">
+                <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-xl shadow-pink-500/5">
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-sm text-zinc-500">Total Assignments</p>
@@ -80,13 +80,13 @@ function RoleMenuTable({
                             </h2>
                         </div>
 
-                        <div className="rounded-xl border border-sky-500/25 bg-sky-500/15 p-3 text-sky-400">
+                        <div className="rounded-xl border border-pink-500/25 bg-pink-500/15 p-3 text-pink-600">
                             <ListChecks size={22} />
                         </div>
                     </div>
                 </div>
 
-                <div className="rounded-2xl border border-sky-100 bg-white p-5 shadow-xl shadow-sky-500/5">
+                <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-xl shadow-pink-500/5">
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-sm text-zinc-500">Available Roles</p>
@@ -103,9 +103,9 @@ function RoleMenuTable({
             </div>
 
             {/* Table Card */}
-            <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-xl shadow-sky-500/5">
+            <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-xl shadow-pink-500/5">
                 {/* Search, Filter & Refresh */}
-                <div className="flex flex-col gap-3 border-b border-sky-100 p-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-3 border-b border-pink-100 p-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                         <div className="relative w-full sm:max-w-xs">
                             <Search
@@ -152,7 +152,7 @@ function RoleMenuTable({
                         <button
                             type="button"
                             onClick={onRefresh}
-                            className="flex items-center justify-center gap-2 rounded-xl border border-sky-100 bg-sky-50/50 px-4 py-2 text-sm text-zinc-700 transition hover:bg-sky-100/60 hover:text-zinc-900"
+                            className="flex items-center justify-center gap-2 rounded-xl border border-pink-100 bg-pink-50/50 px-4 py-2 text-sm text-zinc-700 transition hover:bg-pink-100/60 hover:text-zinc-900"
                         >
                             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
                             Refresh
@@ -163,14 +163,14 @@ function RoleMenuTable({
                 {/* Table */}
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-sky-100 bg-sky-50/50 text-xs uppercase tracking-wider text-zinc-500">
+                        <thead className="border-b border-pink-100 bg-pink-50/50 text-xs uppercase tracking-wider text-zinc-500">
                             <tr>
                                 <th className="px-5 py-4 font-semibold">Role</th>
                                 <th className="px-5 py-4">
                                     <button
                                         type="button"
                                         onClick={() => onSort("menuName")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Menu {renderSortIcon("menuName")}
                                     </button>
@@ -179,7 +179,7 @@ function RoleMenuTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("menuKey")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Key {renderSortIcon("menuKey")}
                                     </button>
@@ -189,7 +189,7 @@ function RoleMenuTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("displayOrder")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Order {renderSortIcon("displayOrder")}
                                     </button>
@@ -198,7 +198,7 @@ function RoleMenuTable({
                                     <button
                                         type="button"
                                         onClick={() => onSort("createdAt")}
-                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-sky-400"
+                                        className="inline-flex items-center gap-1.5 font-semibold uppercase hover:text-pink-600"
                                     >
                                         Assigned At {renderSortIcon("createdAt")}
                                     </button>
@@ -211,7 +211,7 @@ function RoleMenuTable({
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-sky-50">
+                        <tbody className="divide-y divide-pink-50">
                             {loading ? (
                                 <tr>
                                     <td
@@ -234,10 +234,10 @@ function RoleMenuTable({
                                 roleMenus.map((item) => (
                                     <tr
                                         key={item.id}
-                                        className="transition hover:bg-sky-50/50"
+                                        className="transition hover:bg-pink-50/50"
                                     >
                                         <td className="px-5 py-4">
-                                            <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">
+                                            <span className="rounded-full border border-pink-500/25 bg-pink-500/10 px-3 py-1 text-xs font-medium text-pink-700">
                                                 {getRoleName(item.roleId)}
                                             </span>
                                         </td>
@@ -247,7 +247,7 @@ function RoleMenuTable({
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <span className="rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1 text-xs font-medium text-sky-300">
+                                            <span className="rounded-lg border border-pink-100 bg-pink-50/60 px-2.5 py-1 text-xs font-medium text-pink-700">
                                                 {item.menuKey}
                                             </span>
                                         </td>
@@ -289,7 +289,7 @@ function RoleMenuTable({
                 </div>
 
                 {/* Pagination Footer */}
-                <div className="flex flex-col items-center justify-between gap-3 border-t border-sky-100 px-5 py-4 sm:flex-row">
+                <div className="flex flex-col items-center justify-between gap-3 border-t border-pink-100 px-5 py-4 sm:flex-row">
                     <p className="text-xs text-zinc-500">
                         Showing {startRecord}–{endRecord} of {totalRecords} assignments
                     </p>

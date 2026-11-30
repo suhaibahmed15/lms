@@ -11,7 +11,7 @@ import {
     verifyRepayment,
     rejectRepayment
 } from "../services/repaymentService";
-import { getAllLoans, getMyLoans } from "../services/loanService";
+import { getMyLoans } from "../services/loanService";
 import { getMyRole } from "../services/roleService";
 import { getEffectivePermissionsByUser } from "../services/permissionService";
 import { getCurrentUser, getUserId } from "../utils/auth";
@@ -21,7 +21,8 @@ export default function Repayments() {
 
     const [payments, setPayments] = useState([]);
     const [pendingPayments, setPendingPayments] = useState([]);
-    const [activeLoans, setActiveLoans] = useState([]);
+    const [myPayments, setMyPayments] = useState([]);
+    const [myActiveLoans, setMyActiveLoans] = useState([]);
 
     const [activeTab, setActiveTab] = useState("all");
     const [loading, setLoading] = useState(false);
@@ -40,43 +41,49 @@ export default function Repayments() {
 
     const [canSubmit, setCanSubmit] = useState(false);
     const [canVerify, setCanVerify] = useState(false);
-    const [isCustomer, setIsCustomer] = useState(false);
+    const [isStaff, setIsStaff] = useState(false);
 
     const [isSubmitOpen, setIsSubmitOpen] = useState(false);
     const [isDecisionOpen, setIsDecisionOpen] = useState(false);
     const [decisionType, setDecisionType] = useState("verify");
     const [selectedPayment, setSelectedPayment] = useState(null);
 
-    // Load permissions
+    // Load permissions & role
     const loadPermissions = useCallback(async () => {
         try {
             const userId = getUserId();
             if (!userId) return;
 
             const [roleRes, permRes] = await Promise.all([
-                getMyRole(),
-                getEffectivePermissionsByUser(userId)
+                getMyRole().catch(() => null),
+                getEffectivePermissionsByUser(userId).catch(() => [])
             ]);
 
             const roleKey = (roleRes?.data?.key || roleRes?.key || "").toUpperCase();
             const isAdmin = roleKey === "ADMIN";
+            const isManager = roleKey === "MANAGER";
+            const staff = isAdmin || isManager || roleKey === "OFFICER";
+            setIsStaff(staff);
+
             const perms = Array.isArray(permRes?.data) ? permRes.data : Array.isArray(permRes) ? permRes : [];
             const permKeys = perms.map((p) => p.key?.toUpperCase());
 
-            const customer = roleKey === "CUSTOMER";
-            setIsCustomer(customer);
-
             setCanSubmit(
                 isAdmin ||
-                customer ||
+                roleKey === "CUSTOMER" ||
                 permKeys.includes("REPAYMENT_CREATE")
             );
 
             setCanVerify(
                 isAdmin ||
-                roleKey === "MANAGER" ||
+                isManager ||
                 permKeys.includes("REPAYMENT_VERIFY")
             );
+
+            // Default active tab: staff sees "all", regular customer sees "my"
+            if (!staff) {
+                setActiveTab("my");
+            }
         } catch {
             // Ignore
         }
@@ -94,9 +101,14 @@ export default function Repayments() {
                 statusKey: statusFilter || undefined
             };
 
-            const response = isCustomer
-                ? await getMyRepayments(params)
-                : await getAllRepayments(params);
+            let response;
+            if (activeTab === "my") {
+                response = await getMyRepayments(params);
+            } else {
+                response = isStaff
+                    ? await getAllRepayments(params)
+                    : await getMyRepayments(params);
+            }
 
             const records = Array.isArray(response?.data)
                 ? response.data
@@ -104,18 +116,24 @@ export default function Repayments() {
                     ? response
                     : [];
 
-            setPayments(records);
+            if (activeTab === "my") {
+                setMyPayments(records);
+            } else {
+                setPayments(records);
+            }
+
             setTotalRecords(response?.totalRecords ?? records.length);
             setTotalPages(response?.totalPages ?? 0);
         } catch (err) {
             setError(err.response?.data?.message || "Unable to load repayments.");
             setPayments([]);
+            setMyPayments([]);
             setTotalRecords(0);
             setTotalPages(0);
         } finally {
             setLoading(false);
         }
-    }, [isCustomer, pageNumber, pageSize, search, statusFilter]);
+    }, [activeTab, isStaff, pageNumber, pageSize, search, statusFilter]);
 
     const fetchPending = useCallback(async () => {
         if (!canVerify) return;
@@ -142,20 +160,24 @@ export default function Repayments() {
         }
     }, [canVerify, fetchPending]);
 
-    // Open submit payment modal
+    // Open submit payment modal - ONLY LOADS CURRENT USER'S OWN LOANS
+    // Staff cannot pay other customers' installments; anyone paying only pays their own!
     const handleOpenSubmit = async () => {
         try {
             setError("");
             setModalError("");
-            const loansRes = isCustomer
-                ? await getMyLoans({ statusKey: "LOAN_ACTIVE", pageSize: 50 })
-                : await getAllLoans({ statusKey: "LOAN_ACTIVE", pageSize: 50 });
-
+            const loansRes = await getMyLoans({ statusKey: "LOAN_ACTIVE", pageSize: 50 });
             const list = Array.isArray(loansRes?.data) ? loansRes.data : Array.isArray(loansRes) ? loansRes : [];
-            setActiveLoans(list);
+            setMyActiveLoans(list);
+
+            if (list.length === 0) {
+                setError("You do not have any active personal loans registered in your account to pay installments for.");
+                return;
+            }
+
             setIsSubmitOpen(true);
         } catch (err) {
-            setError(err.response?.data?.message || "Unable to load active loans.");
+            setError(err.response?.data?.message || "Unable to load your personal active loans.");
         }
     };
 
@@ -228,8 +250,12 @@ export default function Repayments() {
                 <RepaymentTable
                     payments={payments}
                     pendingPayments={pendingPayments}
+                    myPayments={myPayments}
                     activeTab={activeTab}
-                    onTabChange={setActiveTab}
+                    onTabChange={(tab) => {
+                        setActiveTab(tab);
+                        setPageNumber(1);
+                    }}
                     loading={loading}
                     error={error}
                     success={success}
@@ -249,11 +275,12 @@ export default function Repayments() {
                     onRejectPayment={handleReject}
                     canSubmit={canSubmit}
                     canVerify={canVerify}
+                    isStaff={isStaff}
                 />
 
                 <SubmitPaymentModal
                     isOpen={isSubmitOpen}
-                    loans={activeLoans}
+                    loans={myActiveLoans}
                     onClose={() => { if (!modalLoading) setIsSubmitOpen(false); }}
                     onSubmit={handleSubmitPayment}
                     loading={modalLoading}

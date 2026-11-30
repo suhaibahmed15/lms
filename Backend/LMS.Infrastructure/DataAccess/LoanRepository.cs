@@ -29,6 +29,8 @@ public class LoanRepository : ILoanRepository
             .Include(l => l.DisbursedByUser)
             .Include(l => l.LoanApplication)
                 .ThenInclude(a => a.LoanType)
+            .Include(l => l.LoanApplication)
+                .ThenInclude(a => a.AssignedToUser)
             .Where(l => !l.IsDeleted);
 
         if (customerId.HasValue)
@@ -75,6 +77,8 @@ public class LoanRepository : ILoanRepository
             .Include(l => l.DisbursedByUser)
             .Include(l => l.LoanApplication)
                 .ThenInclude(a => a.LoanType)
+            .Include(l => l.LoanApplication)
+                .ThenInclude(a => a.AssignedToUser)
             .FirstOrDefaultAsync(l => l.Id == loanId && !l.IsDeleted);
     }
 
@@ -87,6 +91,8 @@ public class LoanRepository : ILoanRepository
             .Include(l => l.DisbursedByUser)
             .Include(l => l.LoanApplication)
                 .ThenInclude(a => a.LoanType)
+            .Include(l => l.LoanApplication)
+                .ThenInclude(a => a.AssignedToUser)
             .Include(l => l.RepaymentSchedules)
                 .ThenInclude(rs => rs.Status)
             .Include(l => l.Repayments)

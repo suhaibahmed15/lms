@@ -1,4 +1,4 @@
-import {
+﻿import {
     Compass,
     Calculator,
     UserCheck,
@@ -12,39 +12,39 @@ export default function HowItWorks() {
             number: "01",
             title: "Explore Loan Options",
             description: "Review our structured loan schemes, compare interest rates, and evaluate financing limits tailored for personal, vehicle, SME business, or mortgage needs.",
-            icon: <Compass size={24} className="text-sky-600" />
+            icon: <Compass size={24} className="text-pink-600" />
         },
         {
             number: "02",
             title: "Calculate Estimated Installments",
             description: "Use our interactive financial calculator to experiment with loan amounts and repayment durations. Review your estimated monthly installment (EMI) with zero obligation.",
-            icon: <Calculator size={24} className="text-sky-600" />
+            icon: <Calculator size={24} className="text-pink-600" />
         },
         {
             number: "03",
             title: "Create an Account or Log In",
             description: "Access your customer portal in two minutes. Verify your email and contact information securely to unlock formal application processing.",
-            icon: <UserCheck size={24} className="text-sky-600" />
+            icon: <UserCheck size={24} className="text-pink-600" />
         },
         {
             number: "04",
             title: "Submit Your Loan Application",
             description: "Complete your online application with required documentation, register a guarantor if required by your scheme, and track credit review in real time.",
-            icon: <FileCheck2 size={24} className="text-sky-600" />
+            icon: <FileCheck2 size={24} className="text-pink-600" />
         }
     ];
 
     return (
-        <section id="how-it-works" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-sky-50/25 to-[#ffffff] border-t border-sky-100 text-zinc-900">
+        <section id="how-it-works" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-pink-50/25 to-[#ffffff] border-t border-pink-100 text-zinc-900">
             {/* Ambient subtle glow */}
-            <div className="pointer-events-none absolute top-12 right-10 h-72 w-72 rounded-full bg-sky-200/30 blur-3xl" />
+            <div className="pointer-events-none absolute top-12 right-10 h-72 w-72 rounded-full bg-pink-200/30 blur-3xl" />
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-100/70 px-3.5 py-1 text-xs font-bold text-sky-700 shadow-sm">
-                        <Sparkles size={13} className="text-sky-600" />
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-100/70 px-3.5 py-1 text-xs font-bold text-pink-700 shadow-sm">
+                        <Sparkles size={13} className="text-pink-600" />
                         <span>Simple 4-Step Customer Journey</span>
                     </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
@@ -60,15 +60,15 @@ export default function HowItWorks() {
                     {steps.map((step) => (
                         <div
                             key={step.number}
-                            className="relative flex flex-col justify-between rounded-3xl border border-sky-200/80 bg-white p-6 shadow-md shadow-sky-500/5 transition-all duration-300 hover:border-sky-400 hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1"
+                            className="relative flex flex-col justify-between rounded-3xl border border-pink-200/80 bg-white p-6 shadow-md shadow-pink-500/5 transition-all duration-300 hover:border-pink-400 hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1"
                         >
                             <div>
                                 {/* Step Number & Icon */}
                                 <div className="flex items-center justify-between mb-5">
-                                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-200 bg-sky-50/70 shadow-sm">
+                                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-pink-200 bg-pink-50/70 shadow-sm">
                                         {step.icon}
                                     </div>
-                                    <span className="font-mono text-2xl font-black text-sky-200">
+                                    <span className="font-mono text-2xl font-black text-pink-200">
                                         {step.number}
                                     </span>
                                 </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Modal, Button, Textarea, Form } from "../../components/common";
 
 const formatAmount = (amount) =>
@@ -73,7 +73,7 @@ export default function VerifyRejectPaymentModal({
                     required={!isVerify}
                 />
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-sky-100">
+                <div className="flex justify-end gap-3 pt-4 border-t border-pink-100">
                     <Button
                         type="button"
                         variant="secondary"

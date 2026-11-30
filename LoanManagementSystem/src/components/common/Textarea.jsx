@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+﻿import { forwardRef } from "react";
 
 const Textarea = forwardRef(function Textarea(
     {
@@ -26,7 +26,7 @@ const Textarea = forwardRef(function Textarea(
                     className="mb-1.5 block text-sm font-medium text-zinc-700"
                 >
                     {label}
-                    {required && <span className="ml-1 text-sky-500">*</span>}
+                    {required && <span className="ml-1 text-pink-500">*</span>}
                 </label>
             )}
 
@@ -40,10 +40,10 @@ const Textarea = forwardRef(function Textarea(
                 rows={rows}
                 required={required}
                 disabled={disabled}
-                className={`w-full resize-none rounded-xl border bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition duration-150 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 disabled:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`w-full resize-none rounded-xl border bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition duration-150 focus:border-pink-500 focus:ring-4 focus:ring-pink-500/15 disabled:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60 ${
                     error
                         ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-zinc-200 hover:border-sky-300 focus:border-sky-500"
+                        : "border-zinc-200 hover:border-pink-300 focus:border-pink-500"
                 } ${textareaClassName}`}
                 {...props}
             />
