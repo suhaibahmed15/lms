@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { openAIChatbot } from "../common/FloatingAIChatbot";
 import {
     Wallet,FileText,LayoutDashboard, Users,  Settings,ShieldCheck,
     CircleHelp,
@@ -100,10 +99,6 @@ function Sidebar({ menus = [], onClose }) {
                 const routeKey = (menu.route && menu.route.trim())
                     ? menu.route.trim().toLowerCase()
                     : null;
-
-                if (routeKey && (routeKey.includes("ai-") || routeKey.includes("chatbot") || routeKey === "/ai")) {
-                    return false;
-                }
 
                 if (routeKey && seenRoutes.has(routeKey)) {
                     return false;
@@ -210,41 +205,9 @@ function Sidebar({ menus = [], onClose }) {
 
             {/* Scrollable Navigation */}
             <nav className="flex-1 space-y-2 overflow-y-auto px-3 py-5 custom-scrollbar">
-                <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-[2px] text-pink-900/60">
+                <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[2px] text-pink-900/60">
                     Navigation
                 </p>
-
-                {/* Always-Visible AI Loan Copilot Menu Item */}
-                <button
-                    type="button"
-                    onClick={() => {
-                        openAIChatbot();
-                        if (onClose) onClose();
-                    }}
-                    className="group mb-3 flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-3 text-left transition-all duration-200 border border-pink-200/90 bg-gradient-to-r from-pink-50/80 via-white to-pink-50/40 text-pink-900 hover:border-pink-300 hover:bg-pink-100/50 hover:shadow-md hover:shadow-pink-500/10"
-                >
-                    <div className="flex items-center gap-2.5">
-                        <span className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${
-                            location.pathname === "/ai-chatbot" || location.pathname === "/ai-analysis" || location.pathname === "/chatbot"
-                                ? "bg-white/20 text-white"
-                                : "bg-pink-100 text-pink-600 group-hover:scale-105"
-                        }`}>
-                            <Bot size={18} />
-                        </span>
-                        <div>
-                            <span className="block text-[10px] font-extrabold uppercase tracking-wider text-pink-500 leading-tight">
-                                Smart Copilot
-                            </span>
-                            <span className="block text-xs font-bold leading-tight text-zinc-900 group-hover:text-pink-700">
-                                AI Loan Assistant
-                            </span>
-                        </div>
-                    </div>
-                    <span className="flex items-center gap-0.5 rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-extrabold text-pink-600 border border-pink-200">
-                        <Sparkles size={10} className="text-pink-500 animate-pulse" />
-                        AI
-                    </span>
-                </button>
 
                 {parentMenus.map((parent) => {
                     const childMenus = getChildMenus(parent.id);

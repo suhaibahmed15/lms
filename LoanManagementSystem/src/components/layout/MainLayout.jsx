@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Loading from "../common/Loading";
-import FloatingAIChatbot from "../common/FloatingAIChatbot";
 import { getMenusByUser } from "../../services/menuService";
 import {
     getUserId,
@@ -44,7 +43,12 @@ function MainLayout({ children, user, onLogout }) {
                 : response?.data || [];
 
             const activeMenus = menuData
-                .filter((menu) => menu.isActive)
+                .filter((menu) => {
+                    if (!menu.isActive) return false;
+                    const key = (menu.key || "").toUpperCase();
+                    const route = (menu.route || "").toLowerCase();
+                    return key !== "AUDIT_LOGS" && !route.includes("audit-log") && !route.includes("auditlog");
+                })
                 .sort((a, b) => a.displayOrder - b.displayOrder);
 
             setMenus(activeMenus);
@@ -152,9 +156,6 @@ function MainLayout({ children, user, onLogout }) {
 
                 </main>
             </div>
-
-            {/* Global Floating AI Loan Copilot Widget */}
-            <FloatingAIChatbot />
         </div>
     );
 }

@@ -93,8 +93,9 @@ export default function LandingFooter() {
                             Support Desk
                         </h4>
                         <p className="text-zinc-600 leading-relaxed font-medium">
-                            Central Corporate Towers, Suite 400<br />
-                            Financial Boulevard<br />
+                             GPC 13 Astrik St, Block 5 Clifton
+                             <br /> Karachi, 64500, Pakistan
+                            <br />
                             support@lms.local
                         </p>
                     </div>

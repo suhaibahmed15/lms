@@ -9,7 +9,6 @@ import FaqSection from "../components/landing/FaqSection";
 import ContactSection from "../components/landing/ContactSection";
 import LandingFooter from "../components/landing/LandingFooter";
 import ApplyLoanModal from "../components/landing/ApplyLoanModal";
-import FloatingAIChatbot from "../components/common/FloatingAIChatbot";
 import "../components/landing/LandingPage.css";
 
 export default function LandingPage() {
@@ -75,9 +74,6 @@ export default function LandingPage() {
                 onClose={handleCloseApplyModal}
                 selectedLoanType={selectedLoanTypeForModal}
             />
-
-            {/* Public Floating AI Assistant */}
-            <FloatingAIChatbot />
         </div>
     );
 }

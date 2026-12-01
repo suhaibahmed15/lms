@@ -59,7 +59,7 @@ export default function ContactSection() {
                                     <div>
                                         <p className="font-bold text-zinc-900">Central Banking Tower</p>
                                         <p className="text-zinc-600 leading-relaxed mt-0.5">
-                                            Level 14, Financial District Boulevard, Corporate Center, Suite 400
+                                            GPC 13 Astrik St, Block 5 Clifton, Karachi, 64500, Pakistan
                                         </p>
                                     </div>
                                 </div>
@@ -120,7 +120,7 @@ export default function ContactSection() {
                                             required
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                            placeholder="John Doe"
+                                            placeholder="Ahmed Ali"
                                             className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500/15"
                                         />
                                     </div>
@@ -133,7 +133,7 @@ export default function ContactSection() {
                                             required
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                            placeholder="you@domain.com"
+                                            placeholder="you@gmail.com"
                                             className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500/15"
                                         />
                                     </div>

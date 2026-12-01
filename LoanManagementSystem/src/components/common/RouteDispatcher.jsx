@@ -17,19 +17,29 @@ import LoanGuarantors from "../../pages/LoanGuarantors";
 import Loans from "../../pages/Loans";
 import Repayments from "../../pages/Repayments";
 import RepaymentSchedules from "../../pages/RepaymentSchedules";
-import AuditLogs from "../../pages/AuditLogs";
 import Reports from "../../pages/Reports";
 import Statuses from "../../pages/Statuses";
-import { openAIChatbot } from "./FloatingAIChatbot";
+import AIAnalysis from "../../pages/AIAnalysis";
+import AIReportSummary from "../../pages/AIReportSummary";
+import AILoanAssistant from "../../pages/AILoanAssistant";
+import AITokenUsage from "../../pages/AITokenUsage";
 
 export default function RouteDispatcher() {
     const location = useLocation();
     const path = (location.pathname || "").toLowerCase().replace(/^\/+|\/+$/g, "");
 
-    // AI Loan Chatbot - Opens floating chatbot drawer instead of a separate page
-    if (path.includes("ai") || path.includes("chat") || path.includes("analysis") || path.includes("bot")) {
-        openAIChatbot();
-        return <Navigate to="/dashboard" replace />;
+    // AI Intelligence Routes
+    if (path.includes("token-usage") || path.includes("token_usage") || path.includes("tokens")) {
+        return <AITokenUsage />;
+    }
+    if (path.includes("ai-analysis") || path.includes("ai_analysis")) {
+        return <AIAnalysis />;
+    }
+    if (path.includes("report-summary") || path.includes("report_summary") || path.includes("summary")) {
+        return <AIReportSummary />;
+    }
+    if (path.includes("loan-assistant") || path.includes("loan_assistant") || path.includes("assistant")) {
+        return <AILoanAssistant />;
     }
 
     // Dashboard
@@ -81,11 +91,6 @@ export default function RouteDispatcher() {
     }
     if (path.includes("type") || path.includes("product")) {
         return <LoanTypes />;
-    }
-
-    // Audit Logs
-    if (path.includes("audit") || path.includes("log")) {
-        return <AuditLogs />;
     }
 
     // Reports

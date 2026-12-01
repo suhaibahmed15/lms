@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronDown, LogOut, Bot, Sparkles } from "lucide-react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { getMyRole } from "../../services/roleService";
 import { logoutUser } from "../../utils/auth";
-import { openAIChatbot } from "../common/FloatingAIChatbot";
 
 function Header({ user, onLogout, onMenuClick }) {
     const [showProfile, setShowProfile] = useState(false);
@@ -104,18 +103,6 @@ function Header({ user, onLogout, onMenuClick }) {
 
             {/* Right Section */}
             <div className="flex items-center gap-3">
-                {/* AI Copilot Quick Launch */}
-                <button
-                    type="button"
-                    onClick={() => openAIChatbot()}
-                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/25 hover:scale-[1.02] active:scale-[0.98] transition"
-                    title="Open AI Banking Assistant"
-                >
-                    <Bot size={15} />
-                    <span className="hidden sm:inline">AI Assistant</span>
-                    <Sparkles size={13} className="text-amber-300 animate-pulse" />
-                </button>
-
                 {/* Notifications */}
                 <button
                     type="button"

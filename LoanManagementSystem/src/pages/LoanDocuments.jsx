@@ -1,4 +1,4 @@
-﻿
+
 import { useCallback, useEffect, useState } from "react";
 import MainLayout from "../components/layout/MainLayout";
 
@@ -185,9 +185,17 @@ export default function LoanDocuments() {
         } catch (err) {
             console.error("Document upload error:", err);
 
+            const validationErrors = err.response?.data?.errors
+                ? Object.values(err.response.data.errors).flat().join(" ")
+                : "";
+
             setModalError(
                 err.response?.data?.message ||
-                "Unable to upload document."
+                validationErrors ||
+                err.response?.data?.title ||
+                (err.response?.status === 403
+                    ? "You do not have permission to upload documents for this application."
+                    : "Unable to upload document.")
             );
         } finally {
             setModalLoading(false);

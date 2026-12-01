@@ -21,7 +21,6 @@ import StatusDonutChart from "../components/dashboard/StatusDonutChart";
 import PortfolioBarChart from "../components/dashboard/PortfolioBarChart";
 import MetricGauges from "../components/dashboard/MetricGauges";
 import OfficerWorkloadTable from "../components/dashboard/OfficerWorkloadTable";
-import { openAIChatbot } from "../components/common/FloatingAIChatbot";
 
 import { getDashboardSummary } from "../services/dashboardService";
 import { getCurrentUser } from "../utils/auth";
@@ -127,59 +126,58 @@ function Dashboard() {
                     </div>
                 ) : (
                     <>
-                        {/* AI Loan Copilot & Advisory Card */}
-                        <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500/10 via-rose-500/5 to-white p-5 sm:p-6 shadow-sm">
-                            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                                <div className="flex items-start gap-4">
-                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-md shadow-pink-500/30">
-                                        <Bot size={24} />
-                                    </div>
+                        {/* Employee AI Intelligence Suite (Only visible to authorized staff) */}
+                        {roleKey && roleKey !== "CUSTOMER" && (
+                            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                                <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500/10 via-rose-500/5 to-white p-5 shadow-sm flex items-center justify-between gap-3">
                                     <div>
-                                        <div className="flex items-center gap-2">
-                                            <h2 className="text-base font-bold text-zinc-900 tracking-tight">
-                                                AI Loan Copilot & Financial Assistant
-                                            </h2>
-                                            <span className="flex items-center gap-1 rounded-full bg-pink-100 border border-pink-200 px-2.5 py-0.5 text-[10px] font-extrabold text-pink-700">
-                                                <Sparkles size={11} className="text-pink-600 animate-pulse" />
-                                                Live AI
-                                            </span>
-                                        </div>
-                                        <p className="mt-1 text-xs text-zinc-600 max-w-xl">
-                                            Need instant answers on active loan products, EMI schedules, borrower eligibility, or repayment terms? Ask the AI Banking Copilot.
+                                        <h2 className="text-sm font-bold text-zinc-900">AI Loan Analysis</h2>
+                                        <p className="mt-1 text-xs text-zinc-600">
+                                            Evaluate application risks &amp; missing files.
                                         </p>
-                                        <div className="mt-3 flex flex-wrap items-center gap-2">
-                                            <span className="text-[11px] font-bold text-pink-600 flex items-center gap-1">
-                                                <Zap size={12} /> Try asking:
-                                            </span>
-                                            <button
-                                                type="button"
-                                                onClick={() => openAIChatbot("What loan schemes are available?")}
-                                                className="rounded-full border border-pink-200 bg-white px-3 py-1 text-[11px] font-medium text-zinc-700 hover:border-pink-400 hover:bg-pink-50 transition"
-                                            >
-                                                &quot;What loan schemes are available?&quot;
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => openAIChatbot("Calculate EMI for 500k PKR for 24 months")}
-                                                className="rounded-full border border-pink-200 bg-white px-3 py-1 text-[11px] font-medium text-zinc-700 hover:border-pink-400 hover:bg-pink-50 transition"
-                                            >
-                                                &quot;Calculate EMI for 500k PKR&quot;
-                                            </button>
-                                        </div>
                                     </div>
+                                    <Link
+                                        to="/ai-analysis"
+                                        className="shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition"
+                                    >
+                                        <Sparkles size={13} />
+                                        <span>Analyze</span>
+                                    </Link>
                                 </div>
 
-                                <button
-                                    type="button"
-                                    onClick={() => openAIChatbot()}
-                                    className="shrink-0 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-pink-500/25 hover:opacity-95 transition"
-                                >
-                                    <Bot size={16} />
-                                    <span>Open AI Chatbot</span>
-                                    <Sparkles size={14} className="text-amber-200" />
-                                </button>
+                                <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500/10 via-rose-500/5 to-white p-5 shadow-sm flex items-center justify-between gap-3">
+                                    <div>
+                                        <h2 className="text-sm font-bold text-zinc-900">AI Report Summary</h2>
+                                        <p className="mt-1 text-xs text-zinc-600">
+                                            Summarize portfolio &amp; delinquency reports.
+                                        </p>
+                                    </div>
+                                    <Link
+                                        to="/ai-report-summary"
+                                        className="shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition"
+                                    >
+                                        <FileText size={13} />
+                                        <span>Summarize</span>
+                                    </Link>
+                                </div>
+
+                                <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500/10 via-rose-500/5 to-white p-5 shadow-sm flex items-center justify-between gap-3">
+                                    <div>
+                                        <h2 className="text-sm font-bold text-zinc-900">AI Loan Assistant</h2>
+                                        <p className="mt-1 text-xs text-zinc-600">
+                                            Ask natural-language LMS data questions.
+                                        </p>
+                                    </div>
+                                    <Link
+                                        to="/ai-loan-assistant"
+                                        className="shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition"
+                                    >
+                                        <Bot size={13} />
+                                        <span>Ask Data</span>
+                                    </Link>
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         {/* 1. Primary Capital KPI Cards */}
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

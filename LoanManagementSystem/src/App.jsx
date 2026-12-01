@@ -37,10 +37,12 @@ import LoanGuarantors from "./pages/LoanGuarantors";
 import Loans from "./pages/Loans";
 import Repayments from "./pages/Repayments";
 import RepaymentSchedules from "./pages/RepaymentSchedules";
-import AuditLogs from "./pages/AuditLogs";
 import Reports from "./pages/Reports";
 import Statuses from "./pages/Statuses";
-import { openAIChatbot } from "./components/common/FloatingAIChatbot";
+import AIAnalysis from "./pages/AIAnalysis";
+import AIReportSummary from "./pages/AIReportSummary";
+import AILoanAssistant from "./pages/AILoanAssistant";
+import AITokenUsage from "./pages/AITokenUsage";
 
 // Utilities
 import {
@@ -48,13 +50,6 @@ import {
     isAuthenticated,
     setAuthSession
 } from "./utils/auth";
-
-function AIChatbotRedirect() {
-    useEffect(() => {
-        openAIChatbot();
-    }, []);
-    return <Navigate to="/dashboard" replace />;
-}
 
 function AuthPage({ onAuthChange, initialMode }) {
     const [searchParams] = useSearchParams();
@@ -218,9 +213,7 @@ function AppRoutes() {
                 <Route path="/payments" element={<Repayments />} />
                 <Route path="/loans/payments" element={<Repayments />} />
 
-                {/* Audit & Reports */}
-                <Route path="/audit-logs" element={<AuditLogs />} />
-                <Route path="/auditlogs" element={<AuditLogs />} />
+                {/* Reports */}
                 <Route path="/reports" element={<Reports />} />
                 <Route path="/reports/loans" element={<Reports />} />
                 <Route path="/reports/repayments" element={<Reports />} />
@@ -230,16 +223,11 @@ function AppRoutes() {
                 <Route path="/status" element={<Statuses />} />
                 <Route path="/workflow-statuses" element={<Statuses />} />
 
-                {/* AI Loan Assistant Chatbot - Launches floating copilot drawer */}
-                <Route path="/ai-chatbot" element={<AIChatbotRedirect />} />
-                <Route path="/chatbot" element={<AIChatbotRedirect />} />
-                <Route path="/chat" element={<AIChatbotRedirect />} />
-                <Route path="/ai-analysis" element={<AIChatbotRedirect />} />
-                <Route path="/ai" element={<AIChatbotRedirect />} />
-                <Route path="/analysis" element={<AIChatbotRedirect />} />
-                <Route path="/loan-processing/ai-analysis" element={<AIChatbotRedirect />} />
-                <Route path="/loans/ai-analysis" element={<AIChatbotRedirect />} />
-                <Route path="/loans/chatbot" element={<AIChatbotRedirect />} />
+                {/* AI Intelligence Suite (Employee & Admin Authorized Features) */}
+                <Route path="/ai-analysis" element={<AIAnalysis />} />
+                <Route path="/ai-report-summary" element={<AIReportSummary />} />
+                <Route path="/ai-loan-assistant" element={<AILoanAssistant />} />
+                <Route path="/ai-token-usage" element={<AITokenUsage />} />
 
                 {/* Catch any other authenticated route, resolving to the appropriate view without ever redirecting to landing */}
                 <Route path="*" element={<RouteDispatcher />} />
