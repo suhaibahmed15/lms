@@ -3,18 +3,16 @@ import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Loading from "../common/Loading";
 import { getMenusByUser } from "../../services/menuService";
-import {
-    getUserId,
-    isAuthenticated,
-    AUTH_CHANGED_EVENT,
-    MENUS_UPDATED_EVENT
-} from "../../utils/auth";
+import { getUserId, getCurrentUser, isAuthenticated, AUTH_CHANGED_EVENT, MENUS_UPDATED_EVENT } from "../../utils/auth";
 
 function MainLayout({ children, user, onLogout }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [menus, setMenus] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [storedUser, setStoredUser] = useState(() => getCurrentUser());
+
+    const resolvedUser = user || storedUser;
 
     const fetchMenus = useCallback(async () => {
         if (!isAuthenticated()) {
@@ -68,9 +66,10 @@ function MainLayout({ children, user, onLogout }) {
         fetchMenus();
     }, [fetchMenus]);
 
-    // Refresh menus whenever login/logout happens
+    // Refresh menus and user session whenever login/logout/profile update happens
     useEffect(() => {
         const handleAuthChanged = () => {
+            setStoredUser(getCurrentUser());
             fetchMenus();
         };
 
@@ -137,7 +136,7 @@ function MainLayout({ children, user, onLogout }) {
             <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-64">
 
                 <Header
-                    user={user}
+                    user={resolvedUser}
                     onLogout={onLogout}
                     onMenuClick={() => setSidebarOpen(true)}
                 />

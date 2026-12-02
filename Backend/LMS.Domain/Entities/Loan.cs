@@ -22,5 +22,6 @@ public class Loan : BaseEntity
 
     public ICollection<RepaymentSchedule> RepaymentSchedules { get; set; } = new List<RepaymentSchedule>();
     public ICollection<Repayment> Repayments { get; set; } = new List<Repayment>();
+    public ICollection<LoanPenaltyTransaction> PenaltyTransactions { get; set; } = new List<LoanPenaltyTransaction>();
 }
 

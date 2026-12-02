@@ -39,5 +39,8 @@ public class User : BaseEntity
 
     public ICollection<LoanGuarantor> RejectedGuarantors { get; set; }
     = new List<LoanGuarantor>();
+
+    public ICollection<LoanPenaltyTransaction> WaivedPenaltyTransactions { get; set; }
+        = new List<LoanPenaltyTransaction>();
 }
 

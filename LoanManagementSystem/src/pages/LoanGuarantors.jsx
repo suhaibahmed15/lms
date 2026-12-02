@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import MainLayout from "../components/layout/MainLayout";
@@ -17,7 +17,7 @@ import {
 
 import { getMyRole } from "../services/roleService";
 import { getEffectivePermissionsByUser } from "../services/permissionService";
-import { getUserId } from "../utils/auth";
+import { getCurrentUser, getUserId } from "../utils/auth";
 
 import LoanGuarantorModal from "../modals/loanGuarantors/LoanGuarantorModal";
 import LoanGuarantorTable from "../modals/loanGuarantors/LoanGuarantorTable";
@@ -45,6 +45,7 @@ function LoanGuarantors() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
+    const currentUser = getCurrentUser();
     const userId = getUserId();
 
     const hasPermission = (permissionKey) =>
@@ -316,7 +317,7 @@ function LoanGuarantors() {
 
     if (loading) {
         return (
-            <MainLayout>
+            <MainLayout user={currentUser}>
                 <div className="p-6 text-center text-zinc-500">
                     Loading loan guarantors...
                 </div>
@@ -325,7 +326,7 @@ function LoanGuarantors() {
     }
 
     return (
-        <MainLayout>
+        <MainLayout user={currentUser}>
             <div className="space-y-6 p-4 sm:p-6">
                 {/* Page Header */}
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

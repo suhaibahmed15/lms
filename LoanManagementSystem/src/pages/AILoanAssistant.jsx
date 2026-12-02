@@ -13,7 +13,8 @@ import {
     X,
     MessageSquare,
     User,
-    Loader2
+    Loader2,
+    CornerDownRight
 } from "lucide-react";
 import MainLayout from "../components/layout/MainLayout";
 import {
@@ -322,11 +323,10 @@ export default function AILoanAssistant() {
                                         <div
                                             key={conv.id}
                                             onClick={() => !isEditing && handleSelectConversation(conv)}
-                                            className={`group flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 cursor-pointer transition text-xs ${
-                                                isActive
+                                            className={`group flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 cursor-pointer transition text-xs ${isActive
                                                     ? "bg-pink-50 border border-pink-200 text-pink-900 font-semibold"
                                                     : "hover:bg-zinc-50 border border-transparent text-zinc-700"
-                                            }`}
+                                                }`}
                                         >
                                             {isEditing ? (
                                                 <div className="flex items-center gap-1 flex-1" onClick={(e) => e.stopPropagation()}>
@@ -441,21 +441,19 @@ export default function AILoanAssistant() {
                                             className={`flex items-start gap-3 ${isUser ? "flex-row-reverse" : "flex-row"}`}
                                         >
                                             <div
-                                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                                                    isUser
+                                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${isUser
                                                         ? "bg-gradient-to-br from-pink-500 to-rose-500 text-white"
                                                         : "border border-pink-200 bg-pink-50 text-pink-600"
-                                                }`}
+                                                    }`}
                                             >
                                                 {isUser ? <User size={15} /> : <Bot size={15} />}
                                             </div>
 
                                             <div
-                                                className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm shadow-sm ${
-                                                    isUser
+                                                className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm shadow-sm ${isUser
                                                         ? "bg-gradient-to-r from-pink-600 to-rose-500 text-white font-medium rounded-tr-none"
                                                         : "border border-pink-100 bg-white text-zinc-800 rounded-tl-none space-y-2.5"
-                                                }`}
+                                                    }`}
                                             >
                                                 <div className="whitespace-pre-line leading-relaxed">{m.message}</div>
 
@@ -480,9 +478,10 @@ export default function AILoanAssistant() {
                                                                 type="button"
                                                                 disabled={sending}
                                                                 onClick={() => handleSend(f)}
-                                                                className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[11px] text-zinc-600 hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700 transition"
+                                                                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-left text-[11px] text-zinc-600 hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700 transition cursor-pointer"
                                                             >
-                                                                ↳ {f}
+                                                                <CornerDownRight size={11} className="shrink-0 text-pink-500" />
+                                                                <span>{f}</span>
                                                             </button>
                                                         ))}
                                                     </div>
@@ -536,7 +535,7 @@ export default function AILoanAssistant() {
                                 type="button"
                                 onClick={() => handleSend()}
                                 disabled={!question.trim() || sending}
-                                className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-pink-500/20 hover:opacity-95 disabled:opacity-50 transition"
+                                className="liquid-glass-surface flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 px-5 py-2.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
                             >
                                 <Send size={14} />
                                 <span>Send</span>

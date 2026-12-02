@@ -8,6 +8,13 @@ export const getAllUsers = async (params = {}) => {
     return response.data;
 };
 
+// Get currently logged-in user profile
+export const getMyProfile = async () => {
+    const response = await api.get("/Users/me");
+
+    return response.data;
+};
+
 // Get User By ID
 export const getUserById = async (id) => {
     const response = await api.get(`/Users/${id}`);

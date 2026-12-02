@@ -112,19 +112,21 @@ export default function LoanScheduleModal({
                                 <th className="px-4 py-3">Interest (PKR)</th>
                                 <th className="px-4 py-3">Total Due (PKR)</th>
                                 <th className="px-4 py-3">Paid (PKR)</th>
+                                <th className="px-4 py-3">Penalty (PKR)</th>
+                                <th className="px-4 py-3">Total Outst. (PKR)</th>
                                 <th className="px-4 py-3">Status</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-pink-50">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={7} className="py-8 text-center text-zinc-500">
+                                    <td colSpan={9} className="py-8 text-center text-zinc-500">
                                         Loading amortization schedule...
                                     </td>
                                 </tr>
                             ) : schedule.length === 0 ? (
                                 <tr>
-                                    <td colSpan={7} className="py-8 text-center text-zinc-500">
+                                    <td colSpan={9} className="py-8 text-center text-zinc-500">
                                         <p className="mb-3 text-zinc-500">No schedule installments found for this loan.</p>
                                         <Button
                                             size="sm"
@@ -141,6 +143,10 @@ export default function LoanScheduleModal({
                                     const principal = item.principalDue ?? item.principalAmount ?? 0;
                                     const interest = item.interestDue ?? item.interestAmount ?? 0;
                                     const total = item.totalDue ?? item.totalAmount ?? (principal + interest);
+                                    const paid = Number(item.paidAmount || 0);
+                                    const remainingInst = item.remainingInstallment ?? Math.max(0, total - paid);
+                                    const outstandingPenalty = Number(item.outstandingPenalty || 0);
+                                    const totalOutstanding = item.totalOutstanding ?? (remainingInst + outstandingPenalty);
 
                                     return (
                                         <tr key={item.id} className="transition hover:bg-pink-50/30">
@@ -159,8 +165,14 @@ export default function LoanScheduleModal({
                                             <td className="px-4 py-3 font-semibold text-zinc-900">
                                                 {formatAmount(total)}
                                             </td>
-                                            <td className="px-4 py-3 text-emerald-400 font-medium">
-                                                {formatAmount(item.paidAmount || 0)}
+                                            <td className="px-4 py-3 text-emerald-600 font-medium">
+                                                {formatAmount(paid)}
+                                            </td>
+                                            <td className="px-4 py-3 text-amber-600 font-medium">
+                                                {formatAmount(outstandingPenalty)}
+                                            </td>
+                                            <td className="px-4 py-3 font-semibold text-pink-600">
+                                                {formatAmount(totalOutstanding)}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${getScheduleStatusBadge(item.statusKey || item.statusName)}`}>

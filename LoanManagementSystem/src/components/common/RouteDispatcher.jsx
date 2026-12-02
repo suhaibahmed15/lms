@@ -23,6 +23,8 @@ import AIAnalysis from "../../pages/AIAnalysis";
 import AIReportSummary from "../../pages/AIReportSummary";
 import AILoanAssistant from "../../pages/AILoanAssistant";
 import AITokenUsage from "../../pages/AITokenUsage";
+import LatePaymentPolicies from "../../pages/LatePaymentPolicies";
+import OverduePenalties from "../../pages/OverduePenalties";
 
 export default function RouteDispatcher() {
     const location = useLocation();
@@ -45,6 +47,14 @@ export default function RouteDispatcher() {
     // Dashboard
     if (path === "dashboard" || path === "") {
         return <Dashboard />;
+    }
+
+    // Late Payment & Penalty Routes
+    if (path.includes("late-payment-polic") || path.includes("late_payment_polic") || path.includes("late-polic")) {
+        return <LatePaymentPolicies />;
+    }
+    if (path.includes("overdue") || path.includes("penalt")) {
+        return <OverduePenalties />;
     }
 
     // Repayment Schedules & Repayments - Dedicated Pages

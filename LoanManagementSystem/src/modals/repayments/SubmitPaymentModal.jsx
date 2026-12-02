@@ -56,9 +56,14 @@ export default function SubmitPaymentModal({
             const dueDate = s.dueDate ?? s.DueDate ?? null;
             const totalDue = Number(s.totalDue ?? s.TotalDue ?? s.totalAmount ?? s.TotalAmount ?? 0);
             const paidAmount = Number(s.paidAmount ?? s.PaidAmount ?? 0);
+            const initialPenalty = Number(s.initialPenalty ?? s.InitialPenalty ?? 0);
+            const additionalMonthlyPenalty = Number(s.additionalMonthlyPenalty ?? s.AdditionalMonthlyPenalty ?? 0);
+            const outstandingPenalty = Number(s.outstandingPenalty ?? s.OutstandingPenalty ?? 0);
+            const remainingInstallment = Number(s.remainingInstallment ?? s.RemainingInstallment ?? Math.max(0, totalDue - paidAmount));
+            const totalOutstanding = Number(s.totalOutstanding ?? s.TotalOutstanding ?? (remainingInstallment + outstandingPenalty));
             const statusKey = (s.statusKey ?? s.StatusKey ?? s.statusName ?? s.StatusName ?? "").toUpperCase();
             const statusName = s.statusName ?? s.StatusName ?? (statusKey.includes("PAID") ? "Paid" : "Pending");
-            const remaining = Math.max(0, totalDue - paidAmount);
+            const remaining = totalOutstanding;
 
             return {
                 id,
@@ -66,10 +71,14 @@ export default function SubmitPaymentModal({
                 dueDate,
                 totalDue,
                 paidAmount,
+                remainingInstallment,
+                initialPenalty,
+                additionalMonthlyPenalty,
+                outstandingPenalty,
                 remaining,
                 statusKey,
                 statusName,
-                isSettled: (statusKey.includes("PAID") && !statusKey.includes("PARTIAL")) || (totalDue > 0 && remaining <= 0)
+                isSettled: ((statusKey.includes("PAID") && !statusKey.includes("PARTIAL")) || statusKey.includes("COMPLETED")) && remaining <= 0
             };
         });
     };
@@ -167,6 +176,7 @@ export default function SubmitPaymentModal({
     };
 
     const selectedLoan = loans.find((l) => String(l.id) === String(loanId));
+    const selectedScheduleItem = schedules.find((s) => String(s.id) === String(repaymentScheduleId));
 
     const loanOptions = loans.map((l) => ({
         value: String(l.id),
@@ -278,10 +288,39 @@ export default function SubmitPaymentModal({
                         disabled={!loanId || scheduleLoading || schedules.length === 0}
                         helperText={
                             schedules.length > 0 && repaymentScheduleId
-                                ? "Installment amount auto-calculated based on unpaid balance."
+                                ? "Installment amount includes unpaid principal/interest plus applicable late-payment penalties."
                                 : undefined
                         }
                     />
+                )}
+
+                {selectedScheduleItem && (
+                    <div className="rounded-xl border border-pink-200 bg-pink-50/40 p-4 text-xs space-y-1.5">
+                        <div className="flex justify-between">
+                            <span className="text-zinc-600">Original Installment:</span>
+                            <span className="font-semibold text-zinc-900">Rs. {formatAmount(selectedScheduleItem.totalDue)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-zinc-600">Amount Paid:</span>
+                            <span className="font-semibold text-emerald-700">Rs. {formatAmount(selectedScheduleItem.paidAmount)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-zinc-600">Remaining Installment:</span>
+                            <span className="font-semibold text-zinc-900">Rs. {formatAmount(selectedScheduleItem.remainingInstallment)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-zinc-600">Initial Late Fee:</span>
+                            <span className="font-semibold text-amber-600">Rs. {formatAmount(selectedScheduleItem.initialPenalty)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-zinc-600">Additional Monthly Penalty:</span>
+                            <span className="font-semibold text-amber-700">Rs. {formatAmount(selectedScheduleItem.additionalMonthlyPenalty)}</span>
+                        </div>
+                        <div className="flex justify-between border-t border-pink-200 pt-1.5 font-bold text-sm">
+                            <span className="text-zinc-900">Total Outstanding:</span>
+                            <span className="text-pink-600">Rs. {formatAmount(selectedScheduleItem.remaining)}</span>
+                        </div>
+                    </div>
                 )}
 
                 {/* Payment Amount & Method */}

@@ -14,12 +14,13 @@ import {
 } from "lucide-react";
 
 import MainLayout from "../components/layout/MainLayout";
-import { Button, Select } from "../components/common";
+import { Button, Select, Modal } from "../components/common";
 import SubmitPaymentModal from "../modals/repayments/SubmitPaymentModal";
 import LoanAgreementPreviewModal from "../modals/loans/LoanAgreementPreviewModal";
 
 import { getAllLoans, getMyLoans, getLoanSchedule } from "../services/loanService";
 import { generateRepaymentSchedule, submitRepayment } from "../services/repaymentService";
+import { getInstallmentPenaltyBreakdown } from "../services/latePaymentService";
 import { getMyRole } from "../services/roleService";
 import { getCurrentUser, getUserId } from "../utils/auth";
 import { generateLoanAgreementPdf } from "../utils/pdfGenerator";
@@ -68,6 +69,9 @@ export default function RepaymentSchedules() {
 
     const [isPayModalOpen, setIsPayModalOpen] = useState(false);
     const [isAgreementPreviewOpen, setIsAgreementPreviewOpen] = useState(false);
+    const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
+    const [breakdownData, setBreakdownData] = useState(null);
+    const [breakdownLoading, setBreakdownLoading] = useState(false);
 
     // Load user role & accessible loans
     const loadLoans = useCallback(async () => {
@@ -436,19 +440,22 @@ export default function RepaymentSchedules() {
                                     <th className="px-5 py-3.5">Total Due</th>
                                     <th className="px-5 py-3.5">Paid Amount</th>
                                     <th className="px-5 py-3.5">Remaining</th>
+                                    <th className="px-5 py-3.5">Late Penalty</th>
+                                    <th className="px-5 py-3.5">Total Outst.</th>
                                     <th className="px-5 py-3.5">Status</th>
+                                    <th className="px-5 py-3.5 text-right">Details</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-pink-100/60">
                                 {scheduleLoading ? (
                                     <tr>
-                                        <td colSpan={8} className="py-12 text-center text-zinc-500">
+                                        <td colSpan={10} className="py-12 text-center text-zinc-500">
                                             Loading amortization schedule...
                                         </td>
                                     </tr>
                                 ) : filteredSchedules.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="py-12 text-center text-zinc-500">
+                                        <td colSpan={10} className="py-12 text-center text-zinc-500">
                                             {schedules.length === 0
                                                 ? "No amortization schedule found for this loan. Click 'Initialize Schedule' to generate it."
                                                 : "No installments match the selected filter."}
@@ -459,7 +466,9 @@ export default function RepaymentSchedules() {
                                         const installmentNo = s.installmentNumber || idx + 1;
                                         const total = Number(s.totalDue || s.totalAmount || 0);
                                         const paid = Number(s.paidAmount || 0);
-                                        const remaining = Math.max(0, total - paid);
+                                        const remaining = Number(s.remainingInstallment ?? Math.max(0, total - paid));
+                                        const outstandingPenalty = Number(s.outstandingPenalty || 0);
+                                        const totalOutstanding = Number(s.totalOutstanding ?? (remaining + outstandingPenalty));
                                         const statusKey = s.statusKey || s.statusName || "REPAYMENT_PENDING";
 
                                         return (
@@ -486,13 +495,48 @@ export default function RepaymentSchedules() {
                                                 <td className="px-5 py-3.5 font-mono text-emerald-700 font-medium">
                                                     PKR {formatAmount(paid)}
                                                 </td>
-                                                <td className="px-5 py-3.5 font-mono font-bold text-rose-600">
+                                                <td className="px-5 py-3.5 font-mono font-semibold text-zinc-800">
                                                     PKR {formatAmount(remaining)}
+                                                </td>
+                                                <td className="px-5 py-3.5 font-mono text-amber-600 font-semibold">
+                                                    PKR {formatAmount(outstandingPenalty)}
+                                                </td>
+                                                <td className="px-5 py-3.5 font-mono font-bold text-rose-600">
+                                                    PKR {formatAmount(totalOutstanding)}
                                                 </td>
                                                 <td className="px-5 py-3.5">
                                                     <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${getScheduleStatusBadge(statusKey)}`}>
-                                                        {s.statusName || (remaining <= 0 ? "Completed" : "Pending")}
+                                                        {s.statusName || (totalOutstanding <= 0 ? "Paid" : "Pending")}
                                                     </span>
+                                                </td>
+                                                <td className="px-5 py-3.5 text-right">
+                                                    <Button
+                                                        size="sm"
+                                                        variant="secondary"
+                                                        onClick={async () => {
+                                                            setIsBreakdownOpen(true);
+                                                            setBreakdownLoading(true);
+                                                            setBreakdownData(null);
+                                                            try {
+                                                                const res = await getInstallmentPenaltyBreakdown(s.id);
+                                                                setBreakdownData(res?.data || null);
+                                                            } catch {
+                                                                setBreakdownData({
+                                                                    installmentNumber: installmentNo,
+                                                                    originalInstallment: total,
+                                                                    amountPaid: paid,
+                                                                    remainingInstallment: remaining,
+                                                                    initialLateFee: Number(s.initialPenalty || 0),
+                                                                    additionalMonthlyPenalty: Number(s.additionalMonthlyPenalty || 0),
+                                                                    totalOutstanding: totalOutstanding
+                                                                });
+                                                            } finally {
+                                                                setBreakdownLoading(false);
+                                                            }
+                                                        }}
+                                                    >
+                                                        Breakdown
+                                                    </Button>
                                                 </td>
                                             </tr>
                                         );
@@ -502,6 +546,52 @@ export default function RepaymentSchedules() {
                         </table>
                     </div>
                 </div>
+
+                {/* Installment Breakdown Modal */}
+                <Modal
+                    isOpen={isBreakdownOpen}
+                    onClose={() => setIsBreakdownOpen(false)}
+                    title={breakdownData ? `Installment #${breakdownData.installmentNumber} Repayment Details` : "Repayment Details"}
+                    maxWidth="lg"
+                >
+                    {breakdownLoading ? (
+                        <div className="py-8 text-center text-sm text-zinc-500">Loading installment breakdown...</div>
+                    ) : breakdownData ? (
+                        <div className="space-y-4">
+                            <div className="rounded-2xl border border-pink-100 bg-pink-50/40 p-5 space-y-2.5 text-sm">
+                                <div className="flex justify-between">
+                                    <span className="text-zinc-600">Original Installment:</span>
+                                    <span className="font-semibold text-zinc-900">Rs. {formatAmount(breakdownData.originalInstallment)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-zinc-600">Amount Paid:</span>
+                                    <span className="font-semibold text-emerald-700">Rs. {formatAmount(breakdownData.amountPaid)}</span>
+                                </div>
+                                <div className="flex justify-between border-t border-pink-100 pt-2">
+                                    <span className="text-zinc-700 font-medium">Remaining Installment:</span>
+                                    <span className="font-bold text-zinc-900">Rs. {formatAmount(breakdownData.remainingInstallment)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-zinc-600">Initial Late Fee:</span>
+                                    <span className="font-semibold text-amber-600">Rs. {formatAmount(breakdownData.initialLateFee)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-zinc-600">Additional Monthly Penalty:</span>
+                                    <span className="font-semibold text-amber-700">Rs. {formatAmount(breakdownData.additionalMonthlyPenalty)}</span>
+                                </div>
+                                <div className="flex justify-between border-t border-pink-200 pt-2.5 text-base font-bold">
+                                    <span className="text-zinc-900">Total Outstanding:</span>
+                                    <span className="text-pink-600">Rs. {formatAmount(breakdownData.totalOutstanding)}</span>
+                                </div>
+                            </div>
+                            <div className="flex justify-end">
+                                <Button variant="secondary" onClick={() => setIsBreakdownOpen(false)}>
+                                    Close
+                                </Button>
+                            </div>
+                        </div>
+                    ) : null}
+                </Modal>
 
                 {/* Personal Installment Payment Modal */}
                 <SubmitPaymentModal

@@ -30,7 +30,10 @@ namespace LMS.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Analysis")
+                    b.Property<int?>("AnalyzedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ApplicationOverview")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -39,6 +42,10 @@ namespace LMS.Infrastructure.Migrations
 
                     b.Property<int?>("CreatedBy")
                         .HasColumnType("int");
+
+                    b.Property<string>("FinancialAssessment")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("GeneratedAt")
                         .HasColumnType("datetime2");
@@ -49,15 +56,25 @@ namespace LMS.Infrastructure.Migrations
                     b.Property<int>("LoanApplicationId")
                         .HasColumnType("int");
 
+                    b.Property<string>("MissingInformation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ModelName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("OverallRiskLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("Recommendations")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("RiskLevel")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Summary")
+                    b.Property<string>("RiskFactors")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -69,9 +86,104 @@ namespace LMS.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AnalyzedByUserId");
+
                     b.HasIndex("LoanApplicationId");
 
-                    b.ToTable("AIAnalysisResults");
+                    b.ToTable("AIAnalysisResults", (string)null);
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.AIChatMessage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ConversationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ModelName")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId", "CreatedAt");
+
+                    b.ToTable("AIChatMessages", (string)null);
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.AIConversation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FeatureKey")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("LOAN_ASSISTANT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UpdatedAt");
+
+                    b.HasIndex("UserId", "IsDeleted");
+
+                    b.ToTable("AIConversations", (string)null);
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.AIPrompt", b =>
@@ -126,6 +238,74 @@ namespace LMS.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("AIPrompts", (string)null);
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.AITokenUsageLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ConversationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ErrorMessage")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("FeatureKey")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("InputTokens")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSuccess")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModelName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("OutputTokens")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalTokens")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("FeatureKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AITokenUsageLogs", (string)null);
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.AuditLog", b =>
@@ -187,6 +367,89 @@ namespace LMS.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("AuditLogs", (string)null);
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.LatePaymentPolicy", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("EffectiveFrom")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("EffectiveTo")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("GracePeriodDays")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(7);
+
+                    b.Property<string>("InitialPenaltyFrequency")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("OncePerInstallment");
+
+                    b.Property<decimal>("InitialPenaltyPercentage")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(2.00m);
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("IsCompounding")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("MonthlyPenaltyFrequency")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("OncePerOverdueMonth");
+
+                    b.Property<decimal>("MonthlyPenaltyPercentage")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0.50m);
+
+                    b.Property<string>("PolicyName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsActive", "EffectiveFrom", "EffectiveTo")
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("LatePaymentPolicies", (string)null);
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.Loan", b =>
@@ -644,6 +907,110 @@ namespace LMS.Infrastructure.Migrations
                     b.ToTable("LoanGuarantors", (string)null);
                 });
 
+            modelBuilder.Entity("LMS.Domain.Entities.LoanPenaltyTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AppliedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("BillingPeriod")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("CalculationBaseAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsPaid")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsWaived")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<int>("LoanId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PaidAmount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0m);
+
+                    b.Property<decimal>("PenaltyAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("PenaltyRate")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PenaltyType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("PolicyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepaymentScheduleId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("WaivedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("WaivedBy")
+                        .HasColumnType("int");
+
+                    b.Property<string>("WaiverReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PolicyId");
+
+                    b.HasIndex("RepaymentScheduleId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_LoanPenaltyTransactions_Schedule_Initial")
+                        .HasFilter("[PenaltyType] = 'Initial' AND [IsDeleted] = 0");
+
+                    b.HasIndex("WaivedBy");
+
+                    b.HasIndex("LoanId", "IsDeleted");
+
+                    b.HasIndex("RepaymentScheduleId", "PenaltyType", "BillingPeriod")
+                        .IsUnique()
+                        .HasDatabaseName("UX_LoanPenaltyTransactions_Schedule_Type_Period")
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.HasIndex("RepaymentScheduleId", "IsPaid", "IsWaived", "IsDeleted");
+
+                    b.ToTable("LoanPenaltyTransactions", (string)null);
+                });
+
             modelBuilder.Entity("LMS.Domain.Entities.LoanType", b =>
                 {
                     b.Property<int>("Id")
@@ -883,6 +1250,11 @@ namespace LMS.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("PenaltyPaid")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0m);
 
                     b.Property<decimal>("PrincipalPaid")
                         .HasColumnType("decimal(18,2)");
@@ -1659,13 +2031,60 @@ namespace LMS.Infrastructure.Migrations
 
             modelBuilder.Entity("LMS.Domain.Entities.AIAnalysisResult", b =>
                 {
+                    b.HasOne("LMS.Domain.Entities.User", "AnalyzedByUser")
+                        .WithMany()
+                        .HasForeignKey("AnalyzedByUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("LMS.Domain.Entities.LoanApplication", "LoanApplication")
                         .WithMany()
                         .HasForeignKey("LoanApplicationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("AnalyzedByUser");
+
                     b.Navigation("LoanApplication");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.AIChatMessage", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.AIConversation", "Conversation")
+                        .WithMany("Messages")
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Conversation");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.AIConversation", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.AITokenUsageLog", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.AIConversation", "Conversation")
+                        .WithMany("TokenUsageLogs")
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("LMS.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Conversation");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.AuditLog", b =>
@@ -1881,6 +2300,40 @@ namespace LMS.Infrastructure.Migrations
                     b.Navigation("VerifiedByUser");
                 });
 
+            modelBuilder.Entity("LMS.Domain.Entities.LoanPenaltyTransaction", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.Loan", "Loan")
+                        .WithMany("PenaltyTransactions")
+                        .HasForeignKey("LoanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LMS.Domain.Entities.LatePaymentPolicy", "Policy")
+                        .WithMany("PenaltyTransactions")
+                        .HasForeignKey("PolicyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LMS.Domain.Entities.RepaymentSchedule", "RepaymentSchedule")
+                        .WithMany("PenaltyTransactions")
+                        .HasForeignKey("RepaymentScheduleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LMS.Domain.Entities.User", "WaivedByUser")
+                        .WithMany("WaivedPenaltyTransactions")
+                        .HasForeignKey("WaivedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Loan");
+
+                    b.Navigation("Policy");
+
+                    b.Navigation("RepaymentSchedule");
+
+                    b.Navigation("WaivedByUser");
+                });
+
             modelBuilder.Entity("LMS.Domain.Entities.Menu", b =>
                 {
                     b.HasOne("LMS.Domain.Entities.Menu", "ParentMenu")
@@ -2058,8 +2511,22 @@ namespace LMS.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("LMS.Domain.Entities.AIConversation", b =>
+                {
+                    b.Navigation("Messages");
+
+                    b.Navigation("TokenUsageLogs");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.LatePaymentPolicy", b =>
+                {
+                    b.Navigation("PenaltyTransactions");
+                });
+
             modelBuilder.Entity("LMS.Domain.Entities.Loan", b =>
                 {
+                    b.Navigation("PenaltyTransactions");
+
                     b.Navigation("RepaymentSchedules");
 
                     b.Navigation("Repayments");
@@ -2101,6 +2568,8 @@ namespace LMS.Infrastructure.Migrations
 
             modelBuilder.Entity("LMS.Domain.Entities.RepaymentSchedule", b =>
                 {
+                    b.Navigation("PenaltyTransactions");
+
                     b.Navigation("Repayments");
                 });
 
@@ -2172,6 +2641,8 @@ namespace LMS.Infrastructure.Migrations
                     b.Navigation("VerifiedGuarantors");
 
                     b.Navigation("VerifiedLoanDocuments");
+
+                    b.Navigation("WaivedPenaltyTransactions");
                 });
 #pragma warning restore 612, 618
         }

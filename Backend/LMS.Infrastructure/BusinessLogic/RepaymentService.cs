@@ -8,10 +8,14 @@ namespace LMS.Infrastructure.BusinessLogic;
 public class RepaymentService : IRepaymentService
 {
     private readonly IRepaymentRepository _repository;
+    private readonly IAuditLogService? _auditLogService;
 
-    public RepaymentService(IRepaymentRepository repository)
+    public RepaymentService(
+        IRepaymentRepository repository,
+        IAuditLogService? auditLogService = null)
     {
         _repository = repository;
+        _auditLogService = auditLogService;
     }
 
     private async Task<(string RoleKey, User User)> GetValidatedUserAsync(int userId)
@@ -75,20 +79,38 @@ public class RepaymentService : IRepaymentService
             throw new InvalidOperationException(
                 "Payments can only be submitted for active loans.");
 
-        if (schedule.Status.Key == "REPAYMENT_COMPLETED")
+        var remainingInstallment = decimal.Round(
+            Math.Max(0m, schedule.TotalDue - schedule.PaidAmount),
+            2,
+            MidpointRounding.AwayFromZero);
+
+        var remainingPenalty = decimal.Round(
+            schedule.PenaltyTransactions
+                .Where(p => !p.IsDeleted && !p.IsPaid && !p.IsWaived)
+                .Sum(p => Math.Max(0m, p.PenaltyAmount - p.PaidAmount)),
+            2,
+            MidpointRounding.AwayFromZero);
+
+        var maxPayableForInstallment = remainingInstallment + remainingPenalty;
+
+        if ((schedule.Status.Key == "REPAYMENT_COMPLETED" || schedule.Status.Key == "SCHEDULE_PAID") &&
+            maxPayableForInstallment <= 0m)
+        {
             throw new InvalidOperationException(
                 "This installment has already been completed.");
+        }
 
         if (await _repository.HasPendingPaymentAsync(schedule.Id))
             throw new InvalidOperationException(
                 "A payment for this installment is already awaiting verification.");
 
-        var remainingInstallment =
-            schedule.TotalDue - schedule.PaidAmount;
+        if (maxPayableForInstallment <= 0m)
+            throw new InvalidOperationException(
+                "This installment has already been completed.");
 
-        if (dto.Amount > remainingInstallment)
+        if (dto.Amount > maxPayableForInstallment)
             throw new ArgumentException(
-                $"Payment cannot exceed the remaining installment amount of {remainingInstallment:0.00}.");
+                $"Payment cannot exceed the remaining installment and penalty balance of {maxPayableForInstallment:0.00}.");
 
         if (dto.Amount > schedule.Loan.OutstandingBalance)
             throw new ArgumentException(
@@ -164,6 +186,7 @@ public class RepaymentService : IRepaymentService
             x.Amount,
             x.PrincipalPaid,
             x.InterestPaid,
+            x.PenaltyPaid,
             x.PaymentMethod,
             x.PaidAt,
             x.StatusId,
@@ -210,6 +233,7 @@ public class RepaymentService : IRepaymentService
             x.Amount,
             x.PrincipalPaid,
             x.InterestPaid,
+            x.PenaltyPaid,
             x.PaymentMethod,
             x.PaidAt,
             x.StatusId,
@@ -255,6 +279,7 @@ public class RepaymentService : IRepaymentService
             repayment.Amount,
             repayment.PrincipalPaid,
             repayment.InterestPaid,
+            repayment.PenaltyPaid,
             repayment.PaymentMethod,
             repayment.PaidAt,
             repayment.StatusId,
@@ -315,6 +340,7 @@ public class RepaymentService : IRepaymentService
 
             decimal interestToAllocate = 0;
             decimal principalToAllocate = 0;
+            decimal penaltyToAllocate = 0;
 
             if (remainingInterest > 0)
             {
@@ -330,8 +356,59 @@ public class RepaymentService : IRepaymentService
                     Math.Min(leftover, remainingPrincipal);
             }
 
+            var leftoverAfterInstallment = decimal.Round(
+                Math.Max(0m, leftover - principalToAllocate),
+                2,
+                MidpointRounding.AwayFromZero);
+
+            if (leftoverAfterInstallment > 0m)
+            {
+                var unpaidPenalties = schedule.PenaltyTransactions
+                    .Where(p => !p.IsDeleted && !p.IsPaid && !p.IsWaived)
+                    .OrderBy(p => p.AppliedDate)
+                    .ThenBy(p => p.Id)
+                    .ToList();
+
+                foreach (var penaltyTx in unpaidPenalties)
+                {
+                    if (leftoverAfterInstallment <= 0m) break;
+
+                    var penaltyDue = decimal.Round(
+                        Math.Max(0m, penaltyTx.PenaltyAmount - penaltyTx.PaidAmount),
+                        2,
+                        MidpointRounding.AwayFromZero);
+
+                    if (penaltyDue <= 0m) continue;
+
+                    var payForPenalty = Math.Min(leftoverAfterInstallment, penaltyDue);
+                    penaltyTx.PaidAmount = decimal.Round(
+                        penaltyTx.PaidAmount + payForPenalty,
+                        2,
+                        MidpointRounding.AwayFromZero);
+
+                    if (penaltyTx.PaidAmount >= penaltyTx.PenaltyAmount)
+                    {
+                        penaltyTx.PaidAmount = penaltyTx.PenaltyAmount;
+                        penaltyTx.IsPaid = true;
+                    }
+
+                    penaltyTx.UpdatedAt = DateTime.UtcNow;
+                    penaltyTx.UpdatedBy = verifierId;
+
+                    penaltyToAllocate = decimal.Round(
+                        penaltyToAllocate + payForPenalty,
+                        2,
+                        MidpointRounding.AwayFromZero);
+                    leftoverAfterInstallment = decimal.Round(
+                        leftoverAfterInstallment - payForPenalty,
+                        2,
+                        MidpointRounding.AwayFromZero);
+                }
+            }
+
             repayment.InterestPaid = interestToAllocate;
             repayment.PrincipalPaid = principalToAllocate;
+            repayment.PenaltyPaid = penaltyToAllocate;
 
             var completedStatus =
                 await _repository.GetStatusByKeyAsync(
@@ -342,6 +419,14 @@ public class RepaymentService : IRepaymentService
                 throw new KeyNotFoundException(
                     "Completed repayment status not found.");
 
+            var schedulePaidStatus = await _repository.GetStatusByKeyAsync(
+                "SCHEDULE_PAID",
+                "RepaymentSchedule");
+
+            var schedulePartialStatus = await _repository.GetStatusByKeyAsync(
+                "SCHEDULE_PARTIALLY_PAID",
+                "RepaymentSchedule");
+
             repayment.StatusId = completedStatus.Id;
             repayment.Remarks = string.IsNullOrWhiteSpace(dto.Remarks)
                 ? repayment.Remarks
@@ -350,19 +435,36 @@ public class RepaymentService : IRepaymentService
             repayment.UpdatedAt = DateTime.UtcNow;
             repayment.UpdatedBy = verifierId;
 
-            schedule.PaidAmount += repayment.Amount;
+            schedule.PaidAmount = decimal.Round(
+                schedule.PaidAmount + interestToAllocate + principalToAllocate,
+                2,
+                MidpointRounding.AwayFromZero);
             schedule.UpdatedAt = DateTime.UtcNow;
             schedule.UpdatedBy = verifierId;
 
-            if (schedule.PaidAmount >= schedule.TotalDue)
+            var remainingInstallmentAfter = schedule.TotalDue - schedule.PaidAmount;
+            var remainingPenaltyAfter = schedule.PenaltyTransactions
+                .Where(p => !p.IsDeleted && !p.IsPaid && !p.IsWaived)
+                .Sum(p => Math.Max(0m, p.PenaltyAmount - p.PaidAmount));
+
+            if (remainingInstallmentAfter <= 0m && remainingPenaltyAfter <= 0m)
             {
-                schedule.StatusId = completedStatus.Id;
-                schedule.PaidAt = DateTime.UtcNow;
+                schedule.StatusId = (schedulePaidStatus ?? completedStatus).Id;
+                schedule.PaidAt ??= DateTime.UtcNow;
+            }
+            else if (schedule.Status?.Key != "SCHEDULE_OVERDUE" &&
+                     schedule.PaidAmount > 0m &&
+                     schedulePartialStatus != null)
+            {
+                schedule.StatusId = schedulePartialStatus.Id;
             }
 
             var loan = repayment.Loan;
 
-            loan.OutstandingBalance -= repayment.Amount;
+            loan.OutstandingBalance = decimal.Round(
+                Math.Max(0m, loan.OutstandingBalance - repayment.Amount),
+                2,
+                MidpointRounding.AwayFromZero);
             loan.UpdatedAt = DateTime.UtcNow;
             loan.UpdatedBy = verifierId;
 
@@ -382,6 +484,16 @@ public class RepaymentService : IRepaymentService
 
             await _repository.SaveChangesAsync();
             await _repository.CommitTransactionAsync();
+
+            if (_auditLogService != null && penaltyToAllocate > 0m)
+            {
+                await _auditLogService.LogAsync(
+                    verifierId,
+                    "PENALTY_PAID",
+                    "Repayment",
+                    repayment.Id,
+                    $"Payment #{repayment.PaymentReference} verified: PrincipalPaid={principalToAllocate:0.00}, InterestPaid={interestToAllocate:0.00}, PenaltyPaid={penaltyToAllocate:0.00} on Loan {loan.LoanNumber} Installment #{schedule.InstallmentNumber}.");
+            }
         }
         catch
         {

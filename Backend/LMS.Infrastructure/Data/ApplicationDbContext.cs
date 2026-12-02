@@ -40,8 +40,13 @@ public class ApplicationDbContext : DbContext
     public DbSet<LoanApplicationAssignment> LoanApplicationAssignments
     => Set<LoanApplicationAssignment>();
 
-    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
-    public DbSet<KnowledgeDocument> KnowledgeDocuments => Set<KnowledgeDocument>();
+    public DbSet<AIPrompt> AIPrompts => Set<AIPrompt>();
+    public DbSet<AIAnalysisResult> AIAnalysisResults => Set<AIAnalysisResult>();
+    public DbSet<AIConversation> AIConversations => Set<AIConversation>();
+    public DbSet<AIChatMessage> AIChatMessages => Set<AIChatMessage>();
+    public DbSet<AITokenUsageLog> AITokenUsageLogs => Set<AITokenUsageLog>();
+    public DbSet<LatePaymentPolicy> LatePaymentPolicies => Set<LatePaymentPolicy>();
+    public DbSet<LoanPenaltyTransaction> LoanPenaltyTransactions => Set<LoanPenaltyTransaction>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

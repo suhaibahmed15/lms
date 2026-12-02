@@ -9,6 +9,7 @@ public class Repayment : BaseEntity
     public decimal Amount { get; set; }
     public decimal PrincipalPaid { get; set; }
     public decimal InterestPaid { get; set; }
+    public decimal PenaltyPaid { get; set; }
     public DateTime PaidAt { get; set; }
     public string? PaymentMethod { get; set; }
     public int? RecordedByUserId { get; set; }

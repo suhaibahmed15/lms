@@ -2,42 +2,95 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown, LogOut } from "lucide-react";
 import { getMyRole } from "../../services/roleService";
-import { logoutUser } from "../../utils/auth";
+import { getMyProfile, getUserById } from "../../services/userService";
+import {
+    AUTH_CHANGED_EVENT,
+    getCurrentUser,
+    getUserId,
+    logoutUser
+} from "../../utils/auth";
 
 function Header({ user, onLogout, onMenuClick }) {
     const [showProfile, setShowProfile] = useState(false);
     const [roleName, setRoleName] = useState("Loading...");
+    const [profileUser, setProfileUser] = useState(() => user || getCurrentUser());
 
     const profileRef = useRef(null);
     const navigate = useNavigate();
 
     useEffect(() => {
+        setProfileUser(user || getCurrentUser());
+    }, [user]);
+
+    useEffect(() => {
+        const handleAuthChanged = () => {
+            setProfileUser(getCurrentUser());
+        };
+
+        window.addEventListener(AUTH_CHANGED_EVENT, handleAuthChanged);
+        return () => window.removeEventListener(AUTH_CHANGED_EVENT, handleAuthChanged);
+    }, []);
+
+    const effectiveUserId = profileUser?.userId || profileUser?.id || getUserId();
+
+    useEffect(() => {
         let isMounted = true;
 
-        const fetchRole = async () => {
+        const fetchProfileAndRole = async () => {
             try {
-                if (!user?.userId) {
+                if (!effectiveUserId) {
                     if (isMounted) setRoleName("Unknown Role");
                     return;
                 }
 
-                const response = await getMyRole();
+                const [roleRes, userRes] = await Promise.all([
+                    getMyRole().catch(() => null),
+                    getMyProfile()
+                        .catch(() => getUserById(effectiveUserId))
+                        .catch(() => null)
+                ]);
 
-                if (isMounted) {
-                    setRoleName(response?.data?.name || "Unknown Role");
+                if (!isMounted) return;
+
+                const liveUser = userRes?.data || userRes;
+                if (liveUser?.fullName) {
+                    setProfileUser((prev) => ({
+                        ...(prev || {}),
+                        userId: liveUser.id ?? effectiveUserId,
+                        fullName: liveUser.fullName,
+                        email: liveUser.email ?? prev?.email,
+                        roleId: liveUser.roleId ?? prev?.roleId
+                    }));
+
+                    const stored = getCurrentUser();
+                    if (stored && (stored.fullName !== liveUser.fullName || stored.email !== liveUser.email)) {
+                        localStorage.setItem("user", JSON.stringify({
+                            ...stored,
+                            fullName: liveUser.fullName,
+                            email: liveUser.email ?? stored.email,
+                            roleId: liveUser.roleId ?? stored.roleId
+                        }));
+                    }
                 }
+
+                setRoleName(
+                    roleRes?.data?.name ||
+                    roleRes?.name ||
+                    liveUser?.roleName ||
+                    "Unknown Role"
+                );
             } catch (error) {
                 console.error("Unable to load role:", error);
                 if (isMounted) setRoleName("Unknown Role");
             }
         };
 
-        fetchRole();
+        fetchProfileAndRole();
 
         return () => {
             isMounted = false;
         };
-    }, [user?.userId]);
+    }, [effectiveUserId]);
 
     useEffect(() => {
         const handleOutsideClick = (event) => {
@@ -61,7 +114,7 @@ function Header({ user, onLogout, onMenuClick }) {
         }
     };
 
-    const fullName = user?.fullName || user?.name || "User";
+    const fullName = profileUser?.fullName || profileUser?.name || "User";
 
     return (
         <header className="sticky top-0 z-20 flex h-20 shrink-0 items-center justify-between border-b border-pink-100 bg-white/90 px-4 backdrop-blur-xl sm:px-6 shadow-sm">
@@ -92,7 +145,7 @@ function Header({ user, onLogout, onMenuClick }) {
                 <div>
                     <h1 className="text-lg font-bold tracking-tight text-zinc-900 flex items-center gap-2">
                         <span>Welcome Back</span>
-                        <span className="text-pink-500">👋</span>
+                        {/* <span className="text-pink-500">👋</span> */}
                     </h1>
 
                     <p className="hidden text-xs text-zinc-500 sm:block">
@@ -150,9 +203,8 @@ function Header({ user, onLogout, onMenuClick }) {
 
                         <ChevronDown
                             size={16}
-                            className={`hidden text-zinc-400 transition-transform sm:block ${
-                                showProfile ? "rotate-180" : ""
-                            }`}
+                            className={`hidden text-zinc-400 transition-transform sm:block ${showProfile ? "rotate-180" : ""
+                                }`}
                         />
                     </button>
 
@@ -164,7 +216,7 @@ function Header({ user, onLogout, onMenuClick }) {
                                 </p>
 
                                 <p className="truncate text-xs text-zinc-500">
-                                    {user?.email || ""}
+                                    {profileUser?.email || ""}
                                 </p>
 
                                 <span className="mt-2 inline-block rounded-full border border-pink-200 bg-pink-100/70 px-2.5 py-0.5 text-[11px] font-semibold text-pink-700">

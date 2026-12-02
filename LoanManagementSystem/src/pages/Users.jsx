@@ -12,7 +12,7 @@ import {
 
 import { getAllRoles, getMyRole } from "../services/roleService";
 import { getEffectivePermissionsByUser } from "../services/permissionService";
-import { getCurrentUser } from "../utils/auth";
+import { getCurrentUser, getUserId, updateStoredUser } from "../utils/auth";
 
 export default function Users() {
     const user = getCurrentUser();
@@ -169,7 +169,15 @@ export default function Users() {
 
     const handleSaveUser = async (userData) => {
         if (selectedUser) {
-            await updateUser(selectedUser.id, userData);
+            const response = await updateUser(selectedUser.id, userData);
+            const updated = response?.data || response;
+            if (Number(selectedUser.id) === Number(getUserId())) {
+                updateStoredUser({
+                    fullName: updated?.fullName ?? userData.fullName,
+                    email: updated?.email ?? userData.email,
+                    roleId: updated?.roleId ?? userData.roleId
+                });
+            }
         } else {
             await createUser(userData);
         }

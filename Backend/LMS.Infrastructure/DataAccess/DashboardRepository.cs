@@ -174,8 +174,11 @@ public class DashboardRepository : IDashboardRepository
             dto.TotalOutstandingAmount = await customerLoans.SumAsync(l => (decimal?)l.OutstandingBalance) ?? 0;
 
             dto.UpcomingInstallments = await customerSchedules.CountAsync(s =>
-                s.Status.Key == "REPAYMENT_PENDING" && s.DueDate >= DateTime.UtcNow.Date);
-            dto.PaidInstallments = await customerSchedules.CountAsync(s => s.Status.Key == "REPAYMENT_COMPLETED");
+                s.Status.Key != "REPAYMENT_COMPLETED" &&
+                s.Status.Key != "SCHEDULE_PAID" &&
+                s.DueDate >= DateTime.UtcNow.Date);
+            dto.PaidInstallments = await customerSchedules.CountAsync(s =>
+                s.Status.Key == "REPAYMENT_COMPLETED" || s.Status.Key == "SCHEDULE_PAID");
             dto.PendingRepayments = await customerRepayments.CountAsync(r => r.Status.Key == "REPAYMENT_PENDING");
             dto.TotalCollectedRepayments = await customerRepayments
                 .Where(r => r.Status.Key == "REPAYMENT_COMPLETED")

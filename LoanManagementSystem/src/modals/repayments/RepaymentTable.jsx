@@ -18,8 +18,10 @@ const formatAmount = (amount) =>
 const getRepaymentStatusBadge = (statusKey) => {
     switch (statusKey) {
         case "REPAYMENT_VERIFIED":
+        case "REPAYMENT_COMPLETED":
             return "bg-emerald-50 text-emerald-700 border border-emerald-200";
         case "REPAYMENT_REJECTED":
+        case "REPAYMENT_FAILED":
             return "bg-red-50 text-red-600 border border-red-200";
         case "REPAYMENT_PENDING":
         default:
@@ -238,9 +240,12 @@ export default function RepaymentTable({
                                             </td>
 
                                             <td className="px-5 py-4 text-xs text-zinc-500">
-                                                {payment.principalAmount != null || payment.interestAmount != null ? (
+                                                {(payment.principalPaid ?? payment.principalAmount) != null ||
+                                                 (payment.interestPaid ?? payment.interestAmount) != null ||
+                                                 payment.penaltyPaid != null ? (
                                                     <span>
-                                                        Int: {formatAmount(payment.interestAmount || 0)} | Prin: {formatAmount(payment.principalAmount || 0)}
+                                                        Int: {formatAmount(payment.interestPaid ?? payment.interestAmount ?? 0)} | Prin: {formatAmount(payment.principalPaid ?? payment.principalAmount ?? 0)}
+                                                        {Number(payment.penaltyPaid || 0) > 0 && ` | Pen: ${formatAmount(payment.penaltyPaid)}`}
                                                     </span>
                                                 ) : (
                                                     "—"

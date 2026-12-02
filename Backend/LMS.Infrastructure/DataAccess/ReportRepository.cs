@@ -120,7 +120,10 @@ public class ReportRepository : IReportRepository
             .Include(s => s.Status)
             .Include(s => s.Loan)
                 .ThenInclude(l => l.BorrowerUser)
-            .Where(s => !s.IsDeleted && s.Status.Key == "REPAYMENT_PENDING");
+            .Where(s =>
+                !s.IsDeleted &&
+                s.Status.Key != "REPAYMENT_COMPLETED" &&
+                s.Status.Key != "SCHEDULE_PAID");
 
         if (overdueOnly)
         {

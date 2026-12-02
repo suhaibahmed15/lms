@@ -10,12 +10,12 @@ import {
 import { useEffect, useState } from "react";
 
 // Authentication Components
-import Login from "./components/auth/Login";
-import Signup from "./components/auth/Signup";
+import AuthSwitch from "./components/ui/AuthSwitch";
 
 // Common Components
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import RouteDispatcher from "./components/common/RouteDispatcher";
+import { GlassFilter } from "./components/ui/liquid-glass-button";
 
 // Pages
 import LandingPage from "./pages/LandingPage";
@@ -43,6 +43,8 @@ import AIAnalysis from "./pages/AIAnalysis";
 import AIReportSummary from "./pages/AIReportSummary";
 import AILoanAssistant from "./pages/AILoanAssistant";
 import AITokenUsage from "./pages/AITokenUsage";
+import LatePaymentPolicies from "./pages/LatePaymentPolicies";
+import OverduePenalties from "./pages/OverduePenalties";
 
 // Utilities
 import {
@@ -81,19 +83,11 @@ function AuthPage({ onAuthChange, initialMode }) {
     };
 
     return (
-        <>
-            {showLogin ? (
-                <Login
-                    onLoginSuccess={handleLoginSuccess}
-                    onSwitch={() => setShowLogin(false)}
-                />
-            ) : (
-                <Signup
-                    onLoginSuccess={handleLoginSuccess}
-                    onSwitch={() => setShowLogin(true)}
-                />
-            )}
-        </>
+        <AuthSwitch
+            initialSignUp={!showLogin}
+            onLoginSuccess={handleLoginSuccess}
+            onModeChange={(nextMode) => setShowLogin(nextMode !== "signup")}
+        />
     );
 }
 
@@ -229,6 +223,10 @@ function AppRoutes() {
                 <Route path="/ai-loan-assistant" element={<AILoanAssistant />} />
                 <Route path="/ai-token-usage" element={<AITokenUsage />} />
 
+                {/* Late Payment & Overdue Penalty Management */}
+                <Route path="/late-payment-policies" element={<LatePaymentPolicies />} />
+                <Route path="/overdue-penalties" element={<OverduePenalties />} />
+
                 {/* Catch any other authenticated route, resolving to the appropriate view without ever redirecting to landing */}
                 <Route path="*" element={<RouteDispatcher />} />
             </Route>
@@ -245,6 +243,7 @@ function AppRoutes() {
 function App() {
     return (
         <BrowserRouter>
+            <GlassFilter />
             <AppRoutes />
         </BrowserRouter>
     );

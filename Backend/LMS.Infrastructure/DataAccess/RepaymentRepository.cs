@@ -48,6 +48,7 @@ public class RepaymentRepository : IRepaymentRepository
                 .ThenInclude(x => x.Status)
             .Include(x => x.Repayments)
                 .ThenInclude(x => x.Status)
+            .Include(x => x.PenaltyTransactions.Where(pt => !pt.IsDeleted))
             .FirstOrDefaultAsync(x =>
                 x.Id == scheduleId &&
                 x.Loan.BorrowerUserId == customerId &&
@@ -63,6 +64,7 @@ public class RepaymentRepository : IRepaymentRepository
                 .ThenInclude(x => x.Status)
             .Include(x => x.Repayments)
                 .ThenInclude(x => x.Status)
+            .Include(x => x.PenaltyTransactions.Where(pt => !pt.IsDeleted))
             .FirstOrDefaultAsync(x =>
                 x.Id == scheduleId &&
                 !x.IsDeleted &&
@@ -200,6 +202,10 @@ public class RepaymentRepository : IRepaymentRepository
             .Include(x => x.RepaymentSchedule)
                 .ThenInclude(x => x!.Repayments)
                     .ThenInclude(x => x.Status)
+            .Include(x => x.RepaymentSchedule)
+                .ThenInclude(x => x!.PenaltyTransactions.Where(pt => !pt.IsDeleted))
+            .Include(x => x.RepaymentSchedule)
+                .ThenInclude(x => x!.Status)
             .FirstOrDefaultAsync(x => x.Id == repaymentId);
     }
 

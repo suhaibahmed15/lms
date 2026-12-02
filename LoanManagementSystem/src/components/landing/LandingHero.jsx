@@ -1,4 +1,4 @@
-﻿import {
+import {
     Calculator,
     ArrowRight,
     TrendingUp,
@@ -60,7 +60,7 @@ export default function LandingHero({ onOpenApplyModal }) {
                             <a
                                 href="#calculator"
                                 onClick={scrollToCalculator}
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-pink-500/25 hover:from-pink-600 hover:to-rose-500 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                                className="liquid-glass-surface w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-7 py-3.5 text-sm font-bold text-white cursor-pointer"
                             >
                                 <Calculator size={18} />
                                 <span>Calculate Your Loan</span>
@@ -68,7 +68,7 @@ export default function LandingHero({ onOpenApplyModal }) {
 
                             <button
                                 onClick={onOpenApplyModal}
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl border border-pink-200 bg-white px-7 py-3.5 text-sm font-semibold text-zinc-800 shadow-sm hover:border-pink-400 hover:bg-pink-50/70 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                                className="liquid-glass-surface w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full border border-pink-200 bg-white/80 px-7 py-3.5 text-sm font-semibold text-zinc-800 hover:border-pink-400 hover:bg-pink-50/80 cursor-pointer"
                             >
                                 <span>Apply for a Loan</span>
                                 <ArrowRight size={18} className="text-pink-600" />

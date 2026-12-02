@@ -105,19 +105,7 @@ public class LoanService : ILoanService
             Schedules = loan.RepaymentSchedules
                 .Where(s => !s.IsDeleted)
                 .OrderBy(s => s.InstallmentNumber)
-                .Select(s => new LoanScheduleItemDto
-                {
-                    Id = s.Id,
-                    InstallmentNumber = s.InstallmentNumber,
-                    DueDate = s.DueDate,
-                    PrincipalDue = s.PrincipalDue,
-                    InterestDue = s.InterestDue,
-                    TotalDue = s.TotalDue,
-                    PaidAmount = s.PaidAmount,
-                    StatusName = s.Status?.Name ?? string.Empty,
-                    StatusKey = s.Status?.Key ?? string.Empty,
-                    PaidAt = s.PaidAt
-                }).ToList(),
+                .Select(s => MapScheduleDto(s)).ToList(),
             Repayments = loan.Repayments
                 .Where(r => !r.IsDeleted)
                 .OrderByDescending(r => r.PaidAt)
@@ -128,6 +116,7 @@ public class LoanService : ILoanService
                     Amount = r.Amount,
                     PrincipalPaid = r.PrincipalPaid,
                     InterestPaid = r.InterestPaid,
+                    PenaltyPaid = r.PenaltyPaid,
                     PaymentMethod = r.PaymentMethod,
                     PaidAt = r.PaidAt,
                     StatusName = r.Status?.Name ?? string.Empty,
@@ -177,7 +166,24 @@ public class LoanService : ILoanService
 
         var schedules = await _repository.GetRepaymentScheduleAsync(loanId);
 
-        return schedules.Select(s => new LoanScheduleItemDto
+        return schedules.Select(MapScheduleDto).ToList();
+    }
+
+    private static LoanScheduleItemDto MapScheduleDto(RepaymentSchedule s)
+    {
+        var activePenalties = s.PenaltyTransactions?.Where(p => !p.IsDeleted).ToList() ?? new List<LoanPenaltyTransaction>();
+        var initialPenalty = activePenalties.Where(p => p.PenaltyType == "Initial" && !p.IsWaived).Sum(p => p.PenaltyAmount);
+        var monthlyPenalty = activePenalties.Where(p => p.PenaltyType == "Monthly" && !p.IsWaived).Sum(p => p.PenaltyAmount);
+        var totalPenalty = activePenalties.Where(p => !p.IsWaived).Sum(p => p.PenaltyAmount);
+        var penaltyPaid = activePenalties.Where(p => !p.IsWaived).Sum(p => p.PaidAmount);
+        var outstandingPenalty = activePenalties.Where(p => !p.IsPaid && !p.IsWaived).Sum(p => Math.Max(0m, p.PenaltyAmount - p.PaidAmount));
+        var remainingInstallment = decimal.Round(Math.Max(0m, s.TotalDue - s.PaidAmount), 2, MidpointRounding.AwayFromZero);
+        var statusKey = s.Status?.Key ?? string.Empty;
+        var daysOverdue = (statusKey == "SCHEDULE_PAID" || statusKey == "REPAYMENT_COMPLETED")
+            ? 0
+            : Math.Max(0, (DateTime.UtcNow.Date - s.DueDate.Date).Days);
+
+        return new LoanScheduleItemDto
         {
             Id = s.Id,
             InstallmentNumber = s.InstallmentNumber,
@@ -186,10 +192,18 @@ public class LoanService : ILoanService
             InterestDue = s.InterestDue,
             TotalDue = s.TotalDue,
             PaidAmount = s.PaidAmount,
+            RemainingInstallment = remainingInstallment,
+            InitialPenalty = initialPenalty,
+            AdditionalMonthlyPenalty = monthlyPenalty,
+            TotalPenalty = totalPenalty,
+            PenaltyPaid = penaltyPaid,
+            OutstandingPenalty = outstandingPenalty,
+            TotalOutstanding = remainingInstallment + outstandingPenalty,
+            DaysOverdue = daysOverdue,
             StatusName = s.Status?.Name ?? string.Empty,
-            StatusKey = s.Status?.Key ?? string.Empty,
+            StatusKey = statusKey,
             PaidAt = s.PaidAt
-        }).ToList();
+        };
     }
 
     public async Task<List<LoanRepaymentItemDto>> GetRepaymentHistoryAsync(int userId, int loanId)

@@ -40,6 +40,14 @@ public class LoanScheduleItemDto
     public decimal InterestDue { get; set; }
     public decimal TotalDue { get; set; }
     public decimal PaidAmount { get; set; }
+    public decimal RemainingInstallment { get; set; }
+    public decimal InitialPenalty { get; set; }
+    public decimal AdditionalMonthlyPenalty { get; set; }
+    public decimal TotalPenalty { get; set; }
+    public decimal PenaltyPaid { get; set; }
+    public decimal OutstandingPenalty { get; set; }
+    public decimal TotalOutstanding { get; set; }
+    public int DaysOverdue { get; set; }
     public string StatusName { get; set; } = string.Empty;
     public string StatusKey { get; set; } = string.Empty;
     public DateTime? PaidAt { get; set; }
@@ -52,6 +60,7 @@ public class LoanRepaymentItemDto
     public decimal Amount { get; set; }
     public decimal PrincipalPaid { get; set; }
     public decimal InterestPaid { get; set; }
+    public decimal PenaltyPaid { get; set; }
     public string? PaymentMethod { get; set; }
     public DateTime PaidAt { get; set; }
     public string StatusName { get; set; } = string.Empty;

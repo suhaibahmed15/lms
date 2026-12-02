@@ -95,6 +95,8 @@ public class LoanRepository : ILoanRepository
                 .ThenInclude(a => a.AssignedToUser)
             .Include(l => l.RepaymentSchedules)
                 .ThenInclude(rs => rs.Status)
+            .Include(l => l.RepaymentSchedules)
+                .ThenInclude(rs => rs.PenaltyTransactions.Where(pt => !pt.IsDeleted))
             .Include(l => l.Repayments)
                 .ThenInclude(r => r.Status)
             .FirstOrDefaultAsync(l => l.Id == loanId && !l.IsDeleted);
@@ -105,6 +107,7 @@ public class LoanRepository : ILoanRepository
         var existing = await _context.RepaymentSchedules
             .AsNoTracking()
             .Include(rs => rs.Status)
+            .Include(rs => rs.PenaltyTransactions.Where(pt => !pt.IsDeleted))
             .Where(rs => rs.LoanId == loanId && !rs.IsDeleted)
             .OrderBy(rs => rs.InstallmentNumber)
             .ToListAsync();

@@ -40,7 +40,7 @@ public class LoanApplicationRepository : ILoanApplicationRepository
                 lt.IsActive &&
                 !lt.IsDeleted);
     }
-
+    
     // Get active Application Status by Key
     public async Task<Status?> GetStatusByKeyAsync(string statusKey)
     {

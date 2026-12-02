@@ -1,4 +1,5 @@
 
+using System.Security.Claims;
 using LMS.Application.DTO.Users;
 using LMS.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -16,6 +17,31 @@ public class UsersController : ControllerBase
     public UsersController(IUserService userService)
     {
         _userService = userService;
+    }
+
+    // GET: api/users/me
+    [HttpGet("me")]
+    public async Task<IActionResult> GetMyProfile()
+    {
+        var userIdValue = User.FindFirstValue("UserId")
+            ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userIdValue, out int userId) || userId <= 0)
+        {
+            return Unauthorized(new { message = "Unable to identify the authenticated user." });
+        }
+
+        var user = await _userService.GetByIdAsync(userId);
+        if (user == null)
+        {
+            return NotFound(new { message = "User not found." });
+        }
+
+        return Ok(new
+        {
+            message = "Current user retrieved successfully.",
+            data = user
+        });
     }
 
     // GET: api/users

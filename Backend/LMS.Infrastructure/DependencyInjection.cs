@@ -75,15 +75,29 @@ public static class DependencyInjection
     IRepaymentScheduleRepository,
     RepaymentScheduleRepository>();
 
-        // AI Chatbot & RAG Engine Integration
+        // AI Module: Groq Client, Role-Scoped Data Access, 3 AI Features & Token Usage Auditing
         services.AddHttpClient();
-        services.AddScoped<IChatMessageRepository, ChatMessageRepository>();
-        services.AddScoped<IRagService, RagService>();
-        services.AddScoped<IChatbotService, ChatbotService>();
+        services.AddScoped<IAIPromptRepository, AIPromptRepository>();
+        services.AddScoped<IAIPromptService, AIPromptService>();
+        services.AddScoped<IAIAnalysisResultRepository, AIAnalysisResultRepository>();
+        services.AddScoped<IAIConversationRepository, AIConversationRepository>();
+        services.AddScoped<IAITokenUsageRepository, AITokenUsageRepository>();
+        services.AddScoped<ILmsAIDataRepository, LmsAIDataRepository>();
+        services.AddScoped<IGroqClientService, GroqClientService>();
+        services.AddScoped<IAITokenUsageService, AITokenUsageService>();
+        services.AddScoped<IAILoanAnalysisService, AILoanAnalysisService>();
+        services.AddScoped<IAIReportSummaryService, AIReportSummaryService>();
+        services.AddScoped<IAILoanAssistantService, AILoanAssistantService>();
         services.AddScoped<IRepaymentScheduleService,RepaymentScheduleService>();
 
         services.AddScoped<IRepaymentRepository, RepaymentRepository>();
         services.AddScoped<IRepaymentService, RepaymentService>();
+
+        // Late Payment & Overdue Penalty Management System
+        services.AddScoped<ILatePaymentRepository, LatePaymentRepository>();
+        services.AddScoped<ILatePaymentPolicyService, LatePaymentPolicyService>();
+        services.AddScoped<ILoanPenaltyService, LoanPenaltyService>();
+        services.AddHostedService<LatePaymentPenaltyBackgroundService>();
 
         services.AddScoped<ILoanGuarantorRepository, LoanGuarantorRepository>();
         services.AddScoped<ILoanGuarantorService, LoanGuarantorService>();

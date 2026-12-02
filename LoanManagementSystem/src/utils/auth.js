@@ -30,6 +30,21 @@ export const setAuthSession = (authData) => {
     notifyAuthChanged();
 };
 
+// Update Stored User Fields (e.g. after profile edit)
+export const updateStoredUser = (updates = {}) => {
+    const current = getCurrentUser();
+    if (!current) return null;
+
+    const merged = {
+        ...current,
+        ...updates
+    };
+
+    localStorage.setItem("user", JSON.stringify(merged));
+    notifyAuthChanged();
+    return merged;
+};
+
 // Get Logged-in User
 export const getCurrentUser = () => {
     const user = localStorage.getItem("user");

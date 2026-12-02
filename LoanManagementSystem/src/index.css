@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@theme {
+    --color-background: #ffffff;
+    --color-foreground: #18181b;
+    --color-primary: #db2777;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #fdf2f8;
+    --color-secondary-foreground: #9d174d;
+    --color-destructive: #dc2626;
+    --color-destructive-foreground: #ffffff;
+    --color-accent: #fce7f3;
+    --color-accent-foreground: #9d174d;
+    --color-muted: #f4f4f5;
+    --color-muted-foreground: #71717a;
+    --color-input: #fbcfe8;
+    --color-ring: #ec4899;
+}
+
 :root {
     color-scheme: light;
 }
@@ -15,6 +32,27 @@ body {
 }
 
 /* Global Sky Blue & White Theme Utilities */
+.liquid-glass-surface {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: url("#container-glass") blur(8px);
+    box-shadow:
+        0 0 6px rgba(219, 39, 119, 0.08),
+        0 4px 12px rgba(24, 24, 27, 0.1),
+        inset 2px 2px 1px -1px rgba(255, 255, 255, 0.85),
+        inset -2px -2px 1px -1px rgba(255, 255, 255, 0.45),
+        inset 0 0 6px 2px rgba(255, 255, 255, 0.22);
+    transition: transform 250ms ease, box-shadow 250ms ease, filter 250ms ease;
+}
+
+.liquid-glass-surface:hover:not(:disabled) {
+    transform: scale(1.03);
+}
+
+.liquid-glass-surface:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
 .theme-gradient-text {
     background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
     -webkit-background-clip: text;

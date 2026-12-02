@@ -139,21 +139,47 @@ public class RepaymentScheduleService : IRepaymentScheduleService
         }
 
         var items = await _repository.GetByLoanIdAsync(loanId);
+        var today = DateTime.UtcNow.Date;
 
-        return items.Select(x => (object)new
+        return items.Select(x =>
         {
-            x.Id,
-            x.LoanId,
-            x.InstallmentNumber,
-            x.DueDate,
-            x.PrincipalDue,
-            x.InterestDue,
-            x.TotalDue,
-            x.PaidAmount,
-            x.StatusId,
-            StatusName = x.Status?.Name,
-            StatusKey = x.Status?.Key,
-            x.PaidAt
+            var activePenalties = x.PenaltyTransactions?.Where(p => !p.IsDeleted).ToList() ?? new List<LoanPenaltyTransaction>();
+            var initialPenalty = activePenalties.Where(p => p.PenaltyType == "Initial" && !p.IsWaived).Sum(p => p.PenaltyAmount);
+            var monthlyPenalty = activePenalties.Where(p => p.PenaltyType == "Monthly" && !p.IsWaived).Sum(p => p.PenaltyAmount);
+            var totalPenalty = activePenalties.Where(p => !p.IsWaived).Sum(p => p.PenaltyAmount);
+            var penaltyPaid = activePenalties.Where(p => !p.IsWaived).Sum(p => p.PaidAmount);
+            var penaltyWaived = activePenalties.Where(p => p.IsWaived).Sum(p => p.PenaltyAmount - p.PaidAmount);
+            var outstandingPenalty = activePenalties.Where(p => !p.IsPaid && !p.IsWaived).Sum(p => Math.Max(0m, p.PenaltyAmount - p.PaidAmount));
+            var remainingInstallment = decimal.Round(Math.Max(0m, x.TotalDue - x.PaidAmount), 2, MidpointRounding.AwayFromZero);
+            var statusKey = x.Status?.Key ?? string.Empty;
+            var daysOverdue = (statusKey == "SCHEDULE_PAID" || statusKey == "REPAYMENT_COMPLETED")
+                ? 0
+                : Math.Max(0, (today - x.DueDate.Date).Days);
+
+            return (object)new
+            {
+                x.Id,
+                x.LoanId,
+                x.InstallmentNumber,
+                x.DueDate,
+                x.PrincipalDue,
+                x.InterestDue,
+                x.TotalDue,
+                x.PaidAmount,
+                RemainingInstallment = remainingInstallment,
+                InitialPenalty = initialPenalty,
+                AdditionalMonthlyPenalty = monthlyPenalty,
+                TotalPenalty = totalPenalty,
+                PenaltyPaid = penaltyPaid,
+                PenaltyWaived = penaltyWaived,
+                OutstandingPenalty = outstandingPenalty,
+                TotalOutstanding = remainingInstallment + outstandingPenalty,
+                DaysOverdue = daysOverdue,
+                x.StatusId,
+                StatusName = x.Status?.Name,
+                StatusKey = statusKey,
+                x.PaidAt
+            };
         }).ToList();
     }
 }

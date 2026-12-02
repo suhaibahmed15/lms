@@ -47,6 +47,7 @@ public class RepaymentScheduleRepository : IRepaymentScheduleRepository
         var existing = await _context.RepaymentSchedules
             .AsNoTracking()
             .Include(x => x.Status)
+            .Include(x => x.PenaltyTransactions.Where(pt => !pt.IsDeleted))
             .Where(x => x.LoanId == loanId && !x.IsDeleted)
             .OrderBy(x => x.InstallmentNumber)
             .ToListAsync();

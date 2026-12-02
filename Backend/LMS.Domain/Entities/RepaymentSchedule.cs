@@ -15,5 +15,6 @@ public class RepaymentSchedule : BaseEntity
     public Loan Loan { get; set; } = null!;
     public Status Status { get; set; } = null!;
     public ICollection<Repayment> Repayments { get; set; } = new List<Repayment>();
+    public ICollection<LoanPenaltyTransaction> PenaltyTransactions { get; set; } = new List<LoanPenaltyTransaction>();
 }
 
