@@ -458,7 +458,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                             <button
                                 type="button"
                                 onClick={() => onOpenApplyModal(activeLoanType)}
-                                className="liquid-glass-surface w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-6 py-3.5 text-sm font-bold text-white cursor-pointer"
+                                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-pink-500/25 transition-all duration-200 hover:brightness-105 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
                             >
                                 <span>Apply for this Loan</span>
                                 <ArrowRight size={16} />

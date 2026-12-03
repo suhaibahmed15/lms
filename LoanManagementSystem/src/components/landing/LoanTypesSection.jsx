@@ -247,7 +247,7 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                                 <button
                                     type="button"
                                     onClick={() => onOpenApplyModal(type)}
-                                    className="liquid-glass-surface w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 py-2.5 px-4 text-xs font-bold text-white cursor-pointer"
+                                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 py-2.5 px-4 text-xs font-bold text-white shadow-md shadow-pink-500/25 transition-all duration-200 hover:brightness-105 cursor-pointer"
                                 >
                                     <span>Apply Now</span>
                                     <ArrowRight size={14} />
@@ -256,7 +256,7 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                                 <button
                                     type="button"
                                     onClick={() => handleCalculateClick(type)}
-                                    className="liquid-glass-surface w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-pink-200 bg-white/80 py-2 px-3 text-xs font-semibold text-zinc-700 hover:bg-pink-50 hover:text-pink-600 cursor-pointer"
+                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-pink-200 bg-white/90 py-2 px-3 text-xs font-semibold text-zinc-700 shadow-sm transition-all duration-200 hover:bg-pink-50 hover:text-pink-600 cursor-pointer"
                                 >
                                     <Calculator size={13} className="text-pink-600" />
                                     <span>Calculate Installment</span>

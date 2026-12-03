@@ -22,77 +22,6 @@ namespace LMS.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("LMS.Domain.Entities.AIAnalysisResult", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("AnalyzedByUserId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ApplicationOverview")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("CreatedBy")
-                        .HasColumnType("int");
-
-                    b.Property<string>("FinancialAssessment")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("GeneratedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("LoanApplicationId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("MissingInformation")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ModelName")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
-
-                    b.Property<string>("OverallRiskLevel")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Recommendations")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("RiskFactors")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("UpdatedBy")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AnalyzedByUserId");
-
-                    b.HasIndex("LoanApplicationId");
-
-                    b.ToTable("AIAnalysisResults", (string)null);
-                });
-
             modelBuilder.Entity("LMS.Domain.Entities.AIChatMessage", b =>
                 {
                     b.Property<int>("Id")
@@ -2027,24 +1956,6 @@ namespace LMS.Infrastructure.Migrations
                         .HasFilter("[IsActive] = 1 AND [IsDeleted] = 0");
 
                     b.ToTable("UserPermissions", (string)null);
-                });
-
-            modelBuilder.Entity("LMS.Domain.Entities.AIAnalysisResult", b =>
-                {
-                    b.HasOne("LMS.Domain.Entities.User", "AnalyzedByUser")
-                        .WithMany()
-                        .HasForeignKey("AnalyzedByUserId")
-                        .OnDelete(DeleteBehavior.NoAction);
-
-                    b.HasOne("LMS.Domain.Entities.LoanApplication", "LoanApplication")
-                        .WithMany()
-                        .HasForeignKey("LoanApplicationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("AnalyzedByUser");
-
-                    b.Navigation("LoanApplication");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.AIChatMessage", b =>

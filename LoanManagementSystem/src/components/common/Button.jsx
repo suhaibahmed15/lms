@@ -69,27 +69,12 @@ const Button = forwardRef(function Button(
             disabled={disabled || loading}
             data-slot="button"
             className={cn(
-                "relative overflow-hidden backdrop-blur-md select-none font-semibold",
+                "relative overflow-hidden select-none font-semibold shadow-sm transition-all duration-200 active:scale-[0.98]",
                 liquidbuttonVariants({ variant: mappedVariant, size: mappedSize }),
                 className
             )}
             {...props}
         >
-            {/* Liquid glass specular rim & inner frost highlight */}
-            <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 rounded-full shadow-[0_0_6px_rgba(219,39,119,0.06),0_3px_10px_rgba(24,24,27,0.08),inset_2px_2px_1px_-1px_rgba(255,255,255,0.85),inset_-2px_-2px_1px_-1px_rgba(255,255,255,0.45),inset_0_0_6px_2px_rgba(255,255,255,0.2)] transition-all"
-            />
-            <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-2 top-0.5 z-0 h-1/2 rounded-full bg-gradient-to-b from-white/35 to-transparent"
-            />
-            <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 isolate -z-10 h-full w-full overflow-hidden rounded-full"
-                style={{ backdropFilter: 'url("#container-glass") blur(8px)' }}
-            />
-
             <span className="pointer-events-none relative z-10 inline-flex items-center justify-center gap-2">
                 {loading ? (
                     <>

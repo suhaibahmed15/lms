@@ -27,6 +27,8 @@ import {
     Sparkles,
     ChevronDown,
     ChevronRight,
+    PanelLeftClose,
+    PanelLeftOpen,
     X
 } from "lucide-react";
 
@@ -74,7 +76,12 @@ const getMenuIcon = (iconName) => {
     return <IconComponent size={18} />;
 };
 
-function Sidebar({ menus = [], onClose }) {
+function Sidebar({
+    menus = [],
+    onClose,
+    collapsed = false,
+    onToggleCollapse
+}) {
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -183,31 +190,112 @@ function Sidebar({ menus = [], onClose }) {
         }
     };
 
-    return (
-        <aside className="flex h-screen w-64 flex-col border-r border-pink-100 bg-white/95 text-zinc-800 shadow-xl shadow-pink-500/5 backdrop-blur-xl">
-            {/* Brand Header */}
-            <div className="flex h-20 shrink-0 items-center justify-between border-b border-pink-100 px-4 bg-white">
-                <div className="flex items-center gap-2.5">
-                    <img src="/logo.png" alt="LMS Logo" className="h-10 w-auto max-w-[170px] object-contain drop-shadow-sm" />
-                </div>
-
-                {onClose && (
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-pink-50 hover:text-pink-600 lg:hidden"
-                        aria-label="Close sidebar"
+    const renderNavLeaf = (item, isActive) => {
+        if (collapsed) {
+            return (
+                <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavigation(item.route)}
+                    title={item.name}
+                    aria-label={item.name}
+                    className="flex w-full items-center justify-center py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 rounded-xl cursor-pointer"
+                >
+                    <span
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
+                            isActive
+                                ? "bg-gradient-to-br from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/30"
+                                : "text-pink-500 hover:bg-pink-50 hover:text-pink-600"
+                        }`}
                     >
-                        <X size={18} />
-                    </button>
+                        {getMenuIcon(item.icon)}
+                    </span>
+                </button>
+            );
+        }
+
+        if (isActive) {
+            return (
+                <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavigation(item.route)}
+                    className="flex w-full items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 rounded-xl cursor-pointer"
+                >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/30">
+                        {getMenuIcon(item.icon)}
+                    </span>
+
+                    <span className="flex-1 truncate rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 px-3.5 py-2 text-left text-sm font-semibold text-white shadow-md shadow-pink-500/25">
+                        {item.name}
+                    </span>
+                </button>
+            );
+        }
+
+        return (
+            <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavigation(item.route)}
+                className="group flex w-full items-center gap-2 rounded-xl px-1 py-1 text-left text-sm font-medium text-zinc-600 transition hover:bg-pink-50/80 hover:text-pink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 cursor-pointer"
+            >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-pink-500 transition group-hover:bg-white group-hover:text-pink-600 group-hover:shadow-sm">
+                    {getMenuIcon(item.icon)}
+                </span>
+
+                <span className="truncate">{item.name}</span>
+            </button>
+        );
+    };
+
+    return (
+        <aside className="flex h-full w-full flex-col rounded-3xl border border-pink-100 bg-white/95 text-zinc-800 shadow-xl shadow-pink-500/10 backdrop-blur-xl overflow-hidden">
+            {/* Brand Header */}
+            <div className={`flex h-16 shrink-0 items-center border-b border-pink-100/80 bg-white ${
+                collapsed ? "justify-center px-2" : "justify-between px-4"
+            }`}>
+                {!collapsed && (
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <img src="/logo.png" alt="LMS Logo" className="h-9 w-auto max-w-[155px] object-contain" />
+                    </div>
                 )}
+
+                <div className="flex items-center gap-1 shrink-0">
+                    {onToggleCollapse && (
+                        <button
+                            type="button"
+                            onClick={onToggleCollapse}
+                            title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+                            aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+                            className={`flex items-center justify-center rounded-xl border border-pink-100 bg-pink-50/60 text-pink-500 transition hover:border-pink-300 hover:bg-pink-100/70 hover:text-pink-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 cursor-pointer ${
+                                collapsed ? "p-2.5" : "p-2"
+                            }`}
+                        >
+                            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={17} />}
+                        </button>
+                    )}
+
+                    {onClose && !collapsed && (
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="rounded-lg p-1.5 text-pink-500 transition hover:bg-pink-50 hover:text-pink-600 lg:hidden focus:outline-none cursor-pointer"
+                            aria-label="Close sidebar"
+                        >
+                            <X size={18} />
+                        </button>
+                    )}
+                </div>
             </div>
 
             {/* Scrollable Navigation */}
-            <nav className="flex-1 space-y-2 overflow-y-auto px-3 py-5 custom-scrollbar">
-                <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[2px] text-pink-900/60">
-                    Navigation
-                </p>
+            <nav className={`flex-1 space-y-2 overflow-y-auto py-4 ${collapsed ? "px-2" : "px-3"}`}>
+                {!collapsed && (
+                    <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[2px] text-pink-900/50">
+                        Navigation
+                    </p>
+                )}
 
                 {parentMenus.map((parent) => {
                     const childMenus = getChildMenus(parent.id);
@@ -221,103 +309,73 @@ function Sidebar({ menus = [], onClose }) {
 
                     // Parent without children -> direct navigation button
                     if (!hasChildren && parent.route) {
-                        return (
-                            <button
-                                key={parent.id}
-                                type="button"
-                                onClick={() => handleNavigation(parent.route)}
-                                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-medium transition ${isParentDirectlyActive
-                                    ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/25 font-semibold"
-                                    : "text-zinc-600 hover:bg-pink-50 hover:text-pink-600"
-                                    }`}
-                            >
-                                <span
-                                    className={
-                                        isParentDirectlyActive
-                                            ? "text-white"
-                                            : "text-pink-500"
-                                    }
-                                >
-                                    {getMenuIcon(parent.icon)}
-                                </span>
-
-                                <span className="truncate">{parent.name}</span>
-                            </button>
-                        );
+                        return renderNavLeaf(parent, isParentDirectlyActive);
                     }
 
-                    // Parent with children -> collapsible group
+                    // Parent with children -> collapsible soft tinted group container
                     return (
-                        <div key={parent.id} className="space-y-1">
-                            <button
-                                type="button"
-                                onClick={() => toggleParent(parent.id)}
-                                aria-expanded={isExpanded}
-                                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-semibold transition ${hasActiveChild
-                                    ? "border border-pink-200 bg-pink-50/70 text-pink-700"
-                                    : "text-zinc-700 hover:bg-pink-50 hover:text-pink-600"
-                                    }`}
-                            >
-                                <span className="flex min-w-0 items-center gap-3">
+                        <div
+                            key={parent.id}
+                            className={`space-y-1 rounded-2xl transition-colors ${
+                                isExpanded
+                                    ? "border border-pink-100 bg-pink-50/55 p-1.5"
+                                    : ""
+                            }`}
+                        >
+                            {collapsed ? (
+                                <button
+                                    type="button"
+                                    onClick={() => toggleParent(parent.id)}
+                                    title={parent.name}
+                                    aria-expanded={isExpanded}
+                                    className="flex w-full items-center justify-center py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 rounded-xl cursor-pointer"
+                                >
                                     <span
-                                        className={
-                                            hasActiveChild
-                                                ? "text-pink-600"
-                                                : "text-zinc-400"
-                                        }
+                                        className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
+                                            hasActiveChild && !isExpanded
+                                                ? "bg-gradient-to-br from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/30"
+                                                : hasActiveChild
+                                                    ? "bg-white text-pink-600 shadow-sm border border-pink-200"
+                                                    : "text-pink-500 hover:bg-pink-50 hover:text-pink-600"
+                                        }`}
                                     >
                                         {getMenuIcon(parent.icon)}
                                     </span>
-
-                                    <span className="truncate">{parent.name}</span>
-                                </span>
-
-                                <span
-                                    className={`shrink-0 transition-transform duration-200 ${hasActiveChild ? "text-pink-600" : "text-zinc-400"
-                                        }`}
+                                </button>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => toggleParent(parent.id)}
+                                    aria-expanded={isExpanded}
+                                    className={`flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 cursor-pointer ${
+                                        hasActiveChild
+                                            ? "text-pink-700"
+                                            : "text-zinc-700 hover:bg-pink-50/80 hover:text-pink-600"
+                                    }`}
                                 >
-                                    {isExpanded ? (
-                                        <ChevronDown size={16} />
-                                    ) : (
-                                        <ChevronRight size={16} />
-                                    )}
-                                </span>
-                            </button>
+                                    <span className="flex min-w-0 items-center gap-2.5">
+                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-pink-500">
+                                            {getMenuIcon(parent.icon)}
+                                        </span>
+
+                                        <span className="truncate">{parent.name}</span>
+                                    </span>
+
+                                    <span className="shrink-0 text-pink-400 transition-transform duration-200">
+                                        {isExpanded ? (
+                                            <ChevronDown size={15} />
+                                        ) : (
+                                            <ChevronRight size={15} />
+                                        )}
+                                    </span>
+                                </button>
+                            )}
 
                             {isExpanded && (
-                                <div className="ml-3 space-y-1 border-l border-pink-200/60 pl-3 pt-0.5">
-                                    {childMenus.map((child) => {
-                                        const isActive =
-                                            location.pathname === child.route;
-
-                                        return (
-                                            <button
-                                                key={child.id}
-                                                type="button"
-                                                onClick={() =>
-                                                    handleNavigation(child.route)
-                                                }
-                                                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${isActive
-                                                    ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm shadow-pink-500/20 font-semibold"
-                                                    : "text-zinc-600 hover:bg-pink-50 hover:text-pink-600"
-                                                    }`}
-                                            >
-                                                <span
-                                                    className={
-                                                        isActive
-                                                            ? "text-white"
-                                                            : "text-zinc-400"
-                                                    }
-                                                >
-                                                    {getMenuIcon(child.icon)}
-                                                </span>
-
-                                                <span className="truncate">
-                                                    {child.name}
-                                                </span>
-                                            </button>
-                                        );
-                                    })}
+                                <div className={collapsed ? "space-y-1 pt-1" : "space-y-1 pt-0.5"}>
+                                    {childMenus.map((child) =>
+                                        renderNavLeaf(child, location.pathname === child.route)
+                                    )}
                                 </div>
                             )}
                         </div>
@@ -326,58 +384,44 @@ function Sidebar({ menus = [], onClose }) {
 
                 {/* Individually assigned menus without their parent */}
                 {orphanMenus.length > 0 && (
-                    <div className="pt-3">
-                        <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-[2px] text-pink-900/60">
-                            Additional Menus
-                        </p>
+                    <div className="pt-2 space-y-1">
+                        {!collapsed && (
+                            <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[2px] text-pink-900/50">
+                                Additional Menus
+                            </p>
+                        )}
 
                         <div className="space-y-1">
-                            {orphanMenus.map((menu) => {
-                                const isActive = location.pathname === menu.route;
-
-                                return (
-                                    <button
-                                        key={menu.id}
-                                        type="button"
-                                        onClick={() =>
-                                            handleNavigation(menu.route)
-                                        }
-                                        className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition ${isActive
-                                            ? "bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm shadow-pink-500/20 font-semibold"
-                                            : "text-zinc-600 hover:bg-pink-50 hover:text-pink-600"
-                                            }`}
-                                    >
-                                        <span
-                                            className={
-                                                isActive
-                                                    ? "text-white"
-                                                    : "text-pink-500"
-                                            }
-                                        >
-                                            {getMenuIcon(menu.icon)}
-                                        </span>
-
-                                        <span className="truncate">
-                                            {menu.name}
-                                        </span>
-                                    </button>
-                                );
-                            })}
+                            {orphanMenus.map((menu) =>
+                                renderNavLeaf(menu, location.pathname === menu.route)
+                            )}
                         </div>
                     </div>
                 )}
             </nav>
 
             {/* Bottom Status Card */}
-            <div className="border-t border-pink-100 p-4 bg-pink-50/30">
-                <div className="rounded-xl border border-pink-200/60 bg-white p-3 text-xs text-zinc-600 shadow-sm">
-                    <p className="font-semibold text-zinc-900">
-                        System Connected
-                    </p>
-                    <p className="text-zinc-500">
-                        v2.4.0 • Production Ready
-                    </p>
-                </div>
+            <div className={`border-t border-pink-100 bg-pink-50/30 ${collapsed ? "p-2.5 flex justify-center" : "p-3"}`}>
+                {collapsed ? (
+                    <div
+                        title="System Connected • v2.4.0 Production Ready"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-pink-200/80 bg-white shadow-sm"
+                    >
+                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                    </div>
+                ) : (
+                    <div className="flex items-center gap-2.5 rounded-2xl border border-pink-200/60 bg-white px-3 py-2.5 text-xs text-zinc-600 shadow-sm">
+                        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
+                        <div className="min-w-0">
+                            <p className="truncate font-semibold text-zinc-900">
+                                System Connected
+                            </p>
+                            <p className="truncate text-[11px] text-zinc-500">
+                                v2.4.0 • Production Ready
+                            </p>
+                        </div>
+                    </div>
+                )}
             </div>
         </aside>
     );

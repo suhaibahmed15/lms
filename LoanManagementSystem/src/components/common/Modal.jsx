@@ -1,4 +1,4 @@
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
 import { X } from "lucide-react";
 
 const maxWidths = {
@@ -99,7 +99,7 @@ export default function Modal({
                 )}
 
                 {/* Scrollable Body - Never stretches off screen */}
-                <div className={`flex-1 overflow-y-auto px-6 py-5 overscroll-contain custom-scrollbar bg-white text-zinc-800 ${bodyClassName}`}>
+                <div className={`flex-1 overflow-y-auto px-6 py-5 overscroll-contain bg-white text-zinc-800 ${bodyClassName}`}>
                     {children}
                 </div>
 

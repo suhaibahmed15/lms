@@ -280,8 +280,8 @@ function RolePermissionTable({
                             ) : (
                                 rolePermissions.map((item) => {
                                     const statusBadgeClass = item.isActive
-                                        ? "rounded-full border border-emerald-200 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400"
-                                        : "rounded-full border border-zinc-500/25 bg-zinc-500/10 px-3 py-1 text-xs font-medium text-zinc-500";
+                                        ? "inline-flex items-center whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"
+                                        : "inline-flex items-center whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-600";
 
                                     return (
                                         <tr
@@ -289,7 +289,7 @@ function RolePermissionTable({
                                             className="transition hover:bg-pink-50/50"
                                         >
                                             <td className="px-5 py-4">
-                                                <span className="rounded-full border border-pink-500/25 bg-pink-500/10 px-3 py-1 text-xs font-medium text-pink-700">
+                                                <span className="inline-flex items-center whitespace-nowrap rounded-full border border-pink-200 bg-pink-100/70 px-3 py-1 text-xs font-semibold text-pink-700">
                                                     {getRoleName(item.roleId)}
                                                 </span>
                                             </td>
@@ -299,7 +299,7 @@ function RolePermissionTable({
                                             </td>
 
                                             <td className="px-5 py-4">
-                                                <span className="rounded-lg border border-pink-100 bg-pink-50/60 px-2.5 py-1 text-xs font-medium text-pink-700">
+                                                <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-pink-100 bg-pink-50/60 px-2.5 py-1 text-xs font-medium text-pink-700">
                                                     {item.permissionKey}
                                                 </span>
                                             </td>

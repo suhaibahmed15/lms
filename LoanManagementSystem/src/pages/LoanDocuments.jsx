@@ -5,6 +5,7 @@ import MainLayout from "../components/layout/MainLayout";
 import LoanDocumentTable from "../modals/loanDocuments/LoanDocumentTable";
 import LoanDocumentModal from "../modals/loanDocuments/LoanDocumentModal";
 import RejectDocumentModal from "../modals/loanDocuments/RejectDocumentModal";
+import DocumentPreviewModal from "../modals/loanDocuments/DocumentPreviewModal";
 
 import {
     uploadLoanDocument,
@@ -40,6 +41,21 @@ export default function LoanDocuments() {
     const [isUploadOpen, setIsUploadOpen] = useState(false);
     const [isRejectOpen, setIsRejectOpen] = useState(false);
     const [selectedDocument, setSelectedDocument] = useState(null);
+
+    const [previewOpen, setPreviewOpen] = useState(false);
+    const [previewDocument, setPreviewDocument] = useState(null);
+    const [previewUrl, setPreviewUrl] = useState("");
+    const [previewContentType, setPreviewContentType] = useState("");
+    const [previewLoading, setPreviewLoading] = useState(false);
+    const [previewError, setPreviewError] = useState("");
+
+    useEffect(() => {
+        return () => {
+            if (previewUrl) {
+                window.URL.revokeObjectURL(previewUrl);
+            }
+        };
+    }, [previewUrl]);
 
     const selectedApplication =
         applications.find(
@@ -199,6 +215,53 @@ export default function LoanDocuments() {
             );
         } finally {
             setModalLoading(false);
+        }
+    };
+
+    // View / Preview document before optionally downloading
+    const handleView = async (document) => {
+        if (previewUrl) {
+            window.URL.revokeObjectURL(previewUrl);
+            setPreviewUrl("");
+        }
+
+        setPreviewDocument(document);
+        setPreviewContentType(document.contentType || "");
+        setPreviewError("");
+        setPreviewLoading(true);
+        setPreviewOpen(true);
+
+        try {
+            const response = await downloadLoanDocument(document.id);
+            const resolvedType =
+                response.headers?.["content-type"] ||
+                document.contentType ||
+                "application/octet-stream";
+
+            const blob = new Blob([response.data], { type: resolvedType });
+            const url = window.URL.createObjectURL(blob);
+
+            setPreviewContentType(resolvedType);
+            setPreviewUrl(url);
+        } catch (err) {
+            console.error("Document preview error:", err);
+            setPreviewError(
+                err.response?.data?.message ||
+                "Unable to load document preview."
+            );
+        } finally {
+            setPreviewLoading(false);
+        }
+    };
+
+    const handleClosePreview = () => {
+        setPreviewOpen(false);
+        setPreviewDocument(null);
+        setPreviewError("");
+        setPreviewContentType("");
+        if (previewUrl) {
+            window.URL.revokeObjectURL(previewUrl);
+            setPreviewUrl("");
         }
     };
 
@@ -368,6 +431,7 @@ export default function LoanDocuments() {
                                 }
                                 : null
                         }
+                        onView={handleView}
                         onDownload={handleDownload}
                         onVerify={handleVerify}
                         onReject={handleOpenReject}
@@ -400,6 +464,17 @@ export default function LoanDocuments() {
                     onSubmit={handleReject}
                     loading={modalLoading}
                     error={modalError}
+                />
+
+                <DocumentPreviewModal
+                    isOpen={previewOpen}
+                    onClose={handleClosePreview}
+                    document={previewDocument}
+                    previewUrl={previewUrl}
+                    contentType={previewContentType}
+                    loading={previewLoading}
+                    error={previewError}
+                    onDownload={handleDownload}
                 />
 
             </div>

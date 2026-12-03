@@ -163,8 +163,6 @@ public class PermissionAuthorizationHandler
             "ROLE_PERMISSION_VIEW" => "ROLE_PERMISSIONS",
             "USER_PERMISSION_VIEW" => "USER_PERMISSIONS",
             "STATUS_VIEW" => "STATUSES",
-            "AI_ANALYSIS_VIEW" => "AI_ANALYSIS",
-            "AI_REPORT_SUMMARY_VIEW" => "AI_REPORT_SUMMARY",
             "AI_LOAN_ASSISTANT_VIEW" => "AI_LOAN_ASSISTANT",
             "AI_TOKEN_USAGE_VIEW" => "AI_TOKEN_USAGE",
             _ => null

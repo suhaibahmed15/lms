@@ -1,6 +1,8 @@
 import axios from "axios";
 import { logoutUser } from "../utils/auth";
 
+export const APP_ERROR_REDIRECT_EVENT = "lms-app-error-redirect";
+
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
     headers: {
@@ -30,6 +32,19 @@ api.interceptors.request.use(
     (error) => Promise.reject(error)
 );
 
+const PUBLIC_PATHS = [
+    "/",
+    "/home",
+    "/landing",
+    "/login",
+    "/signup",
+    "/register",
+    "/unauthorized",
+    "/error",
+    "/404",
+    "/not-found"
+];
+
 api.interceptors.response.use(
     (response) => response,
     (error) => {
@@ -37,9 +52,28 @@ api.interceptors.response.use(
         const url = error.config?.url || "";
         const isAuthEndpoint =
             url.includes("/auth/login") || url.includes("/auth/register");
+        const hadToken = Boolean(localStorage.getItem("token"));
+        const currentPath = (window.location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+        const isPublicPage = PUBLIC_PATHS.includes(currentPath);
 
         if (status === 401 && !isAuthEndpoint) {
-            logoutUser();
+            if (hadToken) {
+                logoutUser();
+            }
+
+            if (hadToken && !isPublicPage) {
+                window.dispatchEvent(
+                    new CustomEvent(APP_ERROR_REDIRECT_EVENT, {
+                        detail: {
+                            path: "/unauthorized?reason=session-expired",
+                            state: {
+                                status: 401,
+                                from: window.location.pathname
+                            }
+                        }
+                    })
+                );
+            }
         }
 
         return Promise.reject(error);

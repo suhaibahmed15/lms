@@ -75,18 +75,15 @@ public static class DependencyInjection
     IRepaymentScheduleRepository,
     RepaymentScheduleRepository>();
 
-        // AI Module: Groq Client, Role-Scoped Data Access, 3 AI Features & Token Usage Auditing
+        // AI Module: Groq Client, Role-Scoped Data Access, AI Loan Assistant & Token Usage Auditing
         services.AddHttpClient();
         services.AddScoped<IAIPromptRepository, AIPromptRepository>();
         services.AddScoped<IAIPromptService, AIPromptService>();
-        services.AddScoped<IAIAnalysisResultRepository, AIAnalysisResultRepository>();
         services.AddScoped<IAIConversationRepository, AIConversationRepository>();
         services.AddScoped<IAITokenUsageRepository, AITokenUsageRepository>();
         services.AddScoped<ILmsAIDataRepository, LmsAIDataRepository>();
         services.AddScoped<IGroqClientService, GroqClientService>();
         services.AddScoped<IAITokenUsageService, AITokenUsageService>();
-        services.AddScoped<IAILoanAnalysisService, AILoanAnalysisService>();
-        services.AddScoped<IAIReportSummaryService, AIReportSummaryService>();
         services.AddScoped<IAILoanAssistantService, AILoanAssistantService>();
         services.AddScoped<IRepaymentScheduleService,RepaymentScheduleService>();
 

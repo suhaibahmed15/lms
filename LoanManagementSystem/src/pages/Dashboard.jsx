@@ -126,59 +126,6 @@ function Dashboard() {
                     </div>
                 ) : (
                     <>
-                        {/* Employee AI Intelligence Suite (Only visible to authorized staff) */}
-                        {roleKey && roleKey !== "CUSTOMER" && (
-                            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                                <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500/10 via-rose-500/5 to-white p-5 shadow-sm flex items-center justify-between gap-3">
-                                    <div>
-                                        <h2 className="text-sm font-bold text-zinc-900">AI Loan Analysis</h2>
-                                        <p className="mt-1 text-xs text-zinc-600">
-                                            Evaluate application risks &amp; missing files.
-                                        </p>
-                                    </div>
-                                    <Link
-                                        to="/ai-analysis"
-                                        className="shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition"
-                                    >
-                                        <Sparkles size={13} />
-                                        <span>Analyze</span>
-                                    </Link>
-                                </div>
-
-                                <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500/10 via-rose-500/5 to-white p-5 shadow-sm flex items-center justify-between gap-3">
-                                    <div>
-                                        <h2 className="text-sm font-bold text-zinc-900">AI Report Summary</h2>
-                                        <p className="mt-1 text-xs text-zinc-600">
-                                            Summarize portfolio &amp; delinquency reports.
-                                        </p>
-                                    </div>
-                                    <Link
-                                        to="/ai-report-summary"
-                                        className="shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition"
-                                    >
-                                        <FileText size={13} />
-                                        <span>Summarize</span>
-                                    </Link>
-                                </div>
-
-                                <div className="relative overflow-hidden rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500/10 via-rose-500/5 to-white p-5 shadow-sm flex items-center justify-between gap-3">
-                                    <div>
-                                        <h2 className="text-sm font-bold text-zinc-900">AI Loan Assistant</h2>
-                                        <p className="mt-1 text-xs text-zinc-600">
-                                            Ask natural-language LMS data questions.
-                                        </p>
-                                    </div>
-                                    <Link
-                                        to="/ai-loan-assistant"
-                                        className="shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition"
-                                    >
-                                        <Bot size={13} />
-                                        <span>Ask Data</span>
-                                    </Link>
-                                </div>
-                            </div>
-                        )}
-
                         {/* 1. Primary Capital KPI Cards */}
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {/* Total Disbursed */}

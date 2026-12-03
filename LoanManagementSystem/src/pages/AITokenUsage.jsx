@@ -90,8 +90,6 @@ export default function AITokenUsage() {
                             className="rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:outline-none"
                         >
                             <option value="">All Features</option>
-                            <option value="LOAN_ANALYSIS">LOAN_ANALYSIS</option>
-                            <option value="REPORT_SUMMARY">REPORT_SUMMARY</option>
                             <option value="LOAN_ASSISTANT">LOAN_ASSISTANT</option>
                         </select>
                     </div>

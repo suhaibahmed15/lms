@@ -109,8 +109,13 @@ function Header({ user, onLogout, onMenuClick }) {
         if (onLogout) {
             onLogout();
         } else {
-            logoutUser();
+            try {
+                sessionStorage.setItem("lms_explicit_logout", "1");
+            } catch {
+                // Ignore storage errors
+            }
             navigate("/login", { replace: true });
+            logoutUser();
         }
     };
 
@@ -156,30 +161,6 @@ function Header({ user, onLogout, onMenuClick }) {
 
             {/* Right Section */}
             <div className="flex items-center gap-3">
-                {/* Notifications */}
-                <button
-                    type="button"
-                    className="relative rounded-xl border border-pink-200/80 bg-pink-50/50 p-2.5 text-zinc-500 transition hover:border-pink-300 hover:bg-pink-100 hover:text-pink-600"
-                    aria-label="Notifications"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 00-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 01-6 0m6 0H9"
-                        />
-                    </svg>
-
-                    <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-pink-500 animate-pulse"></span>
-                </button>
-
                 {/* User Profile */}
                 <div className="relative" ref={profileRef}>
                     <button

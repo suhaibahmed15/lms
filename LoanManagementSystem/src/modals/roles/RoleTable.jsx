@@ -1,4 +1,4 @@
-﻿import {
+import {
     Plus,
     Search,
     Trash2,
@@ -254,7 +254,7 @@ export default function RoleTable({
                                         </td>
 
                                         <td className="px-6 py-4">
-                                            <span className="rounded-lg border border-pink-100 bg-pink-50/60 px-3 py-1 text-xs font-semibold text-pink-700">
+                                            <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-pink-100 bg-pink-50/60 px-3 py-1 text-xs font-semibold text-pink-700">
                                                 {role.key}
                                             </span>
                                         </td>
@@ -265,7 +265,7 @@ export default function RoleTable({
 
                                         <td className="px-6 py-4">
                                             <span
-                                                className={`rounded-full border px-3 py-1 text-xs font-semibold ${role.isActive
+                                                className={`inline-flex items-center whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold ${role.isActive
                                                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                                                     : "border-red-200 bg-red-50 text-red-600"
                                                     }`}

@@ -221,11 +221,11 @@ export default function RepaymentSchedules() {
         <MainLayout user={currentUser}>
             <div className="space-y-6">
                 {/* Header */}
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                    <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+                <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+                    <div className="min-w-0">
+                        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 flex flex-wrap items-center gap-2">
                             <span>Repayment Schedules</span>
-                            <span className="rounded-full bg-pink-100 px-2.5 py-0.5 text-xs font-semibold text-pink-700">
+                            <span className="inline-flex items-center whitespace-nowrap rounded-full bg-pink-100 px-2.5 py-0.5 text-xs font-semibold text-pink-700">
                                 Amortization
                             </span>
                         </h1>
@@ -234,11 +234,12 @@ export default function RepaymentSchedules() {
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
                         {myLoansList.length > 0 && (
                             <Button
                                 onClick={() => setIsPayModalOpen(true)}
                                 icon={CreditCard}
+                                className="whitespace-nowrap"
                             >
                                 Pay My Installment
                             </Button>
@@ -249,6 +250,7 @@ export default function RepaymentSchedules() {
                                 variant="secondary"
                                 icon={Download}
                                 onClick={handleDownloadPdf}
+                                className="whitespace-nowrap"
                             >
                                 Download PDF
                             </Button>
@@ -262,6 +264,7 @@ export default function RepaymentSchedules() {
                                 loadLoans();
                             }}
                             loading={loading || scheduleLoading}
+                            className="whitespace-nowrap"
                         >
                             Refresh
                         </Button>

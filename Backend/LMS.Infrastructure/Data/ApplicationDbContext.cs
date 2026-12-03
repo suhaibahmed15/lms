@@ -41,7 +41,6 @@ public class ApplicationDbContext : DbContext
     => Set<LoanApplicationAssignment>();
 
     public DbSet<AIPrompt> AIPrompts => Set<AIPrompt>();
-    public DbSet<AIAnalysisResult> AIAnalysisResults => Set<AIAnalysisResult>();
     public DbSet<AIConversation> AIConversations => Set<AIConversation>();
     public DbSet<AIChatMessage> AIChatMessages => Set<AIChatMessage>();
     public DbSet<AITokenUsageLog> AITokenUsageLogs => Set<AITokenUsageLog>();

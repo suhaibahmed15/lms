@@ -216,20 +216,20 @@ export default function SubmitPaymentModal({
 
                 {/* Selected Loan Particulars Card */}
                 {selectedLoan && (
-                    <div className="rounded-xl border border-slate-700/80 bg-slate-900/60 p-4 text-xs space-y-2">
+                    <div className="rounded-xl border border-pink-200 bg-pink-50/40 p-4 text-xs space-y-2">
                         <div className="flex items-center justify-between text-zinc-700">
                             <span className="font-semibold text-zinc-900 flex items-center gap-1.5">
                                 <Wallet size={14} className="text-pink-600" />
                                 Account: {selectedLoan.loanNumber}
                             </span>
-                            <span className="text-emerald-400 font-medium">
+                            <span className="text-emerald-600 font-semibold">
                                 Active Facility
                             </span>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 border-t border-slate-800 text-zinc-500">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-pink-100 text-zinc-500">
                             <div>
                                 <span>Borrower:</span>
-                                <strong className="block text-slate-200">{selectedLoan.borrowerName || "Me"}</strong>
+                                <strong className="block text-zinc-900">{selectedLoan.borrowerName || "Me"}</strong>
                             </div>
                             <div>
                                 <span>Outstanding Balance:</span>
@@ -237,7 +237,7 @@ export default function SubmitPaymentModal({
                             </div>
                             <div>
                                 <span>Sanctioned Principal:</span>
-                                <strong className="block text-slate-200">PKR {formatAmount(selectedLoan.principalAmount)}</strong>
+                                <strong className="block text-zinc-900">PKR {formatAmount(selectedLoan.principalAmount)}</strong>
                             </div>
                         </div>
                     </div>
@@ -245,12 +245,12 @@ export default function SubmitPaymentModal({
 
                 {/* Schedule Status & Installment Selector */}
                 {loanId && !scheduleLoading && schedules.length === 0 ? (
-                    <div className="rounded-xl border border-pink-500/30 bg-pink-500/10 p-4 space-y-3">
+                    <div className="rounded-xl border border-pink-200 bg-pink-50 p-4 space-y-3">
                         <div className="flex items-start gap-3 text-pink-700">
                             <AlertCircle size={18} className="mt-0.5 shrink-0" />
                             <div className="space-y-1">
                                 <p className="font-semibold text-sm">Amortization Schedule Not Initiated</p>
-                                <p className="text-xs text-pink-200/80 leading-relaxed">
+                                <p className="text-xs text-pink-700/90 leading-relaxed">
                                     This active loan has not yet had its installment schedule initialized. Initialize the schedule to generate the monthly installments and proceed with recording payments.
                                 </p>
                             </div>
@@ -376,7 +376,7 @@ export default function SubmitPaymentModal({
                 />
 
                 {/* Actions */}
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-700/80">
+                <div className="flex justify-end gap-3 pt-4 border-t border-pink-100">
                     <Button
                         type="button"
                         variant="secondary"
@@ -390,7 +390,7 @@ export default function SubmitPaymentModal({
                         loading={loading}
                         loadingText="Submitting..."
                         disabled={!repaymentScheduleId || schedules.length === 0}
-                        className="bg-pink-600 hover:bg-pink-500 text-zinc-900 shadow-lg shadow-pink-600/20"
+                        className="bg-pink-600 hover:bg-pink-700 text-white shadow-lg shadow-pink-600/20"
                     >
                         Submit Payment for Verification
                     </Button>

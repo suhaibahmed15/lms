@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal, Button, Input, Select, Textarea, Form } from "../../components/common";
 import { UserCheck, ShieldAlert, Sparkles } from "lucide-react";
 
@@ -154,8 +154,8 @@ export default function LoanApplicationModal({
                         />
 
                         {selectedLoanType && (
-                            <div className="rounded-xl border border-slate-700/80 bg-slate-900/60 p-4 text-xs text-zinc-700 space-y-1.5">
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                            <div className="rounded-xl border border-pink-200 bg-pink-50/40 p-4 text-xs text-zinc-700 space-y-1.5">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-2">
                                     <span className="font-semibold text-zinc-900 text-sm">
                                         {selectedLoanType.name}
                                     </span>
@@ -319,7 +319,7 @@ export default function LoanApplicationModal({
                     </>
                 )}
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-700/80">
+                <div className="flex justify-end gap-3 pt-4 border-t border-pink-100">
                     <Button
                         type="button"
                         variant="secondary"
@@ -332,7 +332,7 @@ export default function LoanApplicationModal({
                         type="submit"
                         loading={loading}
                         loadingText="Submitting..."
-                        className="bg-pink-600 hover:bg-pink-500 text-zinc-900 shadow-lg shadow-pink-600/20"
+                        className="bg-pink-600 hover:bg-pink-700 text-white shadow-lg shadow-pink-600/20"
                     >
                         {mode === "create" ? "Submit Application" : "Submit Review"}
                     </Button>

@@ -40,7 +40,7 @@ public static class SeedData
             await context.SaveChangesAsync(cancellationToken);
         }
 
-        // Seed AI Prompts (REPORT_SUMMARY, LOAN_ASSISTANT), AI Menus, Permissions, and Role Assignments
+        // Seed AI Prompt (LOAN_ASSISTANT), AI Menus, Permissions, and Role Assignments
         await EnsureAiPromptsAndMenusAsync(context, cancellationToken);
 
         // Seed Late Payment Status, Default Policy, Menus, Permissions, and Role Assignments
@@ -220,40 +220,9 @@ public static class SeedData
     {
         var now = DateTime.UtcNow;
 
-        // 1. Ensure LOAN_APPLICATION_ANALYSIS, REPORT_SUMMARY and LOAN_ASSISTANT prompts exist and are active
+        // 1. Ensure LOAN_ASSISTANT prompt exists and is active
         var requiredPrompts = new[]
         {
-            new AIPrompt
-            {
-                PromptKey = "LOAN_APPLICATION_ANALYSIS",
-                PromptName = "Loan Application Analysis",
-                Description = "Analyze actual loan application records, financial metrics, documents, and guarantors using Groq AI.",
-                PromptText = """
-                You are a Senior Credit Underwriting & Risk Analyst for a Loan Management System (LMS).
-                Analyze the provided real loan application record, applicant loan exposure, loan product constraints, uploaded documents, and guarantor details.
-                Identify financial risks, missing or unverified requirements, and practical underwriting recommendations.
-                Strict rules:
-                - Ground all findings ONLY in the provided SQL Server data.
-                - Never fabricate applicant details, income figures, or missing numbers.
-                - Do NOT make an automatic approval or rejection decision; advise human reviewers objectively.
-                """,
-                IsActive = true
-            },
-            new AIPrompt
-            {
-                PromptKey = "REPORT_SUMMARY",
-                PromptName = "AI Report Summarization",
-                Description = "Generate intelligent executive summaries from real LMS SQL Server reports.",
-                PromptText = """
-                You are an expert Credit & Financial Portfolio Reporting Analyst for a Loan Management System (LMS).
-                Your task is to convert complex structured loan, repayment, outstanding exposure, overdue installment, and disbursement reports into clear, accurate executive summaries.
-                Strict rules:
-                - Use ONLY real SQL database metrics and records supplied in the user prompt.
-                - Never invent financial figures, borrower names, loan numbers, or statistics.
-                - Currency is PKR. Clearly summarize Important Statistics, Key Observations, Potential Risks, and Recommendations.
-                """,
-                IsActive = true
-            },
             new AIPrompt
             {
                 PromptKey = "LOAN_ASSISTANT",
@@ -302,107 +271,93 @@ public static class SeedData
         }
         await context.SaveChangesAsync(cancellationToken);
 
-        // 2. Ensure Parent Menu: AI Features
+        // 2. Keep AI_FEATURES parent & AI_LOAN_ASSISTANT sidebar menus inactive (assistant is exposed as floating logo chatbot)
+        //    and place AI_TOKEN_USAGE under System Management for Admin.
+        var systemMgmtMenu = await context.Menus
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(m => m.Key == "SYSTEM_MANAGEMENT" && !m.IsDeleted, cancellationToken);
+
         var aiParentMenu = await context.Menus
             .IgnoreQueryFilters()
             .FirstOrDefaultAsync(m => m.Key == "AI_FEATURES", cancellationToken);
 
-        if (aiParentMenu == null)
+        if (aiParentMenu != null)
         {
-            aiParentMenu = new Menu
-            {
-                Key = "AI_FEATURES",
-                Name = "AI Features",
-                Route = null,
-                Icon = "sparkles",
-                ParentMenuId = null,
-                DisplayOrder = 7,
-                IsActive = true,
-                IsDeleted = false,
-                CreatedAt = now
-            };
-            context.Menus.Add(aiParentMenu);
-            await context.SaveChangesAsync(cancellationToken);
-        }
-        else
-        {
-            aiParentMenu.IsDeleted = false;
-            aiParentMenu.IsActive = true;
-            aiParentMenu.Name = "AI Features";
-            aiParentMenu.Icon = "sparkles";
+            aiParentMenu.IsActive = false;
             aiParentMenu.UpdatedAt = now;
             await context.SaveChangesAsync(cancellationToken);
         }
 
-        // 3. Ensure Child Menus with exact database routes
-        var aiAnalysisMenu = await UpsertChildMenuAsync(
-            context,
-            key: "AI_ANALYSIS",
-            name: "AI Analysis",
-            route: "/ai-analysis",
-            icon: "sparkles",
-            parentId: aiParentMenu.Id,
-            displayOrder: 1,
-            now: now,
-            cancellationToken: cancellationToken);
+        var loanAssistantMenu = await context.Menus
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(m => m.Key == "AI_LOAN_ASSISTANT", cancellationToken);
 
-        var reportSummaryMenu = await UpsertChildMenuAsync(
-            context,
-            key: "AI_REPORT_SUMMARY",
-            name: "AI Report Summary",
-            route: "/ai-report-summary",
-            icon: "file-text",
-            parentId: aiParentMenu.Id,
-            displayOrder: 2,
-            now: now,
-            cancellationToken: cancellationToken);
+        if (loanAssistantMenu == null)
+        {
+            loanAssistantMenu = new Menu
+            {
+                Key = "AI_LOAN_ASSISTANT",
+                Name = "LMS Assistant",
+                Route = "/ai-loan-assistant",
+                Icon = "bot",
+                ParentMenuId = aiParentMenu?.Id,
+                DisplayOrder = 1,
+                IsActive = false,
+                IsDeleted = false,
+                CreatedAt = now
+            };
+            context.Menus.Add(loanAssistantMenu);
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        else
+        {
+            loanAssistantMenu.IsActive = false;
+            loanAssistantMenu.IsDeleted = false;
+            loanAssistantMenu.UpdatedAt = now;
+            await context.SaveChangesAsync(cancellationToken);
+        }
 
-        var loanAssistantMenu = await UpsertChildMenuAsync(
-            context,
-            key: "AI_LOAN_ASSISTANT",
-            name: "AI Loan Assistant",
-            route: "/ai-loan-assistant",
-            icon: "bot",
-            parentId: aiParentMenu.Id,
-            displayOrder: 3,
-            now: now,
-            cancellationToken: cancellationToken);
+        var tokenUsageParentId = systemMgmtMenu?.Id ?? aiParentMenu?.Id;
+        var tokenUsageMenu = await context.Menus
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(m => m.Key == "AI_TOKEN_USAGE", cancellationToken);
 
-        var tokenUsageMenu = await UpsertChildMenuAsync(
-            context,
-            key: "AI_TOKEN_USAGE",
-            name: "AI Token Usage",
-            route: "/ai-token-usage",
-            icon: "list-checks",
-            parentId: aiParentMenu.Id,
-            displayOrder: 4,
-            now: now,
-            cancellationToken: cancellationToken);
+        if (tokenUsageMenu == null)
+        {
+            tokenUsageMenu = new Menu
+            {
+                Key = "AI_TOKEN_USAGE",
+                Name = "Token Usage Audit",
+                Route = "/ai-token-usage",
+                Icon = "list-checks",
+                ParentMenuId = tokenUsageParentId,
+                DisplayOrder = 19,
+                IsActive = true,
+                IsDeleted = false,
+                CreatedAt = now
+            };
+            context.Menus.Add(tokenUsageMenu);
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        else
+        {
+            tokenUsageMenu.Name = "Token Usage Audit";
+            tokenUsageMenu.Route = "/ai-token-usage";
+            tokenUsageMenu.Icon = "list-checks";
+            tokenUsageMenu.ParentMenuId = tokenUsageParentId;
+            tokenUsageMenu.DisplayOrder = 19;
+            tokenUsageMenu.IsActive = true;
+            tokenUsageMenu.IsDeleted = false;
+            tokenUsageMenu.UpdatedAt = now;
+            await context.SaveChangesAsync(cancellationToken);
+        }
 
-        // 4. Ensure Permissions linked to Menus
-        var aiAnalysisPerm = await UpsertPermissionAsync(
-            context,
-            key: "AI_ANALYSIS_VIEW",
-            name: "AI Loan Application Analysis",
-            description: "Analyze loan applications and view AI risk analysis history.",
-            menuId: aiAnalysisMenu.Id,
-            now: now,
-            cancellationToken: cancellationToken);
-
-        var reportSummaryPerm = await UpsertPermissionAsync(
-            context,
-            key: "AI_REPORT_SUMMARY_VIEW",
-            name: "AI Report Summarization",
-            description: "Generate AI executive summaries from LMS reports.",
-            menuId: reportSummaryMenu.Id,
-            now: now,
-            cancellationToken: cancellationToken);
-
+        // 4. Ensure Permissions
         var loanAssistantPerm = await UpsertPermissionAsync(
             context,
             key: "AI_LOAN_ASSISTANT_VIEW",
-            name: "AI Loan Assistant",
-            description: "Ask natural language questions about live LMS data with persistent chat history.",
+            name: "LMS Floating Assistant",
+            description: "Ask natural language questions about live LMS data via the floating chatbot.",
             menuId: loanAssistantMenu.Id,
             now: now,
             cancellationToken: cancellationToken);
@@ -410,25 +365,25 @@ public static class SeedData
         var tokenUsagePerm = await UpsertPermissionAsync(
             context,
             key: "AI_TOKEN_USAGE_VIEW",
-            name: "AI Token Usage Audit",
-            description: "Admin-only view of per-user and per-feature Groq AI token consumption.",
+            name: "Token Usage Audit",
+            description: "Admin-only view of per-user and per-feature Groq token consumption.",
             menuId: tokenUsageMenu.Id,
             now: now,
             cancellationToken: cancellationToken);
 
         // 5. Role-based menu & permission assignments:
-        //    - ADMIN: All 4 menus & permissions (including AI Token Usage)
-        //    - MANAGER & OFFICER: AI Features parent + 3 AI operational features only
+        //    - ADMIN: System Management -> Token Usage Audit + Floating Chatbot permission
+        //    - MANAGER & OFFICER: Floating Chatbot permission only
         //    - CUSTOMER: Zero AI access
         var allRoles = await context.Roles
             .IgnoreQueryFilters()
             .Where(r => !r.IsDeleted && r.IsActive)
             .ToListAsync(cancellationToken);
 
-        var staffMenus = new[] { aiParentMenu, aiAnalysisMenu, reportSummaryMenu, loanAssistantMenu };
-        var staffPerms = new[] { aiAnalysisPerm, reportSummaryPerm, loanAssistantPerm };
-        var allAiMenus = new[] { aiParentMenu, aiAnalysisMenu, reportSummaryMenu, loanAssistantMenu, tokenUsageMenu };
-        var allAiPerms = new[] { aiAnalysisPerm, reportSummaryPerm, loanAssistantPerm, tokenUsagePerm };
+        var staffMenus = Array.Empty<Menu>();
+        var staffPerms = new[] { loanAssistantPerm };
+        var allAiMenus = systemMgmtMenu != null ? new[] { systemMgmtMenu, tokenUsageMenu } : new[] { tokenUsageMenu };
+        var allAiPerms = new[] { loanAssistantPerm, tokenUsagePerm };
 
         foreach (var role in allRoles)
         {

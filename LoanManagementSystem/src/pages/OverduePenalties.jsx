@@ -210,10 +210,10 @@ export default function OverduePenalties() {
             <div className="space-y-6">
                 {/* Header */}
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-                    <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+                    <div className="min-w-0">
+                        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 flex flex-wrap items-center gap-2">
                             <span>{isCustomer ? "My Overdue Dues & Penalties" : "Overdue Installments & Penalties"}</span>
-                            <span className="rounded-full bg-pink-100 px-2.5 py-0.5 text-xs font-semibold text-pink-700">
+                            <span className="inline-flex items-center whitespace-nowrap rounded-full bg-pink-100 px-2.5 py-0.5 text-xs font-semibold text-pink-700">
                                 Automated Monitoring
                             </span>
                         </h1>
@@ -222,22 +222,24 @@ export default function OverduePenalties() {
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
                         {canProcess && (
-                            <div className="flex items-center gap-2 rounded-xl border border-pink-100 bg-white px-3 py-1.5 shadow-sm">
-                                <span className="text-xs font-medium text-zinc-500">As of:</span>
-                                <input
-                                    type="date"
-                                    value={asOfDate}
-                                    onChange={(e) => setAsOfDate(e.target.value)}
-                                    className="text-xs font-medium text-zinc-800 focus:outline-none"
-                                />
-                                <Button size="sm" icon={Play} onClick={handleRunProcessing} loading={processing} loadingText="Processing...">
+                            <>
+                                <label className="inline-flex h-10 items-center gap-2 rounded-full border border-pink-200/80 bg-white px-4 shadow-sm shrink-0">
+                                    <span className="text-xs font-semibold text-zinc-500 whitespace-nowrap">As of:</span>
+                                    <input
+                                        type="date"
+                                        value={asOfDate}
+                                        onChange={(e) => setAsOfDate(e.target.value)}
+                                        className="bg-transparent text-xs font-semibold text-zinc-800 focus:outline-none cursor-pointer"
+                                    />
+                                </label>
+                                <Button icon={Play} onClick={handleRunProcessing} loading={processing} loadingText="Processing..." className="whitespace-nowrap">
                                     Run Penalty Sweep
                                 </Button>
-                            </div>
+                            </>
                         )}
-                        <Button variant="secondary" icon={RefreshCw} onClick={fetchAllData} loading={loading}>
+                        <Button variant="secondary" icon={RefreshCw} onClick={fetchAllData} loading={loading} className="whitespace-nowrap">
                             Refresh
                         </Button>
                     </div>

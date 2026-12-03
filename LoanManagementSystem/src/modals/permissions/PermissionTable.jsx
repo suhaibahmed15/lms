@@ -1,4 +1,4 @@
-﻿import {
+import {
     Plus,
     Search,
     Pencil,
@@ -281,7 +281,7 @@ function PermissionTable({
 
                                         <td className="px-5 py-4">
                                             <span
-                                                className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                                                className={`inline-flex items-center whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium ${
                                                     item.isActive
                                                         ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                                                         : "border-red-200 bg-red-50 text-red-600"

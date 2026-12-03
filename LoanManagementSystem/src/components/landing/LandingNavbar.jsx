@@ -104,14 +104,14 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                             <>
                                 <Link
                                     to="/dashboard"
-                                    className="liquid-glass-surface inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50/75 px-4 py-2 text-xs font-semibold text-pink-700 hover:bg-pink-100"
+                                    className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50/75 px-4 py-2 text-xs font-semibold text-pink-700 shadow-sm transition-all duration-200 hover:bg-pink-100"
                                 >
                                     <LayoutDashboard size={14} className="text-pink-600" />
                                     <span>Portal Dashboard</span>
                                 </Link>
                                 <button
                                     onClick={() => onOpenApplyModal()}
-                                    className="liquid-glass-surface inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/25 transition-all duration-200 hover:brightness-105 cursor-pointer"
                                 >
                                     <span>Apply Now</span>
                                     <ArrowRight size={14} />
@@ -121,14 +121,14 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                             <>
                                 <Link
                                     to="/login"
-                                    className="liquid-glass-surface inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-pink-300 hover:text-pink-600 hover:bg-pink-50/80"
+                                    className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/90 px-4 py-2 text-xs font-semibold text-zinc-700 shadow-sm transition-all duration-200 hover:border-pink-300 hover:text-pink-600 hover:bg-pink-50/80"
                                 >
                                     <LogIn size={14} className="text-pink-500" />
                                     <span>Login</span>
                                 </Link>
                                 <button
                                     onClick={() => onOpenApplyModal()}
-                                    className="liquid-glass-surface inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4.5 py-2 text-xs font-bold text-white cursor-pointer"
+                                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-4.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/25 transition-all duration-200 hover:brightness-105 cursor-pointer"
                                 >
                                     <span>Apply Now</span>
                                     <ArrowRight size={14} />

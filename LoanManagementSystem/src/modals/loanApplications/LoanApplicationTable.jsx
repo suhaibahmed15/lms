@@ -1,4 +1,4 @@
-﻿import {
+import {
     Plus,
     Search,
     RefreshCw,
@@ -262,7 +262,7 @@ export default function LoanApplicationTable({
                                                         </div>
                                                     )
                                                 ) : (
-                                                    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-slate-800 text-zinc-500">
+                                                    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium border border-zinc-200 bg-zinc-100 text-zinc-600">
                                                         Not Required
                                                     </span>
                                                 )}

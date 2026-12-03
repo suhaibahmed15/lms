@@ -1,4 +1,4 @@
-﻿import {
+import {
     Plus,
     Search,
     Pencil,
@@ -301,7 +301,7 @@ function MenuTable({
                                                                     {menu.name}
                                                                 </span>
 
-                                                                <span className="rounded-md border border-pink-500/25 bg-pink-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink-700">
+                                                                <span className="inline-flex items-center whitespace-nowrap rounded-md border border-pink-500/25 bg-pink-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink-700">
                                                                     Parent
                                                                 </span>
                                                             </div>
@@ -319,7 +319,7 @@ function MenuTable({
                                                         />
 
                                                         <div>
-                                                            <div className="font-medium text-zinc-200">
+                                                            <div className="font-semibold text-zinc-800">
                                                                 {menu.name}
                                                             </div>
 
@@ -332,7 +332,7 @@ function MenuTable({
                                             </td>
 
                                             <td className="px-5 py-4">
-                                                <span className="rounded-lg border border-pink-100 bg-pink-50/60 px-2.5 py-1 text-xs font-medium text-pink-700">
+                                                <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-pink-100 bg-pink-50/60 px-2.5 py-1 text-xs font-medium text-pink-700">
                                                     {menu.key}
                                                 </span>
                                             </td>
@@ -359,7 +359,7 @@ function MenuTable({
 
                                             <td className="px-5 py-4">
                                                 <span
-                                                    className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                                                    className={`inline-flex items-center whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium ${
                                                         menu.isActive
                                                             ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                                                             : "border-red-200 bg-red-50 text-red-600"

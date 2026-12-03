@@ -10,14 +10,10 @@ import {
     Layers,
     AlertTriangle,
     CreditCard,
-    Landmark,
-    Sparkles,
-    CheckCircle2,
-    Lightbulb
+    Landmark
 } from "lucide-react";
 import MainLayout from "../components/layout/MainLayout";
 import { Button } from "../components/common";
-import { summarizeReport } from "../services/aiService";
 import {
     getLoansReport,
     exportLoansCsv,
@@ -50,9 +46,6 @@ export default function Reports() {
     const [statusFilter, setStatusFilter] = useState("");
     const [fromDate, setFromDate] = useState("");
     const [toDate, setToDate] = useState("");
-    const [aiLoading, setAiLoading] = useState(false);
-    const [aiSummary, setAiSummary] = useState(null);
-    const [aiError, setAiError] = useState("");
 
     const fetchReport = useCallback(async () => {
         try {
@@ -170,28 +163,6 @@ export default function Reports() {
         });
     };
 
-    const handleSummarizeWithAi = async () => {
-        try {
-            setAiLoading(true);
-            setAiError("");
-            const res = await summarizeReport({
-                reportType: activeTab,
-                fromDate: fromDate || null,
-                toDate: toDate || null,
-                statusKey: statusFilter || null
-            });
-            setAiSummary(res?.data || res);
-        } catch (err) {
-            setAiError(
-                err.response?.data?.detail ||
-                err.response?.data?.message ||
-                "Unable to generate AI report summary."
-            );
-        } finally {
-            setAiLoading(false);
-        }
-    };
-
     // Aggregate summary statistics
     const totalVolume = reportData.reduce((acc, curr) => acc + Number(curr.principalAmount || curr.amount || curr.totalDue || 0), 0);
     const totalBalance = reportData.reduce((acc, curr) => acc + Number(curr.outstandingBalance || curr.remainingDue || 0), 0);
@@ -199,35 +170,24 @@ export default function Reports() {
     return (
         <MainLayout user={user}>
             <div className="space-y-6">
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                    <div>
+                <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+                    <div className="min-w-0">
                         <h1 className="text-2xl font-bold text-zinc-900 flex items-center gap-2">
-                            <PieChart className="text-pink-500" size={24} />
-                            Financial & Portfolio Reports
+                            <PieChart className="text-pink-500 shrink-0" size={24} />
+                            <span>Financial & Portfolio Reports</span>
                         </h1>
                         <p className="mt-1 text-sm text-zinc-500">
                             Disbursement metrics, repayment collection rates, and formal PDF/CSV exports across operational categories.
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Button
-                            variant="primary"
-                            icon={Sparkles}
-                            onClick={handleSummarizeWithAi}
-                            loading={aiLoading}
-                            loadingText="Summarizing..."
-                            disabled={loading || reportData.length === 0}
-                            className="bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg shadow-pink-500/25"
-                        >
-                            AI Summarize
-                        </Button>
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
                         <Button
                             variant="primary"
                             icon={FileText}
                             onClick={handleExportPdf}
                             disabled={loading || reportData.length === 0}
-                            className="bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400 text-zinc-900 shadow-lg shadow-pink-500/25"
+                            className="whitespace-nowrap bg-gradient-to-r from-pink-600 via-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/25"
                         >
                             Export PDF
                         </Button>
@@ -237,15 +197,16 @@ export default function Reports() {
                             onClick={handleExportCsv}
                             loading={exportLoading}
                             disabled={loading || reportData.length === 0}
+                            className="whitespace-nowrap"
                         >
                             Export CSV
                         </Button>
                         <Button
                             variant="secondary"
-                            size="sm"
                             icon={RefreshCw}
                             onClick={fetchReport}
                             loading={loading}
+                            className="whitespace-nowrap"
                         >
                             Refresh
                         </Button>
@@ -253,7 +214,7 @@ export default function Reports() {
                 </div>
 
                 {error && (
-                    <div className="rounded-xl border border-red-200 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         {error}
                     </div>
                 )}
@@ -273,11 +234,11 @@ export default function Reports() {
                             <button
                                 key={tab.id}
                                 type="button"
-                                onClick={() => { setActiveTab(tab.id); setReportData([]); setAiSummary(null); setAiError(""); }}
-                                className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                                onClick={() => { setActiveTab(tab.id); setReportData([]); }}
+                                className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
                                     isCurrent
-                                        ? "bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400 text-zinc-900 shadow-lg shadow-pink-500/25"
-                                        : "text-zinc-500 hover:bg-pink-50/40 hover:text-zinc-900"
+                                        ? "bg-gradient-to-r from-pink-600 via-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/25"
+                                        : "text-zinc-600 hover:bg-pink-50/70 hover:text-zinc-900"
                                 }`}
                             >
                                 <Icon size={16} />
@@ -286,56 +247,6 @@ export default function Reports() {
                         );
                     })}
                 </div>
-
-                {aiError && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-                        {aiError}
-                    </div>
-                )}
-
-                {aiSummary && (
-                    <div className="rounded-2xl border border-pink-200 bg-gradient-to-br from-pink-50/50 via-white to-white p-5 space-y-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <h2 className="text-sm font-bold text-pink-700 flex items-center gap-2">
-                                <Sparkles size={16} /> AI Report Summary ({aiSummary.promptKeyUsed})
-                            </h2>
-                            <button
-                                type="button"
-                                onClick={() => setAiSummary(null)}
-                                className="text-xs font-semibold text-zinc-500 hover:text-zinc-800"
-                            >
-                                Dismiss
-                            </button>
-                        </div>
-                        <p className="text-sm text-zinc-800 leading-relaxed">{aiSummary.executiveSummary}</p>
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 text-xs">
-                            <div className="rounded-xl border border-emerald-200 bg-white p-3.5">
-                                <p className="font-bold text-emerald-700 mb-1.5 flex items-center gap-1">
-                                    <CheckCircle2 size={13} /> Key Observations
-                                </p>
-                                <ul className="space-y-1 text-zinc-700">
-                                    {(aiSummary.keyObservations || []).map((x, idx) => <li key={idx}>• {x}</li>)}
-                                </ul>
-                            </div>
-                            <div className="rounded-xl border border-amber-200 bg-white p-3.5">
-                                <p className="font-bold text-amber-700 mb-1.5 flex items-center gap-1">
-                                    <AlertTriangle size={13} /> Potential Risks
-                                </p>
-                                <ul className="space-y-1 text-zinc-700">
-                                    {(aiSummary.potentialRisks || []).map((x, idx) => <li key={idx}>• {x}</li>)}
-                                </ul>
-                            </div>
-                            <div className="rounded-xl border border-pink-200 bg-white p-3.5">
-                                <p className="font-bold text-pink-700 mb-1.5 flex items-center gap-1">
-                                    <Lightbulb size={13} /> Recommendations
-                                </p>
-                                <ul className="space-y-1 text-zinc-700">
-                                    {(aiSummary.recommendations || []).map((x, idx) => <li key={idx}>• {x}</li>)}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                )}
 
                 {/* Summary Cards */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

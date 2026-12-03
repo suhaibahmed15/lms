@@ -1,6 +1,7 @@
-﻿
+
 import {
     Download,
+    Eye,
     CheckCircle,
     XCircle,
     FileText,
@@ -10,7 +11,7 @@ import {
 const getStatusStyle = (statusKey) => {
     switch (statusKey?.toUpperCase()) {
         case "DOCUMENT_VERIFIED":
-            return "bg-green-500/10 text-green-400 border-green-500/20";
+            return "bg-emerald-50 text-emerald-700 border-emerald-200";
 
         case "DOCUMENT_REJECTED":
             return "bg-red-50 text-red-600 border-red-200";
@@ -19,7 +20,7 @@ const getStatusStyle = (statusKey) => {
             return "bg-amber-50 text-amber-700 border-amber-200";
 
         default:
-            return "bg-zinc-500/10 text-zinc-500 border-zinc-500/20";
+            return "bg-zinc-100 text-zinc-600 border-zinc-200";
     }
 };
 
@@ -45,6 +46,7 @@ export default function LoanDocumentTable({
     selectedApplication,
     canVerify = false,
     onUpload,
+    onView,
     onDownload,
     onVerify,
     onReject,
@@ -151,16 +153,21 @@ export default function LoanDocumentTable({
                                         className="text-sm transition hover:bg-pink-50/30"
                                     >
                                         <td className="px-5 py-4">
-                                            <div className="flex max-w-[220px] items-center gap-3">
+                                            <button
+                                                type="button"
+                                                onClick={() => onView?.(document)}
+                                                className="flex max-w-[220px] items-center gap-3 text-left group cursor-pointer"
+                                                title="Click to preview document"
+                                            >
                                                 <FileText
                                                     size={20}
                                                     className="shrink-0 text-pink-600"
                                                 />
 
-                                                <span className="truncate font-medium text-zinc-900">
+                                                <span className="truncate font-medium text-zinc-900 group-hover:text-pink-600 transition">
                                                     {document.fileName}
                                                 </span>
-                                            </div>
+                                            </button>
                                         </td>
 
                                         <td className="px-5 py-4 text-zinc-700">
@@ -176,7 +183,7 @@ export default function LoanDocumentTable({
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${getStatusStyle(document.statusKey)}`}>
+                                            <span className={`inline-flex items-center whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium ${getStatusStyle(document.statusKey)}`}>
                                                 {document.statusName || "Unknown"}
                                             </span>
                                         </td>
@@ -195,9 +202,18 @@ export default function LoanDocumentTable({
 
                                                 <button
                                                     type="button"
+                                                    onClick={() => onView?.(document)}
+                                                    title="View document"
+                                                    className="rounded-lg border border-pink-100 p-2 text-zinc-700 hover:border-pink-400 hover:bg-pink-50 hover:text-pink-600 cursor-pointer transition"
+                                                >
+                                                    <Eye size={16} />
+                                                </button>
+
+                                                <button
+                                                    type="button"
                                                     onClick={() => onDownload(document)}
                                                     title="Download document"
-                                                    className="rounded-lg border border-pink-100 p-2 text-zinc-700 hover:border-pink-500/40 hover:text-pink-600"
+                                                    className="rounded-lg border border-pink-100 p-2 text-zinc-700 hover:border-pink-400 hover:bg-pink-50 hover:text-pink-600 cursor-pointer transition"
                                                 >
                                                     <Download size={16} />
                                                 </button>
@@ -208,7 +224,7 @@ export default function LoanDocumentTable({
                                                             type="button"
                                                             onClick={() => onVerify(document)}
                                                             title="Verify document"
-                                                            className="rounded-lg border border-green-500/20 p-2 text-green-400 hover:bg-green-500/10"
+                                                            className="rounded-lg border border-emerald-200 p-2 text-emerald-600 hover:bg-emerald-50 cursor-pointer transition"
                                                         >
                                                             <CheckCircle size={16} />
                                                         </button>
@@ -217,7 +233,7 @@ export default function LoanDocumentTable({
                                                             type="button"
                                                             onClick={() => onReject(document)}
                                                             title="Reject document"
-                                                            className="rounded-lg border border-red-200 p-2 text-red-400 hover:bg-red-500/10"
+                                                            className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50 cursor-pointer transition"
                                                         >
                                                             <XCircle size={16} />
                                                         </button>

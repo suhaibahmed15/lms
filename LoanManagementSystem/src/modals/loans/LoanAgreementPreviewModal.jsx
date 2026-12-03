@@ -164,7 +164,7 @@ export default function LoanAgreementPreviewModal({
                 </div>
 
                 {/* Printable / Previewable Document Body */}
-                <div className="printable-document rounded-3xl border border-pink-200 bg-white p-6 sm:p-8 text-zinc-900 shadow-xl space-y-6">
+                <div className="rounded-3xl border border-pink-200 bg-white p-6 sm:p-8 text-zinc-900 shadow-xl space-y-6 print:border-slate-300 print:p-0 print:shadow-none print:text-black">
                     {/* Bank Letterhead */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-pink-100 pb-6">
                         <div className="flex items-center gap-3.5">
@@ -270,7 +270,7 @@ export default function LoanAgreementPreviewModal({
                         </div>
 
                         {/* Contained, Scrollable Table with Sticky Header */}
-                        <div className="max-h-[380px] overflow-y-auto overflow-x-auto rounded-2xl border border-pink-200 bg-white custom-scrollbar shadow-sm">
+                        <div className="max-h-[380px] overflow-y-auto overflow-x-auto rounded-2xl border border-pink-200 bg-white shadow-sm">
                             <table className="w-full min-w-[640px] text-left text-xs">
                                 <thead className="sticky top-0 bg-pink-100/70 z-10 border-b border-pink-200 text-[11px] uppercase tracking-wider text-pink-900 shadow-sm font-bold">
                                     <tr>

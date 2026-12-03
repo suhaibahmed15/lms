@@ -116,13 +116,13 @@ export default function RepaymentTable({
                         onClick={() => onTabChange("pending")}
                         className={`relative rounded-xl px-4 py-2 text-sm font-semibold transition ${
                             activeTab === "pending"
-                                ? "bg-pink-500 text-zinc-900"
+                                ? "bg-pink-600 text-white"
                                 : "text-zinc-500 hover:bg-pink-50/40 hover:text-zinc-900"
                         }`}
                     >
                         Pending Verification
                         {pendingPayments.length > 0 && (
-                            <span className="ml-2 rounded-full bg-red-500 px-2 py-0.5 text-xs text-zinc-900 font-bold">
+                            <span className="ml-2 inline-flex items-center whitespace-nowrap rounded-full bg-red-500 px-2 py-0.5 text-xs text-white font-bold">
                                 {pendingPayments.length}
                             </span>
                         )}

@@ -15,10 +15,13 @@ import AuthSwitch from "./components/ui/AuthSwitch";
 // Common Components
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import RouteDispatcher from "./components/common/RouteDispatcher";
-import { GlassFilter } from "./components/ui/liquid-glass-button";
+import ErrorBoundary from "./components/common/ErrorBoundary";
 
 // Pages
 import LandingPage from "./pages/LandingPage";
+import Unauthorized from "./pages/Unauthorized";
+import NotFound from "./pages/NotFound";
+import ServerError from "./pages/ServerError";
 import Dashboard from "./pages/Dashboard";
 import Roles from "./pages/Roles";
 import Menus from "./pages/Menus";
@@ -39,14 +42,13 @@ import Repayments from "./pages/Repayments";
 import RepaymentSchedules from "./pages/RepaymentSchedules";
 import Reports from "./pages/Reports";
 import Statuses from "./pages/Statuses";
-import AIAnalysis from "./pages/AIAnalysis";
-import AIReportSummary from "./pages/AIReportSummary";
 import AILoanAssistant from "./pages/AILoanAssistant";
-import AITokenUsage from "./pages/AITokenUsage";
+// import AITokenUsage from "./pages/AITokenUsage";
 import LatePaymentPolicies from "./pages/LatePaymentPolicies";
 import OverduePenalties from "./pages/OverduePenalties";
 
-// Utilities
+// Services & Utilities
+import { APP_ERROR_REDIRECT_EVENT } from "./services/api";
 import {
     AUTH_CHANGED_EVENT,
     isAuthenticated,
@@ -56,6 +58,12 @@ import {
 function AuthPage({ onAuthChange, initialMode }) {
     const [searchParams] = useSearchParams();
     const mode = searchParams.get("mode");
+    const redirectParam = searchParams.get("redirect");
+    const safeRedirect =
+        redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")
+            ? redirectParam
+            : "/dashboard";
+
     const [showLogin, setShowLogin] = useState(() => {
         if (initialMode === "signup" || mode === "signup") {
             return false;
@@ -63,6 +71,17 @@ function AuthPage({ onAuthChange, initialMode }) {
         return true;
     });
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            try {
+                sessionStorage.removeItem("lms_explicit_logout");
+            } catch {
+                // Ignore storage errors
+            }
+        }, 300);
+        return () => clearTimeout(timer);
+    }, []);
 
     useEffect(() => {
         if (mode === "signup") {
@@ -79,7 +98,7 @@ function AuthPage({ onAuthChange, initialMode }) {
             onAuthChange(true);
         }
 
-        navigate("/dashboard", { replace: true });
+        navigate(safeRedirect, { replace: true });
     };
 
     return (
@@ -93,20 +112,30 @@ function AuthPage({ onAuthChange, initialMode }) {
 
 function AppRoutes() {
     const [authenticated, setAuthenticated] = useState(() => isAuthenticated());
+    const navigate = useNavigate();
 
     useEffect(() => {
         const syncAuthState = () => {
             setAuthenticated(isAuthenticated());
         };
 
+        const handleErrorRedirect = (event) => {
+            const { path, state } = event.detail || {};
+            if (path) {
+                navigate(path, { replace: true, state });
+            }
+        };
+
         window.addEventListener(AUTH_CHANGED_EVENT, syncAuthState);
         window.addEventListener("storage", syncAuthState);
+        window.addEventListener(APP_ERROR_REDIRECT_EVENT, handleErrorRedirect);
 
         return () => {
             window.removeEventListener(AUTH_CHANGED_EVENT, syncAuthState);
             window.removeEventListener("storage", syncAuthState);
+            window.removeEventListener(APP_ERROR_REDIRECT_EVENT, handleErrorRedirect);
         };
-    }, []);
+    }, [navigate]);
 
     return (
         <Routes>
@@ -140,6 +169,12 @@ function AppRoutes() {
                         : <AuthPage onAuthChange={setAuthenticated} initialMode="signup" />
                 }
             />
+
+            {/* System Error & Status Pages */}
+            <Route path="/unauthorized" element={<Unauthorized />} />
+            <Route path="/error" element={<ServerError />} />
+            <Route path="/404" element={<NotFound />} />
+            <Route path="/not-found" element={<NotFound />} />
 
             {/* Protected Management Routes - Wrapped so all authenticated views work */}
             <Route element={<ProtectedRoute authenticated={authenticated} />}>
@@ -218,24 +253,19 @@ function AppRoutes() {
                 <Route path="/workflow-statuses" element={<Statuses />} />
 
                 {/* AI Intelligence Suite (Employee & Admin Authorized Features) */}
-                <Route path="/ai-analysis" element={<AIAnalysis />} />
-                <Route path="/ai-report-summary" element={<AIReportSummary />} />
                 <Route path="/ai-loan-assistant" element={<AILoanAssistant />} />
-                <Route path="/ai-token-usage" element={<AITokenUsage />} />
+                {/* <Route path="/ai-token-usage" element={<AITokenUsage />} /> */}
 
                 {/* Late Payment & Overdue Penalty Management */}
                 <Route path="/late-payment-policies" element={<LatePaymentPolicies />} />
                 <Route path="/overdue-penalties" element={<OverduePenalties />} />
 
-                {/* Catch any other authenticated route, resolving to the appropriate view without ever redirecting to landing */}
-                <Route path="*" element={<RouteDispatcher />} />
+                {/* Catch unknown URLs for logged-in users cleanly inside RouteDispatcher -> NotFound */}
+                {authenticated && <Route path="*" element={<RouteDispatcher />} />}
             </Route>
 
-            {/* Unauthenticated fallback: redirect to landing page */}
-            <Route
-                path="*"
-                element={<Navigate to="/" replace />}
-            />
+            {/* Unauthenticated / unmatched fallback: show 404 Not Found page */}
+            <Route path="*" element={<NotFound />} />
         </Routes>
     );
 }
@@ -243,8 +273,9 @@ function AppRoutes() {
 function App() {
     return (
         <BrowserRouter>
-            <GlassFilter />
-            <AppRoutes />
+            <ErrorBoundary>
+                <AppRoutes />
+            </ErrorBoundary>
         </BrowserRouter>
     );
 }

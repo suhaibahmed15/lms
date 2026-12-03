@@ -104,7 +104,7 @@ export default function ApproveRejectApplicationModal({
                     required={!isApprove}
                 />
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-700/80">
+                <div className="flex justify-end gap-3 pt-4 border-t border-pink-100">
                     <Button
                         type="button"
                         variant="secondary"
@@ -119,7 +119,7 @@ export default function ApproveRejectApplicationModal({
                         loading={loading}
                         loadingText={isApprove ? "Approving..." : "Rejecting..."}
                         disabled={isApprovalBlocked}
-                        className={isApprove ? "bg-emerald-600 hover:bg-emerald-500 text-zinc-900 shadow-lg shadow-emerald-600/20" : ""}
+                        className={isApprove ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20" : ""}
                     >
                         {isApprove ? "Sanction & Approve Facility" : "Reject Application"}
                     </Button>

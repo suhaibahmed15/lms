@@ -1,28 +1,6 @@
 import api from "./api";
 
-// Feature 1: AI Loan Application Analysis
-export const analyzeLoanApplication = async (loanApplicationId) => {
-    const response = await api.post("/ai-analysis/loan-application", { loanApplicationId });
-    return response.data;
-};
-
-export const getApplicationAnalysisHistory = async (loanApplicationId) => {
-    const response = await api.get(`/ai-analysis/loan-application/${loanApplicationId}/history`);
-    return response.data;
-};
-
-export const getRecentAnalyses = async () => {
-    const response = await api.get("/ai-analysis/history");
-    return response.data;
-};
-
-// Feature 2: AI Report Summarization
-export const summarizeReport = async (payload) => {
-    const response = await api.post("/ai-reports/summarize", payload);
-    return response.data;
-};
-
-// Feature 3: AI Loan Assistant & Persistent Conversation History
+// AI Loan Assistant & Persistent Conversation History
 export const getConversations = async () => {
     const response = await api.get("/ai-assistant/conversations");
     return response.data;
@@ -53,7 +31,7 @@ export const askLoanAssistant = async ({ conversationId = null, question }) => {
     return response.data;
 };
 
-// Feature 4 (Admin Only): AI Token Usage Audit
+// Admin Only: AI Token Usage Audit
 export const getTokenUsageDashboard = async (params = {}) => {
     const response = await api.get("/ai-token-usage", { params });
     return response.data;
@@ -66,10 +44,6 @@ export const getAllAIPrompts = async () => {
 };
 
 export default {
-    analyzeLoanApplication,
-    getApplicationAnalysisHistory,
-    getRecentAnalyses,
-    summarizeReport,
     getConversations,
     createConversation,
     getConversationMessages,

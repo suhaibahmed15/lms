@@ -342,7 +342,7 @@ function LoanGuarantors() {
                     {canManage && selectedApplicationId && (
                         <button
                             onClick={openAddModal}
-                            className="rounded-lg bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400 px-5 py-2.5 text-sm font-semibold text-zinc-900 shadow-md shadow-pink-500/25 transition hover:opacity-95"
+                            className="rounded-xl bg-gradient-to-r from-pink-600 via-pink-500 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-pink-500/25 transition hover:brightness-105 cursor-pointer"
                         >
                             + Add Guarantor
                         </button>
@@ -351,11 +351,11 @@ function LoanGuarantors() {
 
                 {/* Alerts */}
                 {error && (
-                    <div className="flex items-start justify-between gap-3 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                    <div className="flex items-start justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         <span>{error}</span>
                         <button
                             onClick={() => setError("")}
-                            className="font-bold"
+                            className="font-bold text-red-600 hover:text-red-800 cursor-pointer"
                         >
                             ✕
                         </button>
@@ -363,11 +363,11 @@ function LoanGuarantors() {
                 )}
 
                 {success && (
-                    <div className="flex items-start justify-between gap-3 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-400">
+                    <div className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
                         <span>{success}</span>
                         <button
                             onClick={() => setSuccess("")}
-                            className="font-bold"
+                            className="font-bold text-emerald-600 hover:text-emerald-800 cursor-pointer"
                         >
                             ✕
                         </button>
@@ -375,8 +375,8 @@ function LoanGuarantors() {
                 )}
 
                 {/* Application Selection */}
-                <div className="rounded-xl border border-slate-800 bg-slate-950 p-5">
-                    <label className="mb-2 block text-sm font-medium text-zinc-700">
+                <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm">
+                    <label className="mb-2 block text-sm font-semibold text-zinc-800">
                         Select Loan Application
                     </label>
 
@@ -385,7 +385,7 @@ function LoanGuarantors() {
                         onChange={(e) =>
                             setSelectedApplicationId(e.target.value)
                         }
-                        className="w-full max-w-xl rounded-lg border border-slate-700 bg-slate-900 px-3 py-3 text-sm text-zinc-900 outline-none focus:border-pink-500"
+                        className="w-full max-w-xl rounded-xl border border-pink-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200"
                     >
                         <option value="">Select an application</option>
 
@@ -402,30 +402,30 @@ function LoanGuarantors() {
                     </select>
 
                     {selectedApplication && (
-                        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-800 pt-4 sm:grid-cols-3">
+                        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-pink-100 pt-4 sm:grid-cols-3">
                             <div>
-                                <p className="text-xs text-slate-500">
+                                <p className="text-xs text-zinc-500">
                                     Applicant
                                 </p>
-                                <p className="mt-1 text-sm font-medium text-zinc-900">
+                                <p className="mt-1 text-sm font-semibold text-zinc-900">
                                     {selectedApplication.applicantName || "—"}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs text-slate-500">
+                                <p className="text-xs text-zinc-500">
                                     Application Number
                                 </p>
-                                <p className="mt-1 text-sm font-medium text-zinc-900">
+                                <p className="mt-1 text-sm font-semibold text-zinc-900">
                                     {selectedApplication.applicationNumber || "—"}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs text-slate-500">
+                                <p className="text-xs text-zinc-500">
                                     Application Status
                                 </p>
-                                <p className="mt-1 text-sm font-medium text-zinc-900">
+                                <p className="mt-1 text-sm font-semibold text-pink-600">
                                     {selectedApplication.statusName || "—"}
                                 </p>
                             </div>
@@ -459,8 +459,8 @@ function LoanGuarantors() {
                         />
                     </>
                 ) : (
-                    <div className="rounded-xl border border-slate-800 bg-slate-950 p-10 text-center">
-                        <p className="font-medium text-zinc-900">
+                    <div className="rounded-2xl border border-pink-100 bg-white p-10 text-center shadow-sm">
+                        <p className="font-semibold text-zinc-900">
                             No loan application available
                         </p>
                         <p className="mt-1 text-sm text-zinc-500">

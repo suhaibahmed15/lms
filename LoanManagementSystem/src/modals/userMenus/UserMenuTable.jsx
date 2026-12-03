@@ -76,7 +76,7 @@ export default function UserMenuTable({
                             </span>
                         </p>
                     </div>
-                    <span className="rounded-full border border-pink-500/30 bg-pink-500/10 px-3 py-1 text-xs font-semibold text-pink-600">
+                    <span className="inline-flex items-center whitespace-nowrap rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-700">
                         {roleMenus.length} Menus
                     </span>
                 </div>
@@ -96,7 +96,7 @@ export default function UserMenuTable({
                                     size={17}
                                     className="shrink-0 text-pink-600"
                                 />
-                                <span className="text-sm font-medium text-zinc-200">
+                                <span className="text-sm font-medium text-zinc-800">
                                     {item.menuName}
                                 </span>
                             </div>

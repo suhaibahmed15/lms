@@ -148,328 +148,19 @@ export default function AuthSwitch({
         }
     };
 
+    const inputPillClass =
+        "w-full max-w-[380px] bg-pink-50/70 border border-pink-200 my-1.5 h-12 rounded-full flex items-center gap-2.5 px-4 transition-all duration-200 focus-within:bg-white focus-within:border-pink-500 focus-within:ring-2 focus-within:ring-pink-500/20";
+    const inputFieldClass =
+        "w-full bg-transparent outline-none border-none font-medium text-sm text-zinc-900 placeholder:text-zinc-400 placeholder:font-normal";
+    const primaryBtnClass =
+        "w-full max-w-[380px] h-[46px] mt-2.5 mb-1 rounded-full bg-gradient-to-r from-pink-600 via-pink-500 to-rose-500 text-white uppercase tracking-wider font-bold text-xs inline-flex items-center justify-center gap-2 shadow-lg shadow-pink-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-pink-500/40 disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer";
+    const outlinePanelBtnClass =
+        "mt-2.5 bg-white/10 border-2 border-white rounded-full text-white px-7 h-[42px] font-bold text-xs uppercase tracking-wider cursor-pointer transition-all duration-200 hover:bg-white hover:text-pink-600 hover:-translate-y-0.5";
+
     return (
-        <div className="lms-auth-switch relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-gradient-to-br from-pink-50 via-white to-blue-50 px-4 py-6 sm:px-6 text-zinc-900">
+        <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-gradient-to-br from-pink-50 via-white to-blue-50 px-4 py-6 sm:px-6 text-zinc-900">
             {/* Ambient Pink/Rose Backdrop */}
             <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(244,114,182,0.22),transparent_60%),radial-gradient(ellipse_at_bottom_left,rgba(251,113,133,0.16),transparent_60%)]" />
-
-            <style>{`
-                .lms-auth-switch,
-                .lms-auth-switch * {
-                    box-sizing: border-box;
-                }
-
-                .lms-auth-container {
-                    position: relative;
-                    width: 100%;
-                    max-width: 980px;
-                    min-height: 620px;
-                    background: #ffffff;
-                    border-radius: 24px;
-                    border: 1px solid rgba(244, 114, 182, 0.25);
-                    box-shadow: 0 25px 50px -12px rgba(219, 39, 119, 0.16);
-                    overflow: hidden;
-                }
-
-                .lms-forms-container {
-                    position: absolute;
-                    width: 100%;
-                    height: 100%;
-                    top: 0;
-                    left: 0;
-                }
-
-                .lms-signin-signup {
-                    position: absolute;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    left: 75%;
-                    width: 50%;
-                    transition: 1s 0.7s ease-in-out;
-                    display: grid;
-                    grid-template-columns: 1fr;
-                    z-index: 5;
-                }
-
-                .lms-auth-form {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    flex-direction: column;
-                    padding: 1.5rem 3rem;
-                    transition: all 0.25s 0.7s;
-                    overflow: hidden;
-                    grid-column: 1 / 2;
-                    grid-row: 1 / 2;
-                    width: 100%;
-                }
-
-                .lms-auth-form.sign-up-form {
-                    opacity: 0;
-                    z-index: 1;
-                    pointer-events: none;
-                }
-
-                .lms-auth-form.sign-in-form {
-                    opacity: 1;
-                    z-index: 2;
-                    pointer-events: all;
-                }
-
-                .lms-input-pill {
-                    max-width: 380px;
-                    width: 100%;
-                    background-color: #fdf2f8;
-                    border: 1px solid #fbcfe8;
-                    margin: 6px 0;
-                    height: 48px;
-                    border-radius: 9999px;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    padding: 0 16px;
-                    transition: 0.25s ease;
-                }
-
-                .lms-input-pill:focus-within {
-                    background-color: #ffffff;
-                    border-color: #ec4899;
-                    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.16);
-                }
-
-                .lms-input-pill input {
-                    background: none;
-                    outline: none;
-                    border: none;
-                    font-weight: 500;
-                    font-size: 0.92rem;
-                    color: #18181b;
-                    width: 100%;
-                }
-
-                .lms-input-pill input::placeholder {
-                    color: #a1a1aa;
-                    font-weight: 400;
-                }
-
-                .lms-btn-primary {
-                    max-width: 380px;
-                    width: 100%;
-                    background: linear-gradient(135deg, rgba(219, 39, 119, 0.92) 0%, rgba(236, 72, 153, 0.92) 55%, rgba(244, 63, 94, 0.92) 100%);
-                    backdrop-filter: url("#container-glass") blur(8px);
-                    border: none;
-                    outline: none;
-                    height: 46px;
-                    border-radius: 9999px;
-                    color: #ffffff;
-                    text-transform: uppercase;
-                    letter-spacing: 0.06em;
-                    font-weight: 700;
-                    margin: 10px 0 4px;
-                    cursor: pointer;
-                    transition: 0.3s ease;
-                    font-size: 0.85rem;
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 8px;
-                    box-shadow: 0 10px 20px -6px rgba(219, 39, 119, 0.45), inset 2px 2px 1px -1px rgba(255, 255, 255, 0.85), inset -2px -2px 1px -1px rgba(255, 255, 255, 0.45);
-                }
-
-                .lms-btn-primary:hover:not(:disabled) {
-                    transform: translateY(-1px);
-                    box-shadow: 0 14px 24px -6px rgba(219, 39, 119, 0.55);
-                }
-
-                .lms-btn-primary:disabled {
-                    opacity: 0.65;
-                    cursor: not-allowed;
-                }
-
-                .lms-panels-container {
-                    position: absolute;
-                    height: 100%;
-                    width: 100%;
-                    top: 0;
-                    left: 0;
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    pointer-events: none;
-                }
-
-                .lms-panel {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    text-align: center;
-                    z-index: 7;
-                }
-
-                .lms-left-panel {
-                    pointer-events: all;
-                    padding: 3rem 18% 3rem 10%;
-                }
-
-                .lms-right-panel {
-                    pointer-events: none;
-                    padding: 3rem 10% 3rem 18%;
-                }
-
-                .lms-panel .lms-panel-content {
-                    color: #ffffff;
-                    transition: transform 0.9s ease-in-out;
-                    transition-delay: 0.55s;
-                    max-width: 320px;
-                }
-
-                .lms-btn-transparent {
-                    margin-top: 10px;
-                    background: rgba(255, 255, 255, 0.1);
-                    border: 2px solid #ffffff;
-                    border-radius: 9999px;
-                    color: #ffffff;
-                    padding: 0 28px;
-                    height: 42px;
-                    font-weight: 700;
-                    font-size: 0.8rem;
-                    text-transform: uppercase;
-                    letter-spacing: 0.06em;
-                    cursor: pointer;
-                    transition: 0.25s ease;
-                }
-
-                .lms-btn-transparent:hover {
-                    background: #ffffff;
-                    color: #db2777;
-                    transform: translateY(-1px);
-                }
-
-                .lms-right-panel .lms-panel-content {
-                    transform: translateX(800px);
-                }
-
-                .lms-auth-container::before {
-                    content: "";
-                    position: absolute;
-                    height: 2000px;
-                    width: 2000px;
-                    top: -10%;
-                    right: 48%;
-                    transform: translateY(-50%);
-                    background: linear-gradient(-45deg, #db2777 0%, #ec4899 50%, #f43f5e 100%);
-                    transition: 1.8s ease-in-out;
-                    border-radius: 50%;
-                    z-index: 6;
-                }
-
-                .lms-auth-container.sign-up-mode::before {
-                    transform: translate(100%, -50%);
-                    right: 52%;
-                }
-
-                .lms-auth-container.sign-up-mode .lms-left-panel .lms-panel-content {
-                    transform: translateX(-800px);
-                }
-
-                .lms-auth-container.sign-up-mode .lms-signin-signup {
-                    left: 25%;
-                }
-
-                .lms-auth-container.sign-up-mode .lms-auth-form.sign-up-form {
-                    opacity: 1;
-                    z-index: 2;
-                    pointer-events: all;
-                }
-
-                .lms-auth-container.sign-up-mode .lms-auth-form.sign-in-form {
-                    opacity: 0;
-                    z-index: 1;
-                    pointer-events: none;
-                }
-
-                .lms-auth-container.sign-up-mode .lms-right-panel .lms-panel-content {
-                    transform: translateX(0%);
-                }
-
-                .lms-auth-container.sign-up-mode .lms-left-panel {
-                    pointer-events: none;
-                }
-
-                .lms-auth-container.sign-up-mode .lms-right-panel {
-                    pointer-events: all;
-                }
-
-                @media (max-width: 870px) {
-                    .lms-auth-container {
-                        min-height: 820px;
-                    }
-                    .lms-signin-signup {
-                        width: 100%;
-                        top: 95%;
-                        transform: translate(-50%, -100%);
-                        transition: 1s 0.7s ease-in-out;
-                    }
-                    .lms-signin-signup,
-                    .lms-auth-container.sign-up-mode .lms-signin-signup {
-                        left: 50%;
-                    }
-                    .lms-panels-container {
-                        grid-template-columns: 1fr;
-                        grid-template-rows: 1fr 2.2fr 1fr;
-                    }
-                    .lms-panel {
-                        flex-direction: row;
-                        padding: 1.5rem 8%;
-                        grid-column: 1 / 2;
-                    }
-                    .lms-left-panel {
-                        grid-row: 1 / 2;
-                    }
-                    .lms-right-panel {
-                        grid-row: 3 / 4;
-                    }
-                    .lms-panel .lms-panel-content {
-                        max-width: 100%;
-                        transition: transform 0.9s ease-in-out;
-                        transition-delay: 0.7s;
-                    }
-                    .lms-auth-container::before {
-                        width: 1500px;
-                        height: 1500px;
-                        transform: translateX(-50%);
-                        left: 30%;
-                        bottom: 68%;
-                        right: initial;
-                        top: initial;
-                        transition: 1.8s ease-in-out;
-                    }
-                    .lms-auth-container.sign-up-mode::before {
-                        transform: translate(-50%, 100%);
-                        bottom: 30%;
-                        right: initial;
-                    }
-                    .lms-auth-container.sign-up-mode .lms-left-panel .lms-panel-content {
-                        transform: translateY(-300px);
-                    }
-                    .lms-auth-container.sign-up-mode .lms-right-panel .lms-panel-content {
-                        transform: translateY(0px);
-                    }
-                    .lms-right-panel .lms-panel-content {
-                        transform: translateY(300px);
-                    }
-                    .lms-auth-container.sign-up-mode .lms-signin-signup {
-                        top: 5%;
-                        transform: translate(-50%, 0);
-                    }
-                }
-
-                @media (max-width: 570px) {
-                    .lms-auth-form {
-                        padding: 1rem 1.5rem;
-                    }
-                }
-            `}</style>
 
             {/* Top Bar */}
             <div className="mb-5 flex w-full max-w-[980px] items-center justify-between">
@@ -494,12 +185,56 @@ export default function AuthSwitch({
                 </div>
             </div>
 
-            {/* Sliding Auth Container */}
-            <div className={`lms-auth-container ${isSignUp ? "sign-up-mode" : ""}`}>
-                <div className="lms-forms-container">
-                    <div className="lms-signin-signup">
+            {/* Responsive Sliding Auth Container (100% Tailwind CSS) */}
+            <div className="relative w-full max-w-[980px] min-h-[600px] lg:min-h-[620px] rounded-3xl border border-pink-200/80 bg-white shadow-2xl shadow-pink-500/15 overflow-hidden">
+                {/* Mobile Header Banner */}
+                <div className="flex flex-col items-center justify-center bg-gradient-to-r from-pink-600 via-pink-500 to-rose-500 px-6 py-6 text-center text-white lg:hidden">
+                    <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[2px] mb-2">
+                        {isSignUp ? "Welcome Back" : "LMS Capital"}
+                    </span>
+                    <h3 className="text-xl font-extrabold mb-1">
+                        {isSignUp ? "One of us?" : "New here?"}
+                    </h3>
+                    <p className="text-xs text-pink-50 leading-relaxed max-w-md mb-3">
+                        {isSignUp
+                            ? "Sign in to continue managing your loan applications, schedules, and repayments securely."
+                            : "Create your borrower account in seconds to apply for loans, submit documents, and monitor approvals."}
+                    </p>
+                    <button
+                        type="button"
+                        className={outlinePanelBtnClass}
+                        onClick={() => switchMode(!isSignUp)}
+                    >
+                        {isSignUp ? "Sign In" : "Sign Up"}
+                    </button>
+                </div>
+
+                {/* Desktop Sliding Circle Gradient Overlay */}
+                <div
+                    aria-hidden="true"
+                    className={`hidden lg:block pointer-events-none absolute h-[2000px] w-[2000px] -top-[10%] rounded-full bg-gradient-to-br from-pink-600 via-pink-500 to-rose-500 transition-all duration-[1500ms] ease-in-out z-[6] ${
+                        isSignUp
+                            ? "right-[52%] translate-x-full -translate-y-1/2"
+                            : "right-[48%] translate-x-0 -translate-y-1/2"
+                    }`}
+                />
+
+                {/* Forms Wrapper */}
+                <div className="relative lg:absolute lg:inset-0 w-full h-full">
+                    <div
+                        className={`relative w-full px-5 py-8 lg:p-0 lg:absolute lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-1/2 grid grid-cols-1 z-[5] transition-all duration-[1000ms] ease-in-out lg:delay-500 ${
+                            isSignUp ? "lg:left-[25%]" : "lg:left-[75%]"
+                        }`}
+                    >
                         {/* SIGN IN FORM */}
-                        <form className="lms-auth-form sign-in-form" onSubmit={handleLoginSubmit}>
+                        <form
+                            className={`col-start-1 row-start-1 w-full flex flex-col items-center justify-center lg:px-12 py-2 transition-all duration-300 lg:delay-500 ${
+                                isSignUp
+                                    ? "hidden lg:flex lg:opacity-0 lg:z-[1] lg:pointer-events-none"
+                                    : "flex opacity-100 z-[2] pointer-events-auto"
+                            }`}
+                            onSubmit={handleLoginSubmit}
+                        >
                             <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-pink-50 border border-pink-200 px-3 py-1 text-[10px] font-bold uppercase tracking-[1.5px] text-pink-600">
                                 <Sparkles size={11} /> Secure Login
                             </span>
@@ -514,7 +249,7 @@ export default function AuthSwitch({
                                 </div>
                             )}
 
-                            <div className="lms-input-pill">
+                            <div className={inputPillClass}>
                                 <Mail size={17} className="shrink-0 text-pink-500" />
                                 <input
                                     type="email"
@@ -522,11 +257,12 @@ export default function AuthSwitch({
                                     autoComplete="email"
                                     value={loginEmail}
                                     onChange={(e) => setLoginEmail(e.target.value)}
+                                    className={inputFieldClass}
                                     required
                                 />
                             </div>
 
-                            <div className="lms-input-pill">
+                            <div className={inputPillClass}>
                                 <Lock size={17} className="shrink-0 text-pink-500" />
                                 <input
                                     type={showLoginPassword ? "text" : "password"}
@@ -534,6 +270,7 @@ export default function AuthSwitch({
                                     autoComplete="current-password"
                                     value={loginPassword}
                                     onChange={(e) => setLoginPassword(e.target.value)}
+                                    className={inputFieldClass}
                                     required
                                 />
                                 <button
@@ -568,7 +305,7 @@ export default function AuthSwitch({
                             <button
                                 type="submit"
                                 disabled={loginLoading}
-                                className="lms-btn-primary"
+                                className={primaryBtnClass}
                             >
                                 {loginLoading ? (
                                     <>
@@ -582,7 +319,14 @@ export default function AuthSwitch({
                         </form>
 
                         {/* SIGN UP FORM */}
-                        <form className="lms-auth-form sign-up-form" onSubmit={handleSignupSubmit}>
+                        <form
+                            className={`col-start-1 row-start-1 w-full flex flex-col items-center justify-center lg:px-12 py-2 transition-all duration-300 lg:delay-500 ${
+                                isSignUp
+                                    ? "flex opacity-100 z-[2] pointer-events-auto"
+                                    : "hidden lg:flex lg:opacity-0 lg:z-[1] lg:pointer-events-none"
+                            }`}
+                            onSubmit={handleSignupSubmit}
+                        >
                             <span className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-pink-50 border border-pink-200 px-3 py-1 text-[10px] font-bold uppercase tracking-[1.5px] text-pink-600">
                                 <Sparkles size={11} /> Customer Registration
                             </span>
@@ -599,7 +343,7 @@ export default function AuthSwitch({
                                 </div>
                             )}
 
-                            <div className="lms-input-pill">
+                            <div className={inputPillClass}>
                                 <User size={16} className="shrink-0 text-pink-500" />
                                 <input
                                     type="text"
@@ -608,11 +352,12 @@ export default function AuthSwitch({
                                     autoComplete="name"
                                     value={signupData.fullName}
                                     onChange={handleSignupChange}
+                                    className={inputFieldClass}
                                     required
                                 />
                             </div>
 
-                            <div className="lms-input-pill">
+                            <div className={inputPillClass}>
                                 <Mail size={16} className="shrink-0 text-pink-500" />
                                 <input
                                     type="email"
@@ -621,11 +366,12 @@ export default function AuthSwitch({
                                     autoComplete="email"
                                     value={signupData.email}
                                     onChange={handleSignupChange}
+                                    className={inputFieldClass}
                                     required
                                 />
                             </div>
 
-                            <div className="lms-input-pill">
+                            <div className={inputPillClass}>
                                 <Phone size={16} className="shrink-0 text-pink-500" />
                                 <input
                                     type="tel"
@@ -634,10 +380,11 @@ export default function AuthSwitch({
                                     autoComplete="tel"
                                     value={signupData.phoneNumber}
                                     onChange={handleSignupChange}
+                                    className={inputFieldClass}
                                 />
                             </div>
 
-                            <div className="lms-input-pill">
+                            <div className={inputPillClass}>
                                 <Lock size={16} className="shrink-0 text-pink-500" />
                                 <input
                                     type={showSignupPassword ? "text" : "password"}
@@ -646,6 +393,7 @@ export default function AuthSwitch({
                                     autoComplete="new-password"
                                     value={signupData.password}
                                     onChange={handleSignupChange}
+                                    className={inputFieldClass}
                                     required
                                 />
                                 <button
@@ -682,7 +430,7 @@ export default function AuthSwitch({
                                 </div>
                             )}
 
-                            <div className="lms-input-pill">
+                            <div className={inputPillClass}>
                                 <Lock size={16} className="shrink-0 text-pink-500" />
                                 <input
                                     type={showConfirmPassword ? "text" : "password"}
@@ -691,6 +439,7 @@ export default function AuthSwitch({
                                     autoComplete="new-password"
                                     value={signupData.confirmPassword}
                                     onChange={handleSignupChange}
+                                    className={inputFieldClass}
                                     required
                                 />
                                 <button
@@ -706,7 +455,7 @@ export default function AuthSwitch({
                             <button
                                 type="submit"
                                 disabled={signupLoading}
-                                className="lms-btn-primary"
+                                className={primaryBtnClass}
                             >
                                 {signupLoading ? (
                                     <>
@@ -729,10 +478,18 @@ export default function AuthSwitch({
                     </div>
                 </div>
 
-                {/* Sliding Gradient Panels */}
-                <div className="lms-panels-container">
-                    <div className="lms-panel lms-left-panel">
-                        <div className="lms-panel-content">
+                {/* Desktop Sliding Gradient Panels */}
+                <div className="hidden lg:grid absolute inset-0 grid-cols-2 pointer-events-none">
+                    <div
+                        className={`flex flex-col items-center justify-center text-center z-[7] py-12 pr-[18%] pl-[10%] ${
+                            isSignUp ? "pointer-events-none" : "pointer-events-auto"
+                        }`}
+                    >
+                        <div
+                            className={`text-white max-w-[320px] transition-transform duration-900 ease-in-out delay-500 ${
+                                isSignUp ? "-translate-x-[800px]" : "translate-x-0"
+                            }`}
+                        >
                             <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[2px] mb-3">
                                 LMS Capital
                             </span>
@@ -742,7 +499,7 @@ export default function AuthSwitch({
                             </p>
                             <button
                                 type="button"
-                                className="lms-btn-transparent"
+                                className={outlinePanelBtnClass}
                                 onClick={() => switchMode(true)}
                             >
                                 Sign Up
@@ -750,8 +507,16 @@ export default function AuthSwitch({
                         </div>
                     </div>
 
-                    <div className="lms-panel lms-right-panel">
-                        <div className="lms-panel-content">
+                    <div
+                        className={`flex flex-col items-center justify-center text-center z-[7] py-12 pl-[18%] pr-[10%] ${
+                            isSignUp ? "pointer-events-auto" : "pointer-events-none"
+                        }`}
+                    >
+                        <div
+                            className={`text-white max-w-[320px] transition-transform duration-900 ease-in-out delay-500 ${
+                                isSignUp ? "translate-x-0" : "translate-x-[800px]"
+                            }`}
+                        >
                             <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[2px] mb-3">
                                 Welcome Back
                             </span>
@@ -761,7 +526,7 @@ export default function AuthSwitch({
                             </p>
                             <button
                                 type="button"
-                                className="lms-btn-transparent"
+                                className={outlinePanelBtnClass}
                                 onClick={() => switchMode(false)}
                             >
                                 Sign In

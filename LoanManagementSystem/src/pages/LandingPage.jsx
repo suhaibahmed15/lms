@@ -9,7 +9,6 @@ import FaqSection from "../components/landing/FaqSection";
 import ContactSection from "../components/landing/ContactSection";
 import LandingFooter from "../components/landing/LandingFooter";
 import ApplyLoanModal from "../components/landing/ApplyLoanModal";
-import "../components/landing/LandingPage.css";
 
 export default function LandingPage() {
     const [applyModalOpen, setApplyModalOpen] = useState(false);

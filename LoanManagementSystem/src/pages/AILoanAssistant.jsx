@@ -535,7 +535,7 @@ export default function AILoanAssistant() {
                                 type="button"
                                 onClick={() => handleSend()}
                                 disabled={!question.trim() || sending}
-                                className="liquid-glass-surface flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 px-5 py-2.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
+                                className="flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-pink-500/25 transition-all duration-200 hover:brightness-105 disabled:opacity-50 cursor-pointer"
                             >
                                 <Send size={14} />
                                 <span>Send</span>
