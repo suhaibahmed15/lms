@@ -42,8 +42,6 @@ import Repayments from "./pages/Repayments";
 import RepaymentSchedules from "./pages/RepaymentSchedules";
 import Reports from "./pages/Reports";
 import Statuses from "./pages/Statuses";
-import AILoanAssistant from "./pages/AILoanAssistant";
-// import AITokenUsage from "./pages/AITokenUsage";
 import LatePaymentPolicies from "./pages/LatePaymentPolicies";
 import OverduePenalties from "./pages/OverduePenalties";
 
@@ -71,17 +69,6 @@ function AuthPage({ onAuthChange, initialMode }) {
         return true;
     });
     const navigate = useNavigate();
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            try {
-                sessionStorage.removeItem("lms_explicit_logout");
-            } catch {
-                // Ignore storage errors
-            }
-        }, 300);
-        return () => clearTimeout(timer);
-    }, []);
 
     useEffect(() => {
         if (mode === "signup") {
@@ -251,10 +238,6 @@ function AppRoutes() {
                 <Route path="/statuses" element={<Statuses />} />
                 <Route path="/status" element={<Statuses />} />
                 <Route path="/workflow-statuses" element={<Statuses />} />
-
-                {/* AI Intelligence Suite (Employee & Admin Authorized Features) */}
-                <Route path="/ai-loan-assistant" element={<AILoanAssistant />} />
-                {/* <Route path="/ai-token-usage" element={<AITokenUsage />} /> */}
 
                 {/* Late Payment & Overdue Penalty Management */}
                 <Route path="/late-payment-policies" element={<LatePaymentPolicies />} />

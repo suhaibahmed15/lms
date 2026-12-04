@@ -2,10 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
-import FloatingChatbot from "./FloatingChatbot";
 import Loading from "../common/Loading";
 import { getMenusByUser } from "../../services/menuService";
-import { getMyRole } from "../../services/roleService";
 import { getUserId, getCurrentUser, isAuthenticated, AUTH_CHANGED_EVENT, MENUS_UPDATED_EVENT } from "../../utils/auth";
 
 const MainLayoutContext = createContext(false);
@@ -80,7 +78,6 @@ function MainLayoutShell({ children, user, onLogout }) {
         }
     });
     const [menus, setMenus] = useState([]);
-    const [roleKey, setRoleKey] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [storedUser, setStoredUser] = useState(() => getCurrentUser());
@@ -119,12 +116,7 @@ function MainLayoutShell({ children, user, onLogout }) {
                 return;
             }
 
-            const [response, roleRes] = await Promise.all([
-                getMenusByUser(userId),
-                getMyRole().catch(() => null)
-            ]);
-
-            setRoleKey((roleRes?.data?.key || roleRes?.key || "").toUpperCase());
+            const response = await getMenusByUser(userId);
 
             const menuData = Array.isArray(response)
                 ? response
@@ -137,14 +129,8 @@ function MainLayoutShell({ children, user, onLogout }) {
                     const route = (menu.route || "").toLowerCase();
                     return (
                         key !== "AUDIT_LOGS" &&
-                        key !== "AI_FEATURES" &&
-                        key !== "AI_LOAN_ASSISTANT" &&
-                        // Hidden from frontend sidebar (comment out these two lines to show Token Usage Audit again)
-                        key !== "AI_TOKEN_USAGE" &&
                         !route.includes("audit-log") &&
-                        !route.includes("auditlog") &&
-                        !route.includes("ai-loan-assistant") &&
-                        !route.includes("ai-token-usage")
+                        !route.includes("auditlog")
                     );
                 })
                 .sort((a, b) => a.displayOrder - b.displayOrder);
@@ -206,22 +192,7 @@ function MainLayoutShell({ children, user, onLogout }) {
     const normalizedPath = (location.pathname || "").toLowerCase().replace(/\/+$/, "") || "/";
 
     if (!loading && !error) {
-        if (normalizedPath === "/ai-loan-assistant") {
-            const canUseAssistant =
-                roleKey === "ADMIN" ||
-                roleKey === "MANAGER" ||
-                roleKey === "OFFICER" ||
-                roleKey === "LOAN_OFFICER";
-            if (roleKey && !canUseAssistant) {
-                return (
-                    <Navigate
-                        to="/unauthorized"
-                        replace
-                        state={{ status: 403, from: location.pathname }}
-                    />
-                );
-            }
-        } else if (ROUTE_MENU_REQUIREMENTS[normalizedPath] && roleKey !== "ADMIN") {
+        if (ROUTE_MENU_REQUIREMENTS[normalizedPath]) {
             const allowedRoutes = new Set(
                 menus
                     .map((m) => (m.route || "").toLowerCase().replace(/\/+$/, ""))
@@ -306,8 +277,6 @@ function MainLayoutShell({ children, user, onLogout }) {
 
                 </main>
             </div>
-
-            <FloatingChatbot />
         </div>
     );
 }

@@ -40,6 +40,13 @@ function LoanGuarantorTable({
         );
     }
 
+    const showActionsColumn =
+        canManage ||
+        (canReview &&
+            guarantors.some(
+                (guarantor) => guarantor.statusKey === "GUARANTOR_PENDING"
+            ));
+
     return (
         <div className="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
             <div className="overflow-x-auto">
@@ -52,7 +59,9 @@ function LoanGuarantorTable({
                             <th className="px-5 py-4 font-semibold">Relationship</th>
                             <th className="px-5 py-4 font-semibold">Status</th>
                             <th className="px-5 py-4 font-semibold">Added On</th>
-                            <th className="px-5 py-4 font-semibold text-right">Actions</th>
+                            {showActionsColumn && (
+                                <th className="px-5 py-4 font-semibold text-right">Actions</th>
+                            )}
                         </tr>
                     </thead>
 
@@ -60,6 +69,8 @@ function LoanGuarantorTable({
                         {guarantors.map((guarantor) => {
                             const isPending =
                                 guarantor.statusKey === "GUARANTOR_PENDING";
+                            const hasRowActions =
+                                canManage || (canReview && isPending);
 
                             return (
                                 <tr
@@ -89,7 +100,7 @@ function LoanGuarantorTable({
 
                                     <td className="px-5 py-4">
                                         <span
-                                            className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-medium ${getStatusStyle(
+                                            className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium ${getStatusStyle(
                                                 guarantor.statusKey
                                             )}`}
                                         >
@@ -105,45 +116,55 @@ function LoanGuarantorTable({
                                             : "—"}
                                     </td>
 
-                                    <td className="px-5 py-4">
-                                        <div className="flex justify-end gap-2">
-                                            {canManage && (
-                                                <>
-                                                    <button
-                                                        onClick={() => onEdit(guarantor)}
-                                                        className="rounded-lg border border-pink-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-pink-400 hover:bg-pink-50 hover:text-pink-700 cursor-pointer"
-                                                    >
-                                                        Edit
-                                                    </button>
+                                    {showActionsColumn && (
+                                        <td className="px-5 py-4">
+                                            {hasRowActions ? (
+                                                <div className="flex justify-end gap-2">
+                                                    {canManage && (
+                                                        <>
+                                                            <button
+                                                                onClick={() => onEdit(guarantor)}
+                                                                className="rounded-lg border border-pink-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-pink-400 hover:bg-pink-50 hover:text-pink-700 cursor-pointer"
+                                                            >
+                                                                Edit
+                                                            </button>
 
-                                                    <button
-                                                        onClick={() => onDelete(guarantor)}
-                                                        className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-100 cursor-pointer"
-                                                    >
-                                                        Delete
-                                                    </button>
-                                                </>
+                                                            <button
+                                                                onClick={() => onDelete(guarantor)}
+                                                                className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-100 cursor-pointer"
+                                                            >
+                                                                Delete
+                                                            </button>
+                                                        </>
+                                                    )}
+
+                                                    {canReview && isPending && (
+                                                        <>
+                                                            <button
+                                                                onClick={() => onVerify(guarantor)}
+                                                                className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100 cursor-pointer"
+                                                            >
+                                                                Verify
+                                                            </button>
+
+                                                            <button
+                                                                onClick={() => onReject(guarantor)}
+                                                                className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-100 cursor-pointer"
+                                                            >
+                                                                Reject
+                                                            </button>
+                                                        </>
+                                                    )}
+                                                </div>
+                                            ) : (
+                                                <div className="flex justify-end">
+                                                    <span className="inline-flex items-center whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-500">
+                                                        Reviewed
+                                                    </span>
+                                                </div>
                                             )}
-
-                                            {canReview && isPending && (
-                                                <>
-                                                    <button
-                                                        onClick={() => onVerify(guarantor)}
-                                                        className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100 cursor-pointer"
-                                                    >
-                                                        Verify
-                                                    </button>
-
-                                                    <button
-                                                        onClick={() => onReject(guarantor)}
-                                                        className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-100 cursor-pointer"
-                                                    >
-                                                        Reject
-                                                    </button>
-                                                </>
-                                            )}
-                                        </div>
-                                    </td>
+                                        </td>
+                                    )}
                                 </tr>
                             );
                         })}

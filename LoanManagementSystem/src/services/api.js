@@ -65,9 +65,9 @@ api.interceptors.response.use(
                 window.dispatchEvent(
                     new CustomEvent(APP_ERROR_REDIRECT_EVENT, {
                         detail: {
-                            path: "/unauthorized?reason=session-expired",
+                            path: "/login",
                             state: {
-                                status: 401,
+                                reason: "session-expired",
                                 from: window.location.pathname
                             }
                         }

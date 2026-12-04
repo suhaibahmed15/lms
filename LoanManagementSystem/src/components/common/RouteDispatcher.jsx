@@ -19,8 +19,6 @@ import Repayments from "../../pages/Repayments";
 import RepaymentSchedules from "../../pages/RepaymentSchedules";
 import Reports from "../../pages/Reports";
 import Statuses from "../../pages/Statuses";
-import AILoanAssistant from "../../pages/AILoanAssistant";
-// import AITokenUsage from "../../pages/AITokenUsage";
 import LatePaymentPolicies from "../../pages/LatePaymentPolicies";
 import OverduePenalties from "../../pages/OverduePenalties";
 import NotFound from "../../pages/NotFound";
@@ -28,7 +26,6 @@ import NotFound from "../../pages/NotFound";
 const EXACT_ALIAS_ROUTES = {
     "": Dashboard,
     "dashboard": Dashboard,
-    "ai-loan-assistant": AILoanAssistant,
     "late-payment-policies": LatePaymentPolicies,
     "overdue-penalties": OverduePenalties,
     "repayment-schedules": RepaymentSchedules,
@@ -55,11 +52,6 @@ const EXACT_ALIAS_ROUTES = {
 export default function RouteDispatcher() {
     const location = useLocation();
     const path = (location.pathname || "").toLowerCase().replace(/^\/+|\/+$/g, "");
-
-    // Hidden from frontend routing (uncomment to re-enable Token Usage Audit)
-    // if (path === "ai-token-usage" || path === "token-usage") {
-    //     return <AITokenUsage />;
-    // }
 
     const MatchedComponent = EXACT_ALIAS_ROUTES[path];
     if (MatchedComponent) {

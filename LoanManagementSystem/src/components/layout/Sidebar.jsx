@@ -399,30 +399,6 @@ function Sidebar({
                     </div>
                 )}
             </nav>
-
-            {/* Bottom Status Card */}
-            <div className={`border-t border-pink-100 bg-pink-50/30 ${collapsed ? "p-2.5 flex justify-center" : "p-3"}`}>
-                {collapsed ? (
-                    <div
-                        title="System Connected • v2.4.0 Production Ready"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-pink-200/80 bg-white shadow-sm"
-                    >
-                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                    </div>
-                ) : (
-                    <div className="flex items-center gap-2.5 rounded-2xl border border-pink-200/60 bg-white px-3 py-2.5 text-xs text-zinc-600 shadow-sm">
-                        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
-                        <div className="min-w-0">
-                            <p className="truncate font-semibold text-zinc-900">
-                                System Connected
-                            </p>
-                            <p className="truncate text-[11px] text-zinc-500">
-                                v2.4.0 • Production Ready
-                            </p>
-                        </div>
-                    </div>
-                )}
-            </div>
         </aside>
     );
 }

@@ -1,4 +1,3 @@
-
 import { Navigate, useLocation } from "react-router-dom";
 import { isAuthenticated } from "../../utils/auth";
 import MainLayout from "../layout/MainLayout";
@@ -8,27 +7,12 @@ function ProtectedRoute({ authenticated }) {
     const authed = authenticated ?? isAuthenticated();
 
     if (!authed || !isAuthenticated()) {
-        let isExplicitLogout = false;
-        try {
-            isExplicitLogout = sessionStorage.getItem("lms_explicit_logout") === "1";
-        } catch {
-            // Ignore storage errors
-        }
+        const redirectTarget =
+            location.pathname && location.pathname !== "/dashboard"
+                ? `/login?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`
+                : "/login";
 
-        if (isExplicitLogout) {
-            return <Navigate to="/login" replace />;
-        }
-
-        return (
-            <Navigate
-                to="/unauthorized?reason=login-required"
-                replace
-                state={{
-                    status: 401,
-                    from: `${location.pathname}${location.search}`
-                }}
-            />
-        );
+        return <Navigate to={redirectTarget} replace />;
     }
 
     return <MainLayout />;

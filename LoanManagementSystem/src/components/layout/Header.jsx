@@ -109,13 +109,8 @@ function Header({ user, onLogout, onMenuClick }) {
         if (onLogout) {
             onLogout();
         } else {
-            try {
-                sessionStorage.setItem("lms_explicit_logout", "1");
-            } catch {
-                // Ignore storage errors
-            }
-            navigate("/login", { replace: true });
             logoutUser();
+            navigate("/login", { replace: true });
         }
     };
 

@@ -10,8 +10,6 @@ import {
     PieChart,
     CreditCard,
     FileSpreadsheet,
-    Bot,
-    Sparkles,
     Zap
 } from "lucide-react";
 
