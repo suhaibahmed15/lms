@@ -1,6 +1,7 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronDown, LogOut } from "lucide-react";
+import { ChevronDown, LogOut, Globe } from "lucide-react";
 import { getMyRole } from "../../services/roleService";
 import { getMyProfile, getUserById } from "../../services/userService";
 import {
@@ -28,10 +29,14 @@ function Header({ user, onLogout, onMenuClick }) {
         };
 
         window.addEventListener(AUTH_CHANGED_EVENT, handleAuthChanged);
-        return () => window.removeEventListener(AUTH_CHANGED_EVENT, handleAuthChanged);
+
+        return () => {
+            window.removeEventListener(AUTH_CHANGED_EVENT, handleAuthChanged);
+        };
     }, []);
 
-    const effectiveUserId = profileUser?.userId || profileUser?.id || getUserId();
+    const effectiveUserId =
+        profileUser?.userId || profileUser?.id || getUserId();
 
     useEffect(() => {
         let isMounted = true;
@@ -53,6 +58,7 @@ function Header({ user, onLogout, onMenuClick }) {
                 if (!isMounted) return;
 
                 const liveUser = userRes?.data || userRes;
+
                 if (liveUser?.fullName) {
                     setProfileUser((prev) => ({
                         ...(prev || {}),
@@ -63,13 +69,23 @@ function Header({ user, onLogout, onMenuClick }) {
                     }));
 
                     const stored = getCurrentUser();
-                    if (stored && (stored.fullName !== liveUser.fullName || stored.email !== liveUser.email)) {
-                        localStorage.setItem("user", JSON.stringify({
-                            ...stored,
-                            fullName: liveUser.fullName,
-                            email: liveUser.email ?? stored.email,
-                            roleId: liveUser.roleId ?? stored.roleId
-                        }));
+
+                    if (
+                        stored &&
+                        (
+                            stored.fullName !== liveUser.fullName ||
+                            stored.email !== liveUser.email
+                        )
+                    ) {
+                        localStorage.setItem(
+                            "user",
+                            JSON.stringify({
+                                ...stored,
+                                fullName: liveUser.fullName,
+                                email: liveUser.email ?? stored.email,
+                                roleId: liveUser.roleId ?? stored.roleId
+                            })
+                        );
                     }
                 }
 
@@ -81,7 +97,10 @@ function Header({ user, onLogout, onMenuClick }) {
                 );
             } catch (error) {
                 console.error("Unable to load role:", error);
-                if (isMounted) setRoleName("Unknown Role");
+
+                if (isMounted) {
+                    setRoleName("Unknown Role");
+                }
             }
         };
 
@@ -94,15 +113,28 @@ function Header({ user, onLogout, onMenuClick }) {
 
     useEffect(() => {
         const handleOutsideClick = (event) => {
-            if (profileRef.current && !profileRef.current.contains(event.target)) {
+            if (
+                profileRef.current &&
+                !profileRef.current.contains(event.target)
+            ) {
                 setShowProfile(false);
             }
         };
 
         document.addEventListener("mousedown", handleOutsideClick);
-        return () => document.removeEventListener("mousedown", handleOutsideClick);
+
+        return () => {
+            document.removeEventListener("mousedown", handleOutsideClick);
+        };
     }, []);
 
+    // Visit Landing Page
+    const handleVisitLandingPage = () => {
+        setShowProfile(false);
+        navigate("/");
+    };
+
+    // Logout
     const handleLogout = () => {
         setShowProfile(false);
 
@@ -114,12 +146,15 @@ function Header({ user, onLogout, onMenuClick }) {
         }
     };
 
-    const fullName = profileUser?.fullName || profileUser?.name || "User";
+    const fullName =
+        profileUser?.fullName || profileUser?.name || "User";
 
     return (
         <header className="sticky top-0 z-20 flex h-20 shrink-0 items-center justify-between border-b border-pink-100 bg-white/90 px-4 backdrop-blur-xl sm:px-6 shadow-sm">
+
             {/* Left Section */}
             <div className="flex items-center gap-4">
+
                 <button
                     type="button"
                     onClick={onMenuClick}
@@ -145,7 +180,6 @@ function Header({ user, onLogout, onMenuClick }) {
                 <div>
                     <h1 className="text-lg font-bold tracking-tight text-zinc-900 flex items-center gap-2">
                         <span>Welcome Back</span>
-                        {/* <span className="text-pink-500">👋</span> */}
                     </h1>
 
                     <p className="hidden text-xs text-zinc-500 sm:block">
@@ -156,8 +190,10 @@ function Header({ user, onLogout, onMenuClick }) {
 
             {/* Right Section */}
             <div className="flex items-center gap-3">
+
                 {/* User Profile */}
                 <div className="relative" ref={profileRef}>
+
                     <button
                         type="button"
                         onClick={() => setShowProfile((prev) => !prev)}
@@ -179,14 +215,19 @@ function Header({ user, onLogout, onMenuClick }) {
 
                         <ChevronDown
                             size={16}
-                            className={`hidden text-zinc-400 transition-transform sm:block ${showProfile ? "rotate-180" : ""
-                                }`}
+                            className={`hidden text-zinc-400 transition-transform sm:block ${
+                                showProfile ? "rotate-180" : ""
+                            }`}
                         />
                     </button>
 
+                    {/* Profile Dropdown */}
                     {showProfile && (
                         <div className="absolute right-0 top-14 z-50 w-60 rounded-2xl border border-pink-200 bg-white p-2 shadow-2xl shadow-pink-500/10 backdrop-blur-xl">
+
+                            {/* User Information */}
                             <div className="border-b border-pink-100 bg-pink-50/40 rounded-xl px-3 py-2.5">
+
                                 <p className="text-sm font-semibold text-zinc-900">
                                     {fullName}
                                 </p>
@@ -200,14 +241,26 @@ function Header({ user, onLogout, onMenuClick }) {
                                 </span>
                             </div>
 
+                            {/* Landing Page */}
+                            <button
+                                type="button"
+                                onClick={handleVisitLandingPage}
+                                className="mt-2 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-zinc-600 transition hover:bg-pink-50 hover:text-pink-700"
+                            >
+                                <Globe size={16} />
+                                Visit Website
+                            </button>
+
+                            {/* Sign Out */}
                             <button
                                 type="button"
                                 onClick={handleLogout}
-                                className="mt-2 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-pink-600 transition hover:bg-pink-50 hover:text-pink-700"
+                                className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-pink-600 transition hover:bg-pink-50 hover:text-pink-700"
                             >
                                 <LogOut size={16} />
                                 Sign Out
                             </button>
+
                         </div>
                     )}
                 </div>

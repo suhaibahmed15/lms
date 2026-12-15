@@ -1,10 +1,11 @@
-using LMS.Domain.Entities;
+﻿using LMS.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace LMS.Infrastructure.Data.Configurations;
 
-public class AITokenUsageLogConfiguration : IEntityTypeConfiguration<AITokenUsageLog>
+public class AITokenUsageLogConfiguration
+    : IEntityTypeConfiguration<AITokenUsageLog>
 {
     public void Configure(EntityTypeBuilder<AITokenUsageLog> builder)
     {
@@ -12,29 +13,33 @@ public class AITokenUsageLogConfiguration : IEntityTypeConfiguration<AITokenUsag
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.FeatureKey)
+        builder.Property(x => x.Model)
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(100);
 
-        builder.Property(x => x.ModelName)
-            .IsRequired()
-            .HasMaxLength(150);
+        builder.Property(x => x.PromptTokens)
+            .HasDefaultValue(0);
 
-        builder.Property(x => x.ErrorMessage)
-            .HasMaxLength(500);
+        builder.Property(x => x.CompletionTokens)
+            .HasDefaultValue(0);
+
+        builder.Property(x => x.TotalTokens)
+            .HasDefaultValue(0);
 
         builder.HasOne(x => x.User)
-            .WithMany()
+            .WithMany(x => x.AITokenUsageLogs)
             .HasForeignKey(x => x.UserId)
-            .OnDelete(DeleteBehavior.NoAction);
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(x => x.Conversation)
-            .WithMany(c => c.TokenUsageLogs)
+            .WithMany(x => x.TokenUsageLogs)
             .HasForeignKey(x => x.ConversationId)
             .OnDelete(DeleteBehavior.SetNull);
 
         builder.HasIndex(x => x.UserId);
-        builder.HasIndex(x => x.FeatureKey);
-        builder.HasIndex(x => x.CreatedAt);
+
+        builder.HasIndex(x => x.ConversationId);
+
+        builder.HasQueryFilter(x => !x.IsDeleted);
     }
 }

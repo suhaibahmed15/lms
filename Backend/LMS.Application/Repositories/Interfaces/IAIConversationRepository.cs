@@ -1,15 +1,26 @@
+
 using LMS.Domain.Entities;
 
 namespace LMS.Application.Repositories.Interfaces;
 
 public interface IAIConversationRepository
 {
+    Task AddConversationAsync(AIConversation conversation);
+
+    Task<AIConversation?> GetConversationByIdAsync(
+        int conversationId,
+        int userId);
+
     Task<List<AIConversation>> GetUserConversationsAsync(int userId);
-    Task<AIConversation?> GetUserConversationByIdAsync(int conversationId, int userId);
-    Task<AIConversation> CreateConversationAsync(AIConversation conversation);
-    Task<List<AIChatMessage>> GetConversationMessagesAsync(int conversationId);
-    Task<List<AIChatMessage>> GetRecentContextMessagesAsync(int conversationId, int count = 12);
-    Task<AIChatMessage> AddMessageAsync(AIChatMessage message);
-    Task UpdateConversationAsync(AIConversation conversation);
+
+    Task<List<AIChatMessage>> GetLatestMessagesAsync(
+        int conversationId,
+        int userId,
+        int limit = 15);
+
+    Task AddMessageAsync(AIChatMessage message);
+
+    Task AddTokenUsageAsync(AITokenUsageLog usageLog);
+
     Task SaveChangesAsync();
 }

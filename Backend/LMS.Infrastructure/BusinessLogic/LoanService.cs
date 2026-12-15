@@ -52,6 +52,11 @@ public class LoanService : ILoanService
         {
             targetCustomerId = customerId;
         }
+        else
+        {
+            throw new UnauthorizedAccessException(
+                "You are not authorized to view loans.");
+        }
 
         var (items, total) = await _repository.GetPagedAsync(
             pageNumber, pageSize, search, statusKey, targetCustomerId, targetOfficerId);
@@ -233,7 +238,11 @@ public class LoanService : ILoanService
         }).ToList();
     }
 
-    private static void ValidateLoanAccess(int userId, string roleKey, Loan loan)
+
+    private static void ValidateLoanAccess(
+        int userId,
+        string roleKey,
+        Loan loan)
     {
         if (roleKey == "ADMIN" || roleKey == "MANAGER")
             return;
@@ -241,23 +250,51 @@ public class LoanService : ILoanService
         if (roleKey == "CUSTOMER")
         {
             if (loan.BorrowerUserId != userId)
-                throw new UnauthorizedAccessException("You can only access your own loans.");
+            {
+                throw new UnauthorizedAccessException(
+                    "You can only access your own loans.");
+            }
+
             return;
         }
 
         if (roleKey == "OFFICER" || roleKey == "LOAN_OFFICER")
         {
-            if (loan.LoanApplication != null &&
-                loan.LoanApplication.AssignedToUserId != userId &&
-                loan.LoanApplication.AssignedToUserId != null)
+            if (loan.LoanApplication == null ||
+                loan.LoanApplication.AssignedToUserId != userId)
             {
-                throw new UnauthorizedAccessException("You can only access loans assigned to you.");
+                throw new UnauthorizedAccessException(
+                    "You can only access loans assigned to you.");
             }
+
             return;
         }
 
-        throw new UnauthorizedAccessException("You are not authorized to view this loan.");
+        throw new UnauthorizedAccessException(
+            "You are not authorized to view this loan.");
     }
+
+    // AI-only method: retrieves existing repayment schedules without creating records.
+    public async Task<List<LoanScheduleItemDto>> GetExistingRepaymentScheduleAsync(
+        int userId,
+        int loanId)
+    {
+        var (roleKey, _) = await GetValidatedUserAsync(userId);
+
+        var loan = await _repository.GetByIdAsync(loanId);
+        if (loan == null)
+            throw new KeyNotFoundException("Loan not found.");
+
+        // Apply the same role-based access validation as the existing LMS API.
+        ValidateLoanAccess(userId, roleKey, loan);
+
+        // This repository method only reads existing records.
+        var schedules = await _repository.GetExistingRepaymentScheduleAsync(loanId);
+
+        return schedules.Select(MapScheduleDto).ToList();
+    }
+
+
 
     private static LoanResponseDto MapToResponseDto(Loan l)
     {

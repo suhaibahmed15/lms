@@ -1,3 +1,4 @@
+
 using LMS.Application.Repositories.Interfaces;
 using LMS.Domain.Entities;
 using LMS.Infrastructure.Data;
@@ -102,6 +103,7 @@ public class LoanRepository : ILoanRepository
             .FirstOrDefaultAsync(l => l.Id == loanId && !l.IsDeleted);
     }
 
+    // Existing method: preserves current LMS behavior.
     public async Task<List<RepaymentSchedule>> GetRepaymentScheduleAsync(int loanId)
     {
         var existing = await _context.RepaymentSchedules
@@ -160,6 +162,19 @@ public class LoanRepository : ILoanRepository
         return await _context.RepaymentSchedules
             .AsNoTracking()
             .Include(rs => rs.Status)
+            .Where(rs => rs.LoanId == loanId && !rs.IsDeleted)
+            .OrderBy(rs => rs.InstallmentNumber)
+            .ToListAsync();
+    }
+
+    // New AI-safe method: retrieves existing schedules only.
+    // It never creates, updates, or deletes database records.
+    public async Task<List<RepaymentSchedule>> GetExistingRepaymentScheduleAsync(int loanId)
+    {
+        return await _context.RepaymentSchedules
+            .AsNoTracking()
+            .Include(rs => rs.Status)
+            .Include(rs => rs.PenaltyTransactions.Where(pt => !pt.IsDeleted))
             .Where(rs => rs.LoanId == loanId && !rs.IsDeleted)
             .OrderBy(rs => rs.InstallmentNumber)
             .ToListAsync();

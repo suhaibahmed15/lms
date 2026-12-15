@@ -1,0 +1,7 @@
+﻿LMS Repayment Policy
+
+1. Customers must pay their monthly installments before the due date.
+2. A one-week grace period is allowed after the due date.
+3. After the grace period, a 2 percent late payment charge applies.
+4. If payment remains unpaid, an additional 0.5 percent rate applies to that monthly installment.
+5. Customers can view their repayment schedules through the Loan Management System.

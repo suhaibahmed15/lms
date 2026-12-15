@@ -1,3 +1,4 @@
+
 import {
     BrowserRouter,
     Routes,
@@ -23,6 +24,7 @@ import Unauthorized from "./pages/Unauthorized";
 import NotFound from "./pages/NotFound";
 import ServerError from "./pages/ServerError";
 import Dashboard from "./pages/Dashboard";
+import AIChat from "./pages/AIChat";
 import Roles from "./pages/Roles";
 import Menus from "./pages/Menus";
 import Users from "./pages/Users";
@@ -47,18 +49,24 @@ import OverduePenalties from "./pages/OverduePenalties";
 
 // Services & Utilities
 import { APP_ERROR_REDIRECT_EVENT } from "./services/api";
+
 import {
     AUTH_CHANGED_EVENT,
     isAuthenticated,
     setAuthSession
 } from "./utils/auth";
 
+
 function AuthPage({ onAuthChange, initialMode }) {
     const [searchParams] = useSearchParams();
+
     const mode = searchParams.get("mode");
     const redirectParam = searchParams.get("redirect");
+
     const safeRedirect =
-        redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")
+        redirectParam &&
+        redirectParam.startsWith("/") &&
+        !redirectParam.startsWith("//")
             ? redirectParam
             : "/dashboard";
 
@@ -66,8 +74,10 @@ function AuthPage({ onAuthChange, initialMode }) {
         if (initialMode === "signup" || mode === "signup") {
             return false;
         }
+
         return true;
     });
+
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -92,13 +102,19 @@ function AuthPage({ onAuthChange, initialMode }) {
         <AuthSwitch
             initialSignUp={!showLogin}
             onLoginSuccess={handleLoginSuccess}
-            onModeChange={(nextMode) => setShowLogin(nextMode !== "signup")}
+            onModeChange={(nextMode) =>
+                setShowLogin(nextMode !== "signup")
+            }
         />
     );
 }
 
+
 function AppRoutes() {
-    const [authenticated, setAuthenticated] = useState(() => isAuthenticated());
+    const [authenticated, setAuthenticated] = useState(
+        () => isAuthenticated()
+    );
+
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -108,28 +124,67 @@ function AppRoutes() {
 
         const handleErrorRedirect = (event) => {
             const { path, state } = event.detail || {};
+
             if (path) {
-                navigate(path, { replace: true, state });
+                navigate(path, {
+                    replace: true,
+                    state
+                });
             }
         };
 
-        window.addEventListener(AUTH_CHANGED_EVENT, syncAuthState);
-        window.addEventListener("storage", syncAuthState);
-        window.addEventListener(APP_ERROR_REDIRECT_EVENT, handleErrorRedirect);
+        window.addEventListener(
+            AUTH_CHANGED_EVENT,
+            syncAuthState
+        );
+
+        window.addEventListener(
+            "storage",
+            syncAuthState
+        );
+
+        window.addEventListener(
+            APP_ERROR_REDIRECT_EVENT,
+            handleErrorRedirect
+        );
 
         return () => {
-            window.removeEventListener(AUTH_CHANGED_EVENT, syncAuthState);
-            window.removeEventListener("storage", syncAuthState);
-            window.removeEventListener(APP_ERROR_REDIRECT_EVENT, handleErrorRedirect);
+            window.removeEventListener(
+                AUTH_CHANGED_EVENT,
+                syncAuthState
+            );
+
+            window.removeEventListener(
+                "storage",
+                syncAuthState
+            );
+
+            window.removeEventListener(
+                APP_ERROR_REDIRECT_EVENT,
+                handleErrorRedirect
+            );
         };
     }, [navigate]);
 
     return (
         <Routes>
-            {/* Public Website Landing Page - Default Root Route */}
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/home" element={<LandingPage />} />
-            <Route path="/landing" element={<LandingPage />} />
+
+            {/* Public Website Landing Page */}
+            <Route
+                path="/"
+                element={<LandingPage />}
+            />
+
+            <Route
+                path="/home"
+                element={<LandingPage />}
+            />
+
+            <Route
+                path="/landing"
+                element={<LandingPage />}
+            />
+
 
             {/* Public Authentication Routes */}
             <Route
@@ -137,121 +192,402 @@ function AppRoutes() {
                 element={
                     authenticated
                         ? <Navigate to="/dashboard" replace />
-                        : <AuthPage onAuthChange={setAuthenticated} />
+                        : (
+                            <AuthPage
+                                onAuthChange={setAuthenticated}
+                            />
+                        )
                 }
             />
+
             <Route
                 path="/signup"
                 element={
                     authenticated
                         ? <Navigate to="/dashboard" replace />
-                        : <AuthPage onAuthChange={setAuthenticated} initialMode="signup" />
+                        : (
+                            <AuthPage
+                                onAuthChange={setAuthenticated}
+                                initialMode="signup"
+                            />
+                        )
                 }
             />
+
             <Route
                 path="/register"
                 element={
                     authenticated
                         ? <Navigate to="/dashboard" replace />
-                        : <AuthPage onAuthChange={setAuthenticated} initialMode="signup" />
+                        : (
+                            <AuthPage
+                                onAuthChange={setAuthenticated}
+                                initialMode="signup"
+                            />
+                        )
                 }
             />
 
-            {/* System Error & Status Pages */}
-            <Route path="/unauthorized" element={<Unauthorized />} />
-            <Route path="/error" element={<ServerError />} />
-            <Route path="/404" element={<NotFound />} />
-            <Route path="/not-found" element={<NotFound />} />
 
-            {/* Protected Management Routes - Wrapped so all authenticated views work */}
-            <Route element={<ProtectedRoute authenticated={authenticated} />}>
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/roles" element={<Roles />} />
-                <Route path="/access-management" element={<Roles />} />
-                <Route path="/menus" element={<Menus />} />
-                <Route path="/menu-settings" element={<Menus />} />
-                <Route path="/users" element={<Users />} />
-                <Route path="/user-management" element={<Users />} />
-                <Route path="/users-management" element={<Users />} />
-                <Route path="/user-menus" element={<UserMenus />} />
-                <Route path="/user-permissions" element={<UserPermissions />} />
-                <Route path="/permissions" element={<Permissions />} />
-                <Route path="/role-menus" element={<RoleMenus />} />
-                <Route path="/role-permissions" element={<RolePermissions />} />
-                <Route path="/loan-types" element={<LoanTypes />} />
-                <Route path="/loan-products" element={<LoanTypes />} />
+            {/* System Error & Status Pages */}
+            <Route
+                path="/unauthorized"
+                element={<Unauthorized />}
+            />
+
+            <Route
+                path="/error"
+                element={<ServerError />}
+            />
+
+            <Route
+                path="/404"
+                element={<NotFound />}
+            />
+
+            <Route
+                path="/not-found"
+                element={<NotFound />}
+            />
+
+
+            {/* Protected Management Routes */}
+            <Route
+                element={
+                    <ProtectedRoute
+                        authenticated={authenticated}
+                    />
+                }
+            >
+
+                {/* Dashboard */}
+                <Route
+                    path="/dashboard"
+                    element={<Dashboard />}
+                />
+
+                {/* AI Chat */}
+                <Route
+                    path="/ai-chat"
+                    element={<AIChat />}
+                />
+
+
+                {/* User & Access Management */}
+                <Route
+                    path="/roles"
+                    element={<Roles />}
+                />
+
+                <Route
+                    path="/access-management"
+                    element={<Roles />}
+                />
+
+                <Route
+                    path="/menus"
+                    element={<Menus />}
+                />
+
+                <Route
+                    path="/menu-settings"
+                    element={<Menus />}
+                />
+
+                <Route
+                    path="/users"
+                    element={<Users />}
+                />
+
+                <Route
+                    path="/user-management"
+                    element={<Users />}
+                />
+
+                <Route
+                    path="/users-management"
+                    element={<Users />}
+                />
+
+                <Route
+                    path="/user-menus"
+                    element={<UserMenus />}
+                />
+
+                <Route
+                    path="/user-permissions"
+                    element={<UserPermissions />}
+                />
+
+                <Route
+                    path="/permissions"
+                    element={<Permissions />}
+                />
+
+                <Route
+                    path="/role-menus"
+                    element={<RoleMenus />}
+                />
+
+                <Route
+                    path="/role-permissions"
+                    element={<RolePermissions />}
+                />
+
+                <Route
+                    path="/loan-types"
+                    element={<LoanTypes />}
+                />
+
+                <Route
+                    path="/loan-products"
+                    element={<LoanTypes />}
+                />
+
 
                 {/* Loans & Portfolio */}
-                <Route path="/loans" element={<Loans />} />
-                <Route path="/loans/all" element={<Loans />} />
-                <Route path="/loans/list" element={<Loans />} />
-                <Route path="/active-loans" element={<Loans />} />
-                <Route path="/loans/active" element={<Loans />} />
-                <Route path="/loan-management" element={<Loans />} />
-                <Route path="/my-loans" element={<Loans />} />
-                <Route path="/loans/my-loans" element={<Loans />} />
+                <Route
+                    path="/loans"
+                    element={<Loans />}
+                />
 
-                {/* Applications & Processing - Dedicated Views */}
-                <Route path="/loans/applications" element={<LoanApplications />} />
-                <Route path="/loan-applications" element={<LoanApplications />} />
-                <Route path="/applications" element={<LoanApplications />} />
-                <Route path="/apply" element={<LoanApplications />} />
+                <Route
+                    path="/loans/all"
+                    element={<Loans />}
+                />
 
-                {/* Application Assignments - Dedicated Assignment Desk */}
-                <Route path="/application-assignments" element={<ApplicationAssignments />} />
-                <Route path="/loans/assignments" element={<ApplicationAssignments />} />
+                <Route
+                    path="/loans/list"
+                    element={<Loans />}
+                />
 
-                {/* Loan Approvals - Dedicated Underwriting & Approval Desk */}
-                <Route path="/loan-approvals" element={<LoanApprovals />} />
-                <Route path="/loans/approvals" element={<LoanApprovals />} />
-                <Route path="/loan-processing" element={<LoanApprovals />} />
-                <Route path="/loans/processing" element={<LoanApprovals />} />
+                <Route
+                    path="/active-loans"
+                    element={<Loans />}
+                />
+
+                <Route
+                    path="/loans/active"
+                    element={<Loans />}
+                />
+
+                <Route
+                    path="/loan-management"
+                    element={<Loans />}
+                />
+
+                <Route
+                    path="/my-loans"
+                    element={<Loans />}
+                />
+
+                <Route
+                    path="/loans/my-loans"
+                    element={<Loans />}
+                />
+
+
+                {/* Applications & Processing */}
+                <Route
+                    path="/loans/applications"
+                    element={<LoanApplications />}
+                />
+
+                <Route
+                    path="/loan-applications"
+                    element={<LoanApplications />}
+                />
+
+                <Route
+                    path="/applications"
+                    element={<LoanApplications />}
+                />
+
+                <Route
+                    path="/apply"
+                    element={<LoanApplications />}
+                />
+
+
+                {/* Application Assignments */}
+                <Route
+                    path="/application-assignments"
+                    element={<ApplicationAssignments />}
+                />
+
+                <Route
+                    path="/loans/assignments"
+                    element={<ApplicationAssignments />}
+                />
+
+
+                {/* Loan Approvals */}
+                <Route
+                    path="/loan-approvals"
+                    element={<LoanApprovals />}
+                />
+
+                <Route
+                    path="/loans/approvals"
+                    element={<LoanApprovals />}
+                />
+
+                <Route
+                    path="/loan-processing"
+                    element={<LoanApprovals />}
+                />
+
+                <Route
+                    path="/loans/processing"
+                    element={<LoanApprovals />}
+                />
+
 
                 {/* Documents */}
-                <Route path="/loan-documents" element={<LoanDocuments />} />
-                <Route path="/loans/documents" element={<LoanDocuments />} />
-                <Route path="/documents" element={<LoanDocuments />} />
+                <Route
+                    path="/loan-documents"
+                    element={<LoanDocuments />}
+                />
+
+                <Route
+                    path="/loans/documents"
+                    element={<LoanDocuments />}
+                />
+
+                <Route
+                    path="/documents"
+                    element={<LoanDocuments />}
+                />
+
 
                 {/* Guarantors */}
-                <Route path="/loan-guarantors" element={<LoanGuarantors />} />
-                <Route path="/loans/guarantors" element={<LoanGuarantors />} />
-                <Route path="/guarantors" element={<LoanGuarantors />} />
+                <Route
+                    path="/loan-guarantors"
+                    element={<LoanGuarantors />}
+                />
 
-                {/* Repayment Schedules - Dedicated Child Page */}
-                <Route path="/repayment-schedules" element={<RepaymentSchedules />} />
-                <Route path="/schedules" element={<RepaymentSchedules />} />
-                <Route path="/loans/schedules" element={<RepaymentSchedules />} />
-                <Route path="/repayment-management" element={<RepaymentSchedules />} />
+                <Route
+                    path="/loans/guarantors"
+                    element={<LoanGuarantors />}
+                />
 
-                {/* Repayments (Transactions & Receipts) - Dedicated Child Page */}
-                <Route path="/repayments" element={<Repayments />} />
-                <Route path="/loans/repayments" element={<Repayments />} />
-                <Route path="/payments" element={<Repayments />} />
-                <Route path="/loans/payments" element={<Repayments />} />
+                <Route
+                    path="/guarantors"
+                    element={<LoanGuarantors />}
+                />
+
+
+                {/* Repayment Schedules */}
+                <Route
+                    path="/repayment-schedules"
+                    element={<RepaymentSchedules />}
+                />
+
+                <Route
+                    path="/schedules"
+                    element={<RepaymentSchedules />}
+                />
+
+                <Route
+                    path="/loans/schedules"
+                    element={<RepaymentSchedules />}
+                />
+
+                <Route
+                    path="/repayment-management"
+                    element={<RepaymentSchedules />}
+                />
+
+
+                {/* Repayments */}
+                <Route
+                    path="/repayments"
+                    element={<Repayments />}
+                />
+
+                <Route
+                    path="/loans/repayments"
+                    element={<Repayments />}
+                />
+
+                <Route
+                    path="/payments"
+                    element={<Repayments />}
+                />
+
+                <Route
+                    path="/loans/payments"
+                    element={<Repayments />}
+                />
+
 
                 {/* Reports */}
-                <Route path="/reports" element={<Reports />} />
-                <Route path="/reports/loans" element={<Reports />} />
-                <Route path="/reports/repayments" element={<Reports />} />
+                <Route
+                    path="/reports"
+                    element={<Reports />}
+                />
+
+                <Route
+                    path="/reports/loans"
+                    element={<Reports />}
+                />
+
+                <Route
+                    path="/reports/repayments"
+                    element={<Reports />}
+                />
+
 
                 {/* Statuses */}
-                <Route path="/statuses" element={<Statuses />} />
-                <Route path="/status" element={<Statuses />} />
-                <Route path="/workflow-statuses" element={<Statuses />} />
+                <Route
+                    path="/statuses"
+                    element={<Statuses />}
+                />
+
+                <Route
+                    path="/status"
+                    element={<Statuses />}
+                />
+
+                <Route
+                    path="/workflow-statuses"
+                    element={<Statuses />}
+                />
+
 
                 {/* Late Payment & Overdue Penalty Management */}
-                <Route path="/late-payment-policies" element={<LatePaymentPolicies />} />
-                <Route path="/overdue-penalties" element={<OverduePenalties />} />
+                <Route
+                    path="/late-payment-policies"
+                    element={<LatePaymentPolicies />}
+                />
 
-                {/* Catch unknown URLs for logged-in users cleanly inside RouteDispatcher -> NotFound */}
-                {authenticated && <Route path="*" element={<RouteDispatcher />} />}
+                <Route
+                    path="/overdue-penalties"
+                    element={<OverduePenalties />}
+                />
+
+
+                {/* Catch unknown URLs for logged-in users */}
+                {authenticated && (
+                    <Route
+                        path="*"
+                        element={<RouteDispatcher />}
+                    />
+                )}
+
             </Route>
 
-            {/* Unauthenticated / unmatched fallback: show 404 Not Found page */}
-            <Route path="*" element={<NotFound />} />
+
+            {/* Unauthenticated / unmatched fallback */}
+            <Route
+                path="*"
+                element={<NotFound />}
+            />
+
         </Routes>
     );
 }
+
 
 function App() {
     return (

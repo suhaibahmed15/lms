@@ -11,6 +11,7 @@ const MainLayoutContext = createContext(false);
 const SIDEBAR_COLLAPSED_KEY = "lms_sidebar_collapsed";
 
 const ROUTE_MENU_REQUIREMENTS = {
+    "/ai-chat": ["/ai-chat"],
     "/users": ["/users"],
     "/user-management": ["/users"],
     "/users-management": ["/users"],

@@ -1,3 +1,4 @@
+
 using LMS.Application.Repositories.Interfaces;
 using LMS.Domain.Entities;
 using LMS.Infrastructure.Data;
@@ -14,64 +15,69 @@ public class AIConversationRepository : IAIConversationRepository
         _context = context;
     }
 
-    public async Task<List<AIConversation>> GetUserConversationsAsync(int userId)
-    {
-        return await _context.AIConversations
-            .AsNoTracking()
-            .Include(c => c.Messages.Where(m => !m.IsDeleted))
-            .Where(c => c.UserId == userId && !c.IsDeleted)
-            .OrderByDescending(c => c.UpdatedAt ?? c.CreatedAt)
-            .ToListAsync();
-    }
-
-    public async Task<AIConversation?> GetUserConversationByIdAsync(int conversationId, int userId)
-    {
-        return await _context.AIConversations
-            .FirstOrDefaultAsync(c => c.Id == conversationId && c.UserId == userId && !c.IsDeleted);
-    }
-
-    public async Task<AIConversation> CreateConversationAsync(AIConversation conversation)
+    public async Task AddConversationAsync(AIConversation conversation)
     {
         await _context.AIConversations.AddAsync(conversation);
-        await _context.SaveChangesAsync();
-        return conversation;
     }
 
-    public async Task<List<AIChatMessage>> GetConversationMessagesAsync(int conversationId)
+    public async Task<AIConversation?> GetConversationByIdAsync(
+        int conversationId,
+        int userId)
     {
-        return await _context.AIChatMessages
+        return await _context.AIConversations
+            .Where(c =>
+                c.Id == conversationId &&
+                c.UserId == userId &&
+                !c.IsDeleted)
+            .Include(c => c.Messages.Where(m => !m.IsDeleted))
+                .ThenInclude(m => m.Sources.Where(s => !s.IsDeleted))
+            .FirstOrDefaultAsync();
+    }
+
+    public async Task<List<AIConversation>> GetUserConversationsAsync(
+        int userId)
+    {
+        return await _context.AIConversations
             .AsNoTracking()
-            .Where(m => m.ConversationId == conversationId && !m.IsDeleted)
-            .OrderBy(m => m.CreatedAt)
-            .ThenBy(m => m.Id)
+            .Where(c =>
+                c.UserId == userId &&
+                !c.IsDeleted)
+            .OrderByDescending(c => c.CreatedAt)
             .ToListAsync();
     }
 
-    public async Task<List<AIChatMessage>> GetRecentContextMessagesAsync(int conversationId, int count = 12)
+    public async Task<List<AIChatMessage>> GetLatestMessagesAsync(
+        int conversationId,
+        int userId,
+        int limit = 15)
     {
-        var recentDesc = await _context.AIChatMessages
+        if (limit < 1 || limit > 50)
+            throw new ArgumentException("Invalid message limit.");
+
+        var messages = await _context.AIChatMessages
             .AsNoTracking()
-            .Where(m => m.ConversationId == conversationId && !m.IsDeleted)
+            .Where(m =>
+                m.ConversationId == conversationId &&
+                m.Conversation.UserId == userId &&
+                !m.Conversation.IsDeleted &&
+                !m.IsDeleted)
             .OrderByDescending(m => m.CreatedAt)
-            .ThenByDescending(m => m.Id)
-            .Take(count)
+            .Take(limit)
             .ToListAsync();
 
-        recentDesc.Reverse();
-        return recentDesc;
+        return messages
+            .OrderBy(m => m.CreatedAt)
+            .ToList();
     }
 
-    public async Task<AIChatMessage> AddMessageAsync(AIChatMessage message)
+    public async Task AddMessageAsync(AIChatMessage message)
     {
         await _context.AIChatMessages.AddAsync(message);
-        await _context.SaveChangesAsync();
-        return message;
     }
 
-    public Task UpdateConversationAsync(AIConversation conversation)
+    public async Task AddTokenUsageAsync(AITokenUsageLog usageLog)
     {
-        _context.AIConversations.Update(conversation);
-        return Task.CompletedTask;
+        await _context.AITokenUsageLogs.AddAsync(usageLog);
     }
 
     public async Task SaveChangesAsync()

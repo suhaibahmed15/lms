@@ -1,9 +1,9 @@
 
 using LMS.Application;
-using LMS.Application.Authorization;
 using LMS.Infrastructure;
 using LMS.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -111,6 +111,35 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// Centralized Exception Handling
+app.UseExceptionHandler(errorApp =>
+{
+    errorApp.Run(async context =>
+    {
+        var exceptionFeature =
+            context.Features.Get<IExceptionHandlerFeature>();
+
+        var logger =
+            context.RequestServices.GetRequiredService<ILogger<Program>>();
+
+        logger.LogError(
+            exceptionFeature?.Error,
+            "Unhandled exception occurred while processing {Path}.",
+            context.Request.Path);
+
+        context.Response.StatusCode =
+            StatusCodes.Status500InternalServerError;
+
+        context.Response.ContentType = "application/json";
+
+        await context.Response.WriteAsJsonAsync(new
+        {
+            success = false,
+            message = "An unexpected server error occurred. Please try again later."
+        });
+    });
+});
 
 // CORS Middleware
 app.UseCors("AllowLMSClient");

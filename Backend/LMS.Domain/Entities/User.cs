@@ -42,5 +42,12 @@ public class User : BaseEntity
 
     public ICollection<LoanPenaltyTransaction> WaivedPenaltyTransactions { get; set; }
         = new List<LoanPenaltyTransaction>();
+
+
+    public ICollection<AIConversation> AIConversations { get; set; }
+    = new List<AIConversation>();
+
+    public ICollection<AITokenUsageLog> AITokenUsageLogs { get; set; }
+        = new List<AITokenUsageLog>();
 }
 

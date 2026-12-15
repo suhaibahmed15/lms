@@ -1,5 +1,8 @@
+
 import { useLocation } from "react-router-dom";
+
 import Dashboard from "../../pages/Dashboard";
+import AIChat from "../../pages/AIChat";
 import Roles from "../../pages/Roles";
 import Menus from "../../pages/Menus";
 import Users from "../../pages/Users";
@@ -26,6 +29,7 @@ import NotFound from "../../pages/NotFound";
 const EXACT_ALIAS_ROUTES = {
     "": Dashboard,
     "dashboard": Dashboard,
+    "ai-chat": AIChat,
     "late-payment-policies": LatePaymentPolicies,
     "overdue-penalties": OverduePenalties,
     "repayment-schedules": RepaymentSchedules,
@@ -51,9 +55,13 @@ const EXACT_ALIAS_ROUTES = {
 
 export default function RouteDispatcher() {
     const location = useLocation();
-    const path = (location.pathname || "").toLowerCase().replace(/^\/+|\/+$/g, "");
+
+    const path = (location.pathname || "")
+        .toLowerCase()
+        .replace(/^\/+|\/+$/g, "");
 
     const MatchedComponent = EXACT_ALIAS_ROUTES[path];
+
     if (MatchedComponent) {
         return <MatchedComponent />;
     }

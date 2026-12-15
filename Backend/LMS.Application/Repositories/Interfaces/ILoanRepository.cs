@@ -1,3 +1,4 @@
+
 using LMS.Domain.Entities;
 
 namespace LMS.Application.Repositories.Interfaces;
@@ -16,7 +17,11 @@ public interface ILoanRepository
 
     Task<Loan?> GetByIdWithDetailsAsync(int loanId);
 
+    // Existing method: preserves current LMS behavior.
     Task<List<RepaymentSchedule>> GetRepaymentScheduleAsync(int loanId);
+
+    // New method: retrieves existing schedules without creating records.
+    Task<List<RepaymentSchedule>> GetExistingRepaymentScheduleAsync(int loanId);
 
     Task<List<Repayment>> GetRepaymentHistoryAsync(int loanId);
 

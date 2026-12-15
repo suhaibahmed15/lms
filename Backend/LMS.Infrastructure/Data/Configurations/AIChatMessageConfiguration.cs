@@ -1,10 +1,11 @@
-using LMS.Domain.Entities;
+﻿using LMS.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace LMS.Infrastructure.Data.Configurations;
 
-public class AIChatMessageConfiguration : IEntityTypeConfiguration<AIChatMessage>
+public class AIChatMessageConfiguration
+    : IEntityTypeConfiguration<AIChatMessage>
 {
     public void Configure(EntityTypeBuilder<AIChatMessage> builder)
     {
@@ -14,20 +15,19 @@ public class AIChatMessageConfiguration : IEntityTypeConfiguration<AIChatMessage
 
         builder.Property(x => x.Role)
             .IsRequired()
-            .HasMaxLength(30);
+            .HasMaxLength(20);
 
-        builder.Property(x => x.Message)
+        builder.Property(x => x.Content)
             .IsRequired()
             .HasColumnType("nvarchar(max)");
 
-        builder.Property(x => x.ModelName)
-            .HasMaxLength(150);
-
         builder.HasOne(x => x.Conversation)
-            .WithMany(c => c.Messages)
+            .WithMany(x => x.Messages)
             .HasForeignKey(x => x.ConversationId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasIndex(x => new { x.ConversationId, x.CreatedAt });
+        builder.HasIndex(x => x.ConversationId);
+
+        builder.HasQueryFilter(x => !x.IsDeleted);
     }
 }

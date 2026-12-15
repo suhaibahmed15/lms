@@ -75,16 +75,6 @@ public static class DependencyInjection
     IRepaymentScheduleRepository,
     RepaymentScheduleRepository>();
 
-        // AI Module: Groq Client, Role-Scoped Data Access, AI Loan Assistant & Token Usage Auditing
-        services.AddHttpClient();
-        services.AddScoped<IAIPromptRepository, AIPromptRepository>();
-        services.AddScoped<IAIPromptService, AIPromptService>();
-        services.AddScoped<IAIConversationRepository, AIConversationRepository>();
-        services.AddScoped<IAITokenUsageRepository, AITokenUsageRepository>();
-        services.AddScoped<ILmsAIDataRepository, LmsAIDataRepository>();
-        services.AddScoped<IGroqClientService, GroqClientService>();
-        services.AddScoped<IAITokenUsageService, AITokenUsageService>();
-        services.AddScoped<IAILoanAssistantService, AILoanAssistantService>();
         services.AddScoped<IRepaymentScheduleService,RepaymentScheduleService>();
 
         services.AddScoped<IRepaymentRepository, RepaymentRepository>();
@@ -150,6 +140,32 @@ public static class DependencyInjection
         services.AddScoped<IAuthRepository, AuthRepository>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
+
+
+        // AI RAG document management
+        services.AddScoped<IAIDocumentRepository, AIDocumentRepository>();
+        services.AddScoped<IAIDocumentService, AIDocumentService>();
+
+        services.AddScoped<IAIDocumentTextExtractor, AIDocumentTextExtractor>();
+        services.AddScoped<IAIDocumentChunker, AIDocumentChunker>();
+
+        services.AddHttpClient<IAIEmbeddingService, OllamaEmbeddingService>();
+
+        services.AddHttpClient<IQdrantService, QdrantService>();
+        services.AddScoped<
+    IAIDocumentRetrievalService,
+    AIDocumentRetrievalService>();
+
+        services.AddHttpClient<IGroqChatService, GroqChatService>();
+
+        services.AddScoped<
+            IAIDocumentProcessingService,
+            AIDocumentProcessingService>();
+
+        services.AddScoped<IAIConversationRepository, AIConversationRepository>();
+        services.AddScoped<IAIChatService, AIChatService>();
+        services.AddScoped<IAILoanToolService, AILoanToolService>();
+        services.AddScoped<IAIConversationService, AIConversationService>();
         // Register repository implementations here as each module is implemented.
         return services;
     }

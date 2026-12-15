@@ -1,0 +1,1270 @@
+Folder PATH listing
+Volume serial number is 7417-17B4
+C:.
+|   .gitignore
+|   backend-structure.txt
+|   LMS.sln
+|   LMS_Backend_Project_Specification.md
+|   README.md
+|   
++---LMS.API
+|   |   appsettings.Development.json
+|   |   appsettings.json
+|   |   LMS.API.csproj
+|   |   LMS.API.csproj.Backup.tmp
+|   |   LMS.API.csproj.user
+|   |   LMS.API.http
+|   |   Program.cs
+|   |   
+|   +---bin
+|   |   +---Debug
+|   |   |   \---net8.0
+|   |   |       |   appsettings.Development.json
+|   |   |       |   appsettings.json
+|   |   |       |   Azure.Core.dll
+|   |   |       |   Azure.Identity.dll
+|   |   |       |   Humanizer.dll
+|   |   |       |   LMS.API.deps.json
+|   |   |       |   LMS.API.dll
+|   |   |       |   LMS.API.exe
+|   |   |       |   LMS.API.pdb
+|   |   |       |   LMS.API.runtimeconfig.json
+|   |   |       |   LMS.API.staticwebassets.endpoints.json
+|   |   |       |   LMS.API.staticwebassets.runtime.json
+|   |   |       |   LMS.Application.dll
+|   |   |       |   LMS.Application.pdb
+|   |   |       |   LMS.Domain.dll
+|   |   |       |   LMS.Domain.pdb
+|   |   |       |   LMS.Infrastructure.dll
+|   |   |       |   LMS.Infrastructure.pdb
+|   |   |       |   Microsoft.AspNetCore.Authentication.JwtBearer.dll
+|   |   |       |   Microsoft.AspNetCore.Cryptography.Internal.dll
+|   |   |       |   Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+|   |   |       |   Microsoft.Bcl.AsyncInterfaces.dll
+|   |   |       |   Microsoft.CodeAnalysis.CSharp.dll
+|   |   |       |   Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+|   |   |       |   Microsoft.CodeAnalysis.dll
+|   |   |       |   Microsoft.CodeAnalysis.Workspaces.dll
+|   |   |       |   Microsoft.Data.SqlClient.dll
+|   |   |       |   Microsoft.EntityFrameworkCore.Abstractions.dll
+|   |   |       |   Microsoft.EntityFrameworkCore.Design.dll
+|   |   |       |   Microsoft.EntityFrameworkCore.dll
+|   |   |       |   Microsoft.EntityFrameworkCore.Relational.dll
+|   |   |       |   Microsoft.EntityFrameworkCore.SqlServer.dll
+|   |   |       |   Microsoft.Extensions.Caching.Memory.dll
+|   |   |       |   Microsoft.Extensions.DependencyInjection.Abstractions.dll
+|   |   |       |   Microsoft.Extensions.DependencyInjection.dll
+|   |   |       |   Microsoft.Extensions.DependencyModel.dll
+|   |   |       |   Microsoft.Extensions.Identity.Core.dll
+|   |   |       |   Microsoft.Extensions.Logging.Abstractions.dll
+|   |   |       |   Microsoft.Extensions.Logging.dll
+|   |   |       |   Microsoft.Extensions.Options.dll
+|   |   |       |   Microsoft.Identity.Client.dll
+|   |   |       |   Microsoft.Identity.Client.Extensions.Msal.dll
+|   |   |       |   Microsoft.IdentityModel.Abstractions.dll
+|   |   |       |   Microsoft.IdentityModel.JsonWebTokens.dll
+|   |   |       |   Microsoft.IdentityModel.Logging.dll
+|   |   |       |   Microsoft.IdentityModel.Protocols.dll
+|   |   |       |   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+|   |   |       |   Microsoft.IdentityModel.Tokens.dll
+|   |   |       |   Microsoft.OpenApi.dll
+|   |   |       |   Microsoft.SqlServer.Server.dll
+|   |   |       |   Microsoft.Win32.SystemEvents.dll
+|   |   |       |   Mono.TextTemplating.dll
+|   |   |       |   Swashbuckle.AspNetCore.Swagger.dll
+|   |   |       |   Swashbuckle.AspNetCore.SwaggerGen.dll
+|   |   |       |   Swashbuckle.AspNetCore.SwaggerUI.dll
+|   |   |       |   System.ClientModel.dll
+|   |   |       |   System.CodeDom.dll
+|   |   |       |   System.Composition.AttributedModel.dll
+|   |   |       |   System.Composition.Convention.dll
+|   |   |       |   System.Composition.Hosting.dll
+|   |   |       |   System.Composition.Runtime.dll
+|   |   |       |   System.Composition.TypedParts.dll
+|   |   |       |   System.Configuration.ConfigurationManager.dll
+|   |   |       |   System.Drawing.Common.dll
+|   |   |       |   System.IdentityModel.Tokens.Jwt.dll
+|   |   |       |   System.Memory.Data.dll
+|   |   |       |   System.Runtime.Caching.dll
+|   |   |       |   System.Security.Cryptography.ProtectedData.dll
+|   |   |       |   System.Security.Permissions.dll
+|   |   |       |   System.Windows.Extensions.dll
+|   |   |       |   
+|   |   |       +---cs
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---de
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---es
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---fr
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---it
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---ja
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---ko
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---pl
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---pt-BR
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---ru
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---runtimes
+|   |   |       |   +---unix
+|   |   |       |   |   \---lib
+|   |   |       |   |       \---net6.0
+|   |   |       |   |               Microsoft.Data.SqlClient.dll
+|   |   |       |   |               System.Drawing.Common.dll
+|   |   |       |   |               
+|   |   |       |   +---win
+|   |   |       |   |   \---lib
+|   |   |       |   |       \---net6.0
+|   |   |       |   |               Microsoft.Data.SqlClient.dll
+|   |   |       |   |               Microsoft.Win32.SystemEvents.dll
+|   |   |       |   |               System.Drawing.Common.dll
+|   |   |       |   |               System.Runtime.Caching.dll
+|   |   |       |   |               System.Security.Cryptography.ProtectedData.dll
+|   |   |       |   |               System.Windows.Extensions.dll
+|   |   |       |   |               
+|   |   |       |   +---win-arm
+|   |   |       |   |   \---native
+|   |   |       |   |           Microsoft.Data.SqlClient.SNI.dll
+|   |   |       |   |           
+|   |   |       |   +---win-arm64
+|   |   |       |   |   \---native
+|   |   |       |   |           Microsoft.Data.SqlClient.SNI.dll
+|   |   |       |   |           
+|   |   |       |   +---win-x64
+|   |   |       |   |   \---native
+|   |   |       |   |           Microsoft.Data.SqlClient.SNI.dll
+|   |   |       |   |           
+|   |   |       |   \---win-x86
+|   |   |       |       \---native
+|   |   |       |               Microsoft.Data.SqlClient.SNI.dll
+|   |   |       |               
+|   |   |       +---tr
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       +---zh-Hans
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.resources.dll
+|   |   |       |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |       |       
+|   |   |       \---zh-Hant
+|   |   |               Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |   |               Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |   |               Microsoft.CodeAnalysis.resources.dll
+|   |   |               Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |   |               
+|   |   \---Release
+|   |       \---net8.0
+|   |           |   appsettings.Development.json
+|   |           |   appsettings.json
+|   |           |   Azure.Core.dll
+|   |           |   Azure.Identity.dll
+|   |           |   Humanizer.dll
+|   |           |   LMS.API.deps.json
+|   |           |   LMS.API.dll
+|   |           |   LMS.API.exe
+|   |           |   LMS.API.pdb
+|   |           |   LMS.API.runtimeconfig.json
+|   |           |   LMS.API.staticwebassets.endpoints.json
+|   |           |   LMS.API.staticwebassets.runtime.json
+|   |           |   LMS.Application.dll
+|   |           |   LMS.Application.pdb
+|   |           |   LMS.Domain.dll
+|   |           |   LMS.Domain.pdb
+|   |           |   LMS.Infrastructure.dll
+|   |           |   LMS.Infrastructure.pdb
+|   |           |   Microsoft.AspNetCore.Authentication.JwtBearer.dll
+|   |           |   Microsoft.AspNetCore.Cryptography.Internal.dll
+|   |           |   Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+|   |           |   Microsoft.Bcl.AsyncInterfaces.dll
+|   |           |   Microsoft.CodeAnalysis.CSharp.dll
+|   |           |   Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+|   |           |   Microsoft.CodeAnalysis.dll
+|   |           |   Microsoft.CodeAnalysis.Workspaces.dll
+|   |           |   Microsoft.Data.SqlClient.dll
+|   |           |   Microsoft.EntityFrameworkCore.Abstractions.dll
+|   |           |   Microsoft.EntityFrameworkCore.Design.dll
+|   |           |   Microsoft.EntityFrameworkCore.dll
+|   |           |   Microsoft.EntityFrameworkCore.Relational.dll
+|   |           |   Microsoft.EntityFrameworkCore.SqlServer.dll
+|   |           |   Microsoft.Extensions.Caching.Memory.dll
+|   |           |   Microsoft.Extensions.DependencyInjection.Abstractions.dll
+|   |           |   Microsoft.Extensions.DependencyInjection.dll
+|   |           |   Microsoft.Extensions.DependencyModel.dll
+|   |           |   Microsoft.Extensions.Identity.Core.dll
+|   |           |   Microsoft.Extensions.Logging.Abstractions.dll
+|   |           |   Microsoft.Extensions.Logging.dll
+|   |           |   Microsoft.Extensions.Options.dll
+|   |           |   Microsoft.Identity.Client.dll
+|   |           |   Microsoft.Identity.Client.Extensions.Msal.dll
+|   |           |   Microsoft.IdentityModel.Abstractions.dll
+|   |           |   Microsoft.IdentityModel.JsonWebTokens.dll
+|   |           |   Microsoft.IdentityModel.Logging.dll
+|   |           |   Microsoft.IdentityModel.Protocols.dll
+|   |           |   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+|   |           |   Microsoft.IdentityModel.Tokens.dll
+|   |           |   Microsoft.OpenApi.dll
+|   |           |   Microsoft.SqlServer.Server.dll
+|   |           |   Microsoft.Win32.SystemEvents.dll
+|   |           |   Mono.TextTemplating.dll
+|   |           |   Swashbuckle.AspNetCore.Swagger.dll
+|   |           |   Swashbuckle.AspNetCore.SwaggerGen.dll
+|   |           |   Swashbuckle.AspNetCore.SwaggerUI.dll
+|   |           |   System.ClientModel.dll
+|   |           |   System.CodeDom.dll
+|   |           |   System.Composition.AttributedModel.dll
+|   |           |   System.Composition.Convention.dll
+|   |           |   System.Composition.Hosting.dll
+|   |           |   System.Composition.Runtime.dll
+|   |           |   System.Composition.TypedParts.dll
+|   |           |   System.Configuration.ConfigurationManager.dll
+|   |           |   System.Drawing.Common.dll
+|   |           |   System.IdentityModel.Tokens.Jwt.dll
+|   |           |   System.Memory.Data.dll
+|   |           |   System.Runtime.Caching.dll
+|   |           |   System.Security.Cryptography.ProtectedData.dll
+|   |           |   System.Security.Permissions.dll
+|   |           |   System.Windows.Extensions.dll
+|   |           |   
+|   |           +---cs
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---de
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---es
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---fr
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---it
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---ja
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---ko
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---pl
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---pt-BR
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---ru
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---runtimes
+|   |           |   +---unix
+|   |           |   |   \---lib
+|   |           |   |       \---net6.0
+|   |           |   |               Microsoft.Data.SqlClient.dll
+|   |           |   |               System.Drawing.Common.dll
+|   |           |   |               
+|   |           |   +---win
+|   |           |   |   \---lib
+|   |           |   |       \---net6.0
+|   |           |   |               Microsoft.Data.SqlClient.dll
+|   |           |   |               Microsoft.Win32.SystemEvents.dll
+|   |           |   |               System.Drawing.Common.dll
+|   |           |   |               System.Runtime.Caching.dll
+|   |           |   |               System.Security.Cryptography.ProtectedData.dll
+|   |           |   |               System.Windows.Extensions.dll
+|   |           |   |               
+|   |           |   +---win-arm
+|   |           |   |   \---native
+|   |           |   |           Microsoft.Data.SqlClient.SNI.dll
+|   |           |   |           
+|   |           |   +---win-arm64
+|   |           |   |   \---native
+|   |           |   |           Microsoft.Data.SqlClient.SNI.dll
+|   |           |   |           
+|   |           |   +---win-x64
+|   |           |   |   \---native
+|   |           |   |           Microsoft.Data.SqlClient.SNI.dll
+|   |           |   |           
+|   |           |   \---win-x86
+|   |           |       \---native
+|   |           |               Microsoft.Data.SqlClient.SNI.dll
+|   |           |               
+|   |           +---tr
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           +---zh-Hans
+|   |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |           |       Microsoft.CodeAnalysis.resources.dll
+|   |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |           |       
+|   |           \---zh-Hant
+|   |                   Microsoft.CodeAnalysis.CSharp.resources.dll
+|   |                   Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|   |                   Microsoft.CodeAnalysis.resources.dll
+|   |                   Microsoft.CodeAnalysis.Workspaces.resources.dll
+|   |                   
+|   +---Controllers
+|   |       AuditLogsController.cs
+|   |       AuthController.cs
+|   |       DashboardController.cs
+|   |       LatePaymentPoliciesController.cs
+|   |       LoanApplicationAssignmentsController.cs
+|   |       LoanApplicationsController.cs
+|   |       LoanApprovalsController.cs
+|   |       LoanDisbursementsController.cs
+|   |       LoanDocumentsController.cs
+|   |       LoanGuarantorsController.cs
+|   |       LoanPenaltiesController.cs
+|   |       LoansController.cs
+|   |       LoanTypesController.cs
+|   |       MenusController.cs
+|   |       PermissionsController.cs
+|   |       RepaymentSchedulesController.cs
+|   |       RepaymentsController.cs
+|   |       ReportsController.cs
+|   |       RoleMenusController.cs
+|   |       RolePermissionsController.cs
+|   |       RolesController.cs
+|   |       StatusesController.cs
+|   |       UserMenusController.cs
+|   |       UserPermissionsController.cs
+|   |       UsersController.cs
+|   |       
+|   +---obj
+|   |   |   LMS.API.csproj.EntityFrameworkCore.targets
+|   |   |   LMS.API.csproj.nuget.dgspec.json
+|   |   |   LMS.API.csproj.nuget.g.props
+|   |   |   LMS.API.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   +---Debug
+|   |   |   \---net8.0
+|   |   |       |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|   |   |       |   ApiEndpoints.json
+|   |   |       |   apphost.exe
+|   |   |       |   LMS.API.AssemblyInfo.cs
+|   |   |       |   LMS.API.AssemblyInfoInputs.cache
+|   |   |       |   LMS.API.assets.cache
+|   |   |       |   LMS.API.csproj.AssemblyReference.cache
+|   |   |       |   LMS.API.csproj.BuildWithSkipAnalyzers
+|   |   |       |   LMS.API.csproj.CoreCompileInputs.cache
+|   |   |       |   LMS.API.csproj.FileListAbsolute.txt
+|   |   |       |   LMS.API.csproj.Up2Date
+|   |   |       |   LMS.API.dll
+|   |   |       |   LMS.API.GeneratedMSBuildEditorConfig.editorconfig
+|   |   |       |   LMS.API.genruntimeconfig.cache
+|   |   |       |   LMS.API.GlobalUsings.g.cs
+|   |   |       |   LMS.API.MvcApplicationPartsAssemblyInfo.cache
+|   |   |       |   LMS.API.MvcApplicationPartsAssemblyInfo.cs
+|   |   |       |   LMS.API.pdb
+|   |   |       |   LMS.API.sourcelink.json
+|   |   |       |   rjimswa.dswa.cache.json
+|   |   |       |   rjsmcshtml.dswa.cache.json
+|   |   |       |   rjsmrazor.dswa.cache.json
+|   |   |       |   rpswa.dswa.cache.json
+|   |   |       |   staticwebassets.build.endpoints.json
+|   |   |       |   staticwebassets.build.json
+|   |   |       |   staticwebassets.build.json.cache
+|   |   |       |   staticwebassets.development.json
+|   |   |       |   staticwebassets.references.upToDateCheck.txt
+|   |   |       |   staticwebassets.removed.txt
+|   |   |       |   staticwebassets.upToDateCheck.txt
+|   |   |       |   swae.build.ex.cache
+|   |   |       |   
+|   |   |       +---EndpointInfo
+|   |   |       |       LMS.API.json
+|   |   |       |       LMS.API.OpenApiFiles.cache
+|   |   |       |       
+|   |   |       +---ref
+|   |   |       |       LMS.API.dll
+|   |   |       |       
+|   |   |       +---refint
+|   |   |       |       LMS.API.dll
+|   |   |       |       
+|   |   |       \---staticwebassets
+|   |   \---Release
+|   |       \---net8.0
+|   |           |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|   |           |   apphost.exe
+|   |           |   LMS.API.AssemblyInfo.cs
+|   |           |   LMS.API.AssemblyInfoInputs.cache
+|   |           |   LMS.API.assets.cache
+|   |           |   LMS.API.csproj.AssemblyReference.cache
+|   |           |   LMS.API.csproj.CoreCompileInputs.cache
+|   |           |   LMS.API.csproj.FileListAbsolute.txt
+|   |           |   LMS.API.csproj.Up2Date
+|   |           |   LMS.API.dll
+|   |           |   LMS.API.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   LMS.API.genruntimeconfig.cache
+|   |           |   LMS.API.GlobalUsings.g.cs
+|   |           |   LMS.API.MvcApplicationPartsAssemblyInfo.cache
+|   |           |   LMS.API.MvcApplicationPartsAssemblyInfo.cs
+|   |           |   LMS.API.pdb
+|   |           |   LMS.API.sourcelink.json
+|   |           |   rjimswa.dswa.cache.json
+|   |           |   rjsmcshtml.dswa.cache.json
+|   |           |   rjsmrazor.dswa.cache.json
+|   |           |   rpswa.dswa.cache.json
+|   |           |   staticwebassets.build.endpoints.json
+|   |           |   staticwebassets.build.json
+|   |           |   staticwebassets.build.json.cache
+|   |           |   staticwebassets.development.json
+|   |           |   swae.build.ex.cache
+|   |           |   
+|   |           +---ref
+|   |           |       LMS.API.dll
+|   |           |       
+|   |           +---refint
+|   |           |       LMS.API.dll
+|   |           |       
+|   |           \---staticwebassets
+|   +---Properties
+|   |       launchSettings.json
+|   |       
+|   \---wwwroot
+|       \---uploads
+|           \---loan-documents
+|                   1fc624fc3d3345fa96d9a66dd3f470ef.png
+|                   3b4fa06935c44ffca6e70237b17b6d99.png
+|                   f92860c9e878404fad5fe571568f388f.png
+|                   
++---LMS.Application
+|   |   DependencyInjection.cs
+|   |   LMS.Application.csproj
+|   |   
+|   +---Authorization
+|   |       PermissionRequirement.cs
+|   |       
+|   +---bin
+|   |   +---Debug
+|   |   |   \---net8.0
+|   |   |           LMS.Application.deps.json
+|   |   |           LMS.Application.dll
+|   |   |           LMS.Application.pdb
+|   |   |           LMS.Domain.dll
+|   |   |           LMS.Domain.pdb
+|   |   |           
+|   |   \---Release
+|   |       \---net8.0
+|   |               LMS.Application.deps.json
+|   |               LMS.Application.dll
+|   |               LMS.Application.pdb
+|   |               LMS.Domain.dll
+|   |               LMS.Domain.pdb
+|   |               
+|   +---DTO
+|   |   +---AuditLogs
+|   |   |       AuditLogResponseDto.cs
+|   |   |       
+|   |   +---Auth
+|   |   |       AuthResponseDto.cs
+|   |   |       LoginRequestDto.cs
+|   |   |       RegisterRequestDto.cs
+|   |   |       
+|   |   +---Dashboard
+|   |   |       DashboardSummaryDto.cs
+|   |   |       
+|   |   +---LatePayment
+|   |   |       LatePaymentDtos.cs
+|   |   |       
+|   |   +---LoanApplications
+|   |   |       AssignLoanApplicationDto.cs
+|   |   |       CreateLoanApplicationDto.cs
+|   |   |       CreateLoanApplicationResponseDto.cs
+|   |   |       ReviewLoanApplicationDto.cs
+|   |   |       
+|   |   +---LoanApprovals
+|   |   |       LoanApprovalDecisionDto.cs
+|   |   |       
+|   |   +---LoanDocuments
+|   |   |       CreateLoanDocumentDto.cs
+|   |   |       LoanDocumentResponseDto.cs
+|   |   |       RejectLoanDocumentDto.cs
+|   |   |       VerifyLoanDocumentDto.cs
+|   |   |       
+|   |   +---LoanGuarantors
+|   |   |       CreateLoanGuarantorDto.cs
+|   |   |       LoanGuarantorResponseDto.cs
+|   |   |       RejectLoanGuarantorDto.cs
+|   |   |       UpdateLoanGuarantorDto.cs
+|   |   |       VerifyLoanGuarantorDto.cs
+|   |   |       
+|   |   +---Loans
+|   |   |       DisburseLoanDto.cs
+|   |   |       LoanResponseDto.cs
+|   |   |       
+|   |   +---LoanTypes
+|   |   |       CreateLoanTypeDto.cs
+|   |   |       LoanTypeResponseDto.cs
+|   |   |       UpdateLoanTypeDto.cs
+|   |   |       
+|   |   +---Menus
+|   |   |       CreateMenuDto.cs
+|   |   |       MenuResponseDto.cs
+|   |   |       UpdateMenuDto.cs
+|   |   |       UserMenuResponseDto.cs
+|   |   |       
+|   |   +---Permissions
+|   |   |       CreatePermissionDto.cs
+|   |   |       PermissionResponseDto.cs
+|   |   |       UpdatePermissionDto.cs
+|   |   |       
+|   |   +---Repayments
+|   |   |       CreateRepaymentDto.cs
+|   |   |       GenerateRepaymentScheduleDto.cs
+|   |   |       PaymentDecisionDto.cs
+|   |   |       
+|   |   +---Reports
+|   |   |       ReportDtos.cs
+|   |   |       
+|   |   +---RoleMenus
+|   |   |       CreateRoleMenuDto.cs
+|   |   |       RoleMenuResponseDto.cs
+|   |   |       
+|   |   +---RolePermissions
+|   |   |       CreateRolePermissionDto.cs
+|   |   |       RolePermissionResponseDto.cs
+|   |   |       
+|   |   +---Roles
+|   |   |       ChangeRoleStatusDto.cs
+|   |   |       CreateRoleDto.cs
+|   |   |       RoleResponseDto.cs
+|   |   |       UpdateRoleDto.cs
+|   |   |       
+|   |   +---Statuses
+|   |   |       ChangeStatusActiveDto.cs
+|   |   |       CreateStatusDto.cs
+|   |   |       StatusResponseDto.cs
+|   |   |       UpdateStatusDto.cs
+|   |   |       
+|   |   +---UserMenus
+|   |   |       CreateUserMenuDto.cs
+|   |   |       
+|   |   +---UserPermissons
+|   |   |       CreateUserPermissionDto.cs
+|   |   |       UserPermissionResponseDto.cs
+|   |   |       
+|   |   \---Users
+|   |           ChangeUserStatusDto.cs
+|   |           CreateUserDto.cs
+|   |           UpdateUserDto.cs
+|   |           UserResponseDto.cs
+|   |           
+|   +---obj
+|   |   |   LMS.Application.csproj.nuget.dgspec.json
+|   |   |   LMS.Application.csproj.nuget.g.props
+|   |   |   LMS.Application.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   +---Debug
+|   |   |   \---net8.0
+|   |   |       |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|   |   |       |   LMS.Appl.3451E0AD.Up2Date
+|   |   |       |   LMS.Application.AssemblyInfo.cs
+|   |   |       |   LMS.Application.AssemblyInfoInputs.cache
+|   |   |       |   LMS.Application.assets.cache
+|   |   |       |   LMS.Application.csproj.AssemblyReference.cache
+|   |   |       |   LMS.Application.csproj.BuildWithSkipAnalyzers
+|   |   |       |   LMS.Application.csproj.CoreCompileInputs.cache
+|   |   |       |   LMS.Application.csproj.FileListAbsolute.txt
+|   |   |       |   LMS.Application.dll
+|   |   |       |   LMS.Application.GeneratedMSBuildEditorConfig.editorconfig
+|   |   |       |   LMS.Application.GlobalUsings.g.cs
+|   |   |       |   LMS.Application.pdb
+|   |   |       |   LMS.Application.sourcelink.json
+|   |   |       |   
+|   |   |       +---ref
+|   |   |       |       LMS.Application.dll
+|   |   |       |       
+|   |   |       \---refint
+|   |   |               LMS.Application.dll
+|   |   |               
+|   |   \---Release
+|   |       \---net8.0
+|   |           |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|   |           |   LMS.Appl.3451E0AD.Up2Date
+|   |           |   LMS.Application.AssemblyInfo.cs
+|   |           |   LMS.Application.AssemblyInfoInputs.cache
+|   |           |   LMS.Application.assets.cache
+|   |           |   LMS.Application.csproj.AssemblyReference.cache
+|   |           |   LMS.Application.csproj.CoreCompileInputs.cache
+|   |           |   LMS.Application.csproj.FileListAbsolute.txt
+|   |           |   LMS.Application.dll
+|   |           |   LMS.Application.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   LMS.Application.GlobalUsings.g.cs
+|   |           |   LMS.Application.pdb
+|   |           |   LMS.Application.sourcelink.json
+|   |           |   
+|   |           +---ref
+|   |           |       LMS.Application.dll
+|   |           |       
+|   |           \---refint
+|   |                   LMS.Application.dll
+|   |                   
+|   +---Repositories
+|   |   \---Interfaces
+|   |           IAuditLogRepository.cs
+|   |           IAuthRepository.cs
+|   |           IDashboardRepository.cs
+|   |           ILatePaymentRepository.cs
+|   |           ILoanApplicationAssignmentRepository.cs
+|   |           ILoanApplicationRepository.cs
+|   |           ILoanApprovalRepository.cs
+|   |           ILoanDisbursementRepository.cs
+|   |           ILoanDocumentRepository.cs
+|   |           ILoanGuarantorRepository.cs
+|   |           ILoanRepository.cs
+|   |           ILoanTypeRepository.cs
+|   |           IMenuRepository.cs
+|   |           IPermissionRepository.cs
+|   |           IRepaymentRepository.cs
+|   |           IRepaymentScheduleRepository.cs
+|   |           IReportRepository.cs
+|   |           IRoleMenuRepository.cs
+|   |           IRolePermissionRepository.cs
+|   |           IRoleRepository.cs
+|   |           IStatusRepository.cs
+|   |           IUserMenuRepository.cs
+|   |           IUserPermissionRepository.cs
+|   |           IUserRepository.cs
+|   |           
+|   \---Services
+|       |   AuthService.cs
+|       |   IRepaymentScheduleService.cs
+|       |   
+|       \---Interfaces
+|               IAuditLogService.cs
+|               IAuthService.cs
+|               IDashboardService.cs
+|               IJwtTokenGenerator.cs
+|               ILatePaymentPolicyService.cs
+|               ILoanApplicationAssignmentService.cs
+|               ILoanApplicationService.cs
+|               ILoanApprovalService.cs
+|               ILoanDisbursementService.cs
+|               ILoanDocumentService.cs
+|               ILoanGuarantorService.cs
+|               ILoanPenaltyService.cs
+|               ILoanService.cs
+|               ILoanTypeService.cs
+|               IMenuService.cs
+|               IPermissionService.cs
+|               IRepaymentService.cs
+|               IReportService.cs
+|               IRoleMenuService.cs
+|               IRolePermissionService.cs
+|               IRoleService.cs
+|               IStatusService.cs
+|               IUserMenuService.cs
+|               IUserPermissionService.cs
+|               IUserService.cs
+|               
++---LMS.Domain
+|   |   LMS.Domain.csproj
+|   |   
+|   +---bin
+|   |   +---Debug
+|   |   |   \---net8.0
+|   |   |           LMS.Domain.deps.json
+|   |   |           LMS.Domain.dll
+|   |   |           LMS.Domain.pdb
+|   |   |           
+|   |   \---Release
+|   |       \---net8.0
+|   |               LMS.Domain.deps.json
+|   |               LMS.Domain.dll
+|   |               LMS.Domain.pdb
+|   |               
+|   +---Entities
+|   |       AuditLog.cs
+|   |       BaseEntity.cs
+|   |       LatePaymentPolicy.cs
+|   |       Loan.cs
+|   |       LoanApplication.cs
+|   |       LoanApplicationAssignment.cs
+|   |       LoanApproval.cs
+|   |       LoanDocument.cs
+|   |       LoanGuarantor.cs
+|   |       LoanPenaltyTransaction.cs
+|   |       LoanType.cs
+|   |       Menu.cs
+|   |       Permission.cs
+|   |       Repayment.cs
+|   |       RepaymentSchedule.cs
+|   |       Role.cs
+|   |       RoleMenu.cs
+|   |       RolePermission.cs
+|   |       Status.cs
+|   |       User.cs
+|   |       UserMenu.cs
+|   |       UserPermission.cs
+|   |       
+|   \---obj
+|       |   LMS.Domain.csproj.nuget.dgspec.json
+|       |   LMS.Domain.csproj.nuget.g.props
+|       |   LMS.Domain.csproj.nuget.g.targets
+|       |   project.assets.json
+|       |   project.nuget.cache
+|       |   
+|       +---Debug
+|       |   \---net8.0
+|       |       |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|       |       |   LMS.Domain.AssemblyInfo.cs
+|       |       |   LMS.Domain.AssemblyInfoInputs.cache
+|       |       |   LMS.Domain.assets.cache
+|       |       |   LMS.Domain.csproj.BuildWithSkipAnalyzers
+|       |       |   LMS.Domain.csproj.CoreCompileInputs.cache
+|       |       |   LMS.Domain.csproj.FileListAbsolute.txt
+|       |       |   LMS.Domain.dll
+|       |       |   LMS.Domain.GeneratedMSBuildEditorConfig.editorconfig
+|       |       |   LMS.Domain.GlobalUsings.g.cs
+|       |       |   LMS.Domain.pdb
+|       |       |   LMS.Domain.sourcelink.json
+|       |       |   
+|       |       +---ref
+|       |       |       LMS.Domain.dll
+|       |       |       
+|       |       \---refint
+|       |               LMS.Domain.dll
+|       |               
+|       \---Release
+|           \---net8.0
+|               |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|               |   LMS.Domain.AssemblyInfo.cs
+|               |   LMS.Domain.AssemblyInfoInputs.cache
+|               |   LMS.Domain.assets.cache
+|               |   LMS.Domain.csproj.CoreCompileInputs.cache
+|               |   LMS.Domain.csproj.FileListAbsolute.txt
+|               |   LMS.Domain.dll
+|               |   LMS.Domain.GeneratedMSBuildEditorConfig.editorconfig
+|               |   LMS.Domain.GlobalUsings.g.cs
+|               |   LMS.Domain.pdb
+|               |   LMS.Domain.sourcelink.json
+|               |   
+|               +---ref
+|               |       LMS.Domain.dll
+|               |       
+|               \---refint
+|                       LMS.Domain.dll
+|                       
++---LMS.Infrastructure
+|   |   DependencyInjection.cs
+|   |   LMS.Infrastructure.csproj
+|   |   LMS.Infrastructure.csproj.Backup (1).tmp
+|   |   LMS.Infrastructure.csproj.Backup.tmp
+|   |   
+|   +---Authorization
+|   |       PermissionAuthorizationHandler.cs
+|   |       PermissionPolicyProvider.cs
+|   |       
+|   +---bin
+|   |   +---Debug
+|   |   |   \---net8.0
+|   |   |           LMS.Application.dll
+|   |   |           LMS.Application.pdb
+|   |   |           LMS.Domain.dll
+|   |   |           LMS.Domain.pdb
+|   |   |           LMS.Infrastructure.deps.json
+|   |   |           LMS.Infrastructure.dll
+|   |   |           LMS.Infrastructure.pdb
+|   |   |           LMS.Infrastructure.runtimeconfig.json
+|   |   |           
+|   |   \---Release
+|   |       \---net8.0
+|   |               LMS.Application.dll
+|   |               LMS.Application.pdb
+|   |               LMS.Domain.dll
+|   |               LMS.Domain.pdb
+|   |               LMS.Infrastructure.deps.json
+|   |               LMS.Infrastructure.dll
+|   |               LMS.Infrastructure.pdb
+|   |               LMS.Infrastructure.runtimeconfig.json
+|   |               
+|   +---BusinessLogic
+|   |       AuditLogService.cs
+|   |       DashboardService.cs
+|   |       LatePaymentPolicyService.cs
+|   |       LoanApplicationAssignmentService.cs
+|   |       LoanApplicationService.cs
+|   |       LoanApprovalService.cs
+|   |       LoanDisbursementService.cs
+|   |       LoanDocumentService.cs
+|   |       LoanGuarantorService.cs
+|   |       LoanPenaltyService.cs
+|   |       LoanService.cs
+|   |       LoanTypeService.cs
+|   |       MenuService.cs
+|   |       PermissionService.cs
+|   |       RepaymentScheduleService.cs
+|   |       RepaymentService.cs
+|   |       ReportService.cs
+|   |       RoleMenuService.cs
+|   |       RolePermissionService.cs
+|   |       RoleService.cs
+|   |       StatusService.cs
+|   |       UserMenuService.cs
+|   |       UserPermissionService.cs
+|   |       UserService.cs
+|   |       
+|   +---Data
+|   |   |   ApplicationDbContext.cs
+|   |   |   SeedData.cs
+|   |   |   
+|   |   +---Configurations
+|   |   |       AuditLogConfiguration.cs
+|   |   |       LatePaymentPolicyConfiguration.cs
+|   |   |       LoanApplicationAssignmentConfiguration.cs
+|   |   |       LoanApplicationConfiguration.cs
+|   |   |       LoanApprovalConfiguration.cs
+|   |   |       LoanConfiguration.cs
+|   |   |       LoanDocumentConfiguration.cs
+|   |   |       LoanGuarantorConfiguration.cs
+|   |   |       LoanPenaltyTransactionConfiguration.cs
+|   |   |       LoanTypeConfiguration.cs
+|   |   |       MenuConfiguration.cs
+|   |   |       PermissionConfiguration.cs
+|   |   |       RepaymentConfiguration.cs
+|   |   |       RepaymentScheduleConfiguration.cs
+|   |   |       RoleConfiguration.cs
+|   |   |       RoleMenuConfiguration.cs
+|   |   |       RolePermissionConfiguration.cs
+|   |   |       StatusConfiguration.cs
+|   |   |       UserConfiguration.cs
+|   |   |       UserMenuConfiguration.cs
+|   |   |       UserPermissionConfiguration.cs
+|   |   |       
+|   |   +---Migrations
+|   |   |       20261127075109_AddAIPrompts.cs
+|   |   |       20261127075109_AddAIPrompts.Designer.cs
+|   |   |       20261127105109_AddAIAnalysisResults.cs
+|   |   |       20261127105109_AddAIAnalysisResults.Designer.cs
+|   |   |       20261201081049_RebuildAIModule.cs
+|   |   |       20261201081049_RebuildAIModule.Designer.cs
+|   |   |       20261202064620_AddLatePaymentPenaltySystem.cs
+|   |   |       20261202064620_AddLatePaymentPenaltySystem.Designer.cs
+|   |   |       20261203052144_RemoveAIAnalysisAndReportSummary.cs
+|   |   |       20261203052144_RemoveAIAnalysisAndReportSummary.Designer.cs
+|   |   |       20261204111220_RemoveOldAISystem.cs
+|   |   |       20261204111220_RemoveOldAISystem.Designer.cs
+|   |   |       
+|   |   \---Scripts
+|   |           Reset_RBAC_Permissions_Menus.sql
+|   |           
+|   +---DataAccess
+|   |       AuditLogRepository.cs
+|   |       AuthRepository.cs
+|   |       DashboardRepository.cs
+|   |       LatePaymentRepository.cs
+|   |       LoanApplicationAssignmentRepository.cs
+|   |       LoanApplicationRepository.cs
+|   |       LoanApprovalRepository.cs
+|   |       LoanDisbursementRepository.cs
+|   |       LoanDocumentRepository.cs
+|   |       LoanGuarantorRepository.cs
+|   |       LoanRepository.cs
+|   |       LoanTypeRepository.cs
+|   |       MenuRepository.cs
+|   |       PermissionRepository.cs
+|   |       RepaymentRepository.cs
+|   |       RepaymentScheduleRepository.cs
+|   |       ReportRepository.cs
+|   |       RoleMenuRepository.cs
+|   |       RolePermissionRepository.cs
+|   |       RoleRepository.cs
+|   |       StatusRepository.cs
+|   |       UserMenuRepository.cs
+|   |       UserPermissionRepository.cs
+|   |       UserRepository.cs
+|   |       
+|   +---Migrations
+|   |       20261111053003_InitialCreate.cs
+|   |       20261111053003_InitialCreate.Designer.cs
+|   |       20261113103645_MakeAssignedByUserIdNullable.cs
+|   |       20261113103645_MakeAssignedByUserIdNullable.Designer.cs
+|   |       20261116045744_AddAssignedToUserId.cs
+|   |       20261116045744_AddAssignedToUserId.Designer.cs
+|   |       20261116052631_AddLoanApplicationAssignments.cs
+|   |       20261116052631_AddLoanApplicationAssignments.Designer.cs
+|   |       20261116061819_AddAssignedToUserIdToLoanApplication.cs
+|   |       20261116061819_AddAssignedToUserIdToLoanApplication.Designer.cs
+|   |       20261116121441_AddUserMenus.cs
+|   |       20261116121441_AddUserMenus.Designer.cs
+|   |       20261117073210_AddMenuIdToPermissions.cs
+|   |       20261117073210_AddMenuIdToPermissions.Designer.cs
+|   |       20261118120509_AddLoanDocumentStatus.cs
+|   |       20261118120509_AddLoanDocumentStatus.Designer.cs
+|   |       20261119061744_AddLoanDocumentRejectionFields.cs
+|   |       20261119061744_AddLoanDocumentRejectionFields.Designer.cs
+|   |       20261119070723_AddLoanGuarantorRejectionFields.cs
+|   |       20261119070723_AddLoanGuarantorRejectionFields.Designer.cs
+|   |       ApplicationDbContextModelSnapshot.cs
+|   |       
+|   +---obj
+|   |   |   LMS.Infrastructure.csproj.EntityFrameworkCore.targets
+|   |   |   LMS.Infrastructure.csproj.nuget.dgspec.json
+|   |   |   LMS.Infrastructure.csproj.nuget.g.props
+|   |   |   LMS.Infrastructure.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   +---Debug
+|   |   |   \---net8.0
+|   |   |       |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|   |   |       |   LMS.Infr.9CDDD858.Up2Date
+|   |   |       |   LMS.Infrastructure.AssemblyInfo.cs
+|   |   |       |   LMS.Infrastructure.AssemblyInfoInputs.cache
+|   |   |       |   LMS.Infrastructure.assets.cache
+|   |   |       |   LMS.Infrastructure.csproj.AssemblyReference.cache
+|   |   |       |   LMS.Infrastructure.csproj.BuildWithSkipAnalyzers
+|   |   |       |   LMS.Infrastructure.csproj.CoreCompileInputs.cache
+|   |   |       |   LMS.Infrastructure.csproj.FileListAbsolute.txt
+|   |   |       |   LMS.Infrastructure.dll
+|   |   |       |   LMS.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+|   |   |       |   LMS.Infrastructure.genruntimeconfig.cache
+|   |   |       |   LMS.Infrastructure.GlobalUsings.g.cs
+|   |   |       |   LMS.Infrastructure.pdb
+|   |   |       |   LMS.Infrastructure.sourcelink.json
+|   |   |       |   
+|   |   |       +---ref
+|   |   |       |       LMS.Infrastructure.dll
+|   |   |       |       
+|   |   |       \---refint
+|   |   |               LMS.Infrastructure.dll
+|   |   |               
+|   |   \---Release
+|   |       \---net8.0
+|   |           |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|   |           |   LMS.Infr.9CDDD858.Up2Date
+|   |           |   LMS.Infrastructure.AssemblyInfo.cs
+|   |           |   LMS.Infrastructure.AssemblyInfoInputs.cache
+|   |           |   LMS.Infrastructure.assets.cache
+|   |           |   LMS.Infrastructure.csproj.AssemblyReference.cache
+|   |           |   LMS.Infrastructure.csproj.CoreCompileInputs.cache
+|   |           |   LMS.Infrastructure.csproj.FileListAbsolute.txt
+|   |           |   LMS.Infrastructure.dll
+|   |           |   LMS.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   LMS.Infrastructure.genruntimeconfig.cache
+|   |           |   LMS.Infrastructure.GlobalUsings.g.cs
+|   |           |   LMS.Infrastructure.pdb
+|   |           |   LMS.Infrastructure.sourcelink.json
+|   |           |   
+|   |           +---ref
+|   |           |       LMS.Infrastructure.dll
+|   |           |       
+|   |           \---refint
+|   |                   LMS.Infrastructure.dll
+|   |                   
+|   \---Services
+|           JwtTokenGenerator.cs
+|           LatePaymentPenaltyBackgroundService.cs
+|           
+\---LMS.Tests
+    |   LMS.Tests.csproj
+    |   Program.cs
+    |   
+    +---bin
+    |   +---Debug
+    |   |   \---net8.0
+    |   |       |   Azure.Core.dll
+    |   |       |   Azure.Identity.dll
+    |   |       |   LMS.Application.dll
+    |   |       |   LMS.Application.pdb
+    |   |       |   LMS.Domain.dll
+    |   |       |   LMS.Domain.pdb
+    |   |       |   LMS.Infrastructure.dll
+    |   |       |   LMS.Infrastructure.pdb
+    |   |       |   LMS.Tests.deps.json
+    |   |       |   LMS.Tests.dll
+    |   |       |   LMS.Tests.exe
+    |   |       |   LMS.Tests.pdb
+    |   |       |   LMS.Tests.runtimeconfig.json
+    |   |       |   Microsoft.AspNetCore.Cryptography.Internal.dll
+    |   |       |   Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+    |   |       |   Microsoft.Bcl.AsyncInterfaces.dll
+    |   |       |   Microsoft.Data.SqlClient.dll
+    |   |       |   Microsoft.EntityFrameworkCore.Abstractions.dll
+    |   |       |   Microsoft.EntityFrameworkCore.dll
+    |   |       |   Microsoft.EntityFrameworkCore.Relational.dll
+    |   |       |   Microsoft.EntityFrameworkCore.SqlServer.dll
+    |   |       |   Microsoft.Extensions.Caching.Memory.dll
+    |   |       |   Microsoft.Extensions.DependencyInjection.Abstractions.dll
+    |   |       |   Microsoft.Extensions.DependencyInjection.dll
+    |   |       |   Microsoft.Extensions.Identity.Core.dll
+    |   |       |   Microsoft.Extensions.Logging.Abstractions.dll
+    |   |       |   Microsoft.Extensions.Logging.dll
+    |   |       |   Microsoft.Extensions.Options.dll
+    |   |       |   Microsoft.Identity.Client.dll
+    |   |       |   Microsoft.Identity.Client.Extensions.Msal.dll
+    |   |       |   Microsoft.IdentityModel.Abstractions.dll
+    |   |       |   Microsoft.IdentityModel.JsonWebTokens.dll
+    |   |       |   Microsoft.IdentityModel.Logging.dll
+    |   |       |   Microsoft.IdentityModel.Protocols.dll
+    |   |       |   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+    |   |       |   Microsoft.IdentityModel.Tokens.dll
+    |   |       |   Microsoft.SqlServer.Server.dll
+    |   |       |   Microsoft.Win32.SystemEvents.dll
+    |   |       |   System.ClientModel.dll
+    |   |       |   System.Configuration.ConfigurationManager.dll
+    |   |       |   System.Drawing.Common.dll
+    |   |       |   System.IdentityModel.Tokens.Jwt.dll
+    |   |       |   System.Memory.Data.dll
+    |   |       |   System.Runtime.Caching.dll
+    |   |       |   System.Security.Cryptography.ProtectedData.dll
+    |   |       |   System.Security.Permissions.dll
+    |   |       |   System.Windows.Extensions.dll
+    |   |       |   
+    |   |       \---runtimes
+    |   |           +---unix
+    |   |           |   \---lib
+    |   |           |       \---net6.0
+    |   |           |               Microsoft.Data.SqlClient.dll
+    |   |           |               System.Drawing.Common.dll
+    |   |           |               
+    |   |           +---win
+    |   |           |   \---lib
+    |   |           |       \---net6.0
+    |   |           |               Microsoft.Data.SqlClient.dll
+    |   |           |               Microsoft.Win32.SystemEvents.dll
+    |   |           |               System.Drawing.Common.dll
+    |   |           |               System.Runtime.Caching.dll
+    |   |           |               System.Security.Cryptography.ProtectedData.dll
+    |   |           |               System.Windows.Extensions.dll
+    |   |           |               
+    |   |           +---win-arm
+    |   |           |   \---native
+    |   |           |           Microsoft.Data.SqlClient.SNI.dll
+    |   |           |           
+    |   |           +---win-arm64
+    |   |           |   \---native
+    |   |           |           Microsoft.Data.SqlClient.SNI.dll
+    |   |           |           
+    |   |           +---win-x64
+    |   |           |   \---native
+    |   |           |           Microsoft.Data.SqlClient.SNI.dll
+    |   |           |           
+    |   |           \---win-x86
+    |   |               \---native
+    |   |                       Microsoft.Data.SqlClient.SNI.dll
+    |   |                       
+    |   \---Release
+    |       \---net8.0
+    |           |   Azure.Core.dll
+    |           |   Azure.Identity.dll
+    |           |   LMS.Application.dll
+    |           |   LMS.Application.pdb
+    |           |   LMS.Domain.dll
+    |           |   LMS.Domain.pdb
+    |           |   LMS.Infrastructure.dll
+    |           |   LMS.Infrastructure.pdb
+    |           |   LMS.Tests.deps.json
+    |           |   LMS.Tests.dll
+    |           |   LMS.Tests.exe
+    |           |   LMS.Tests.pdb
+    |           |   LMS.Tests.runtimeconfig.json
+    |           |   Microsoft.AspNetCore.Cryptography.Internal.dll
+    |           |   Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+    |           |   Microsoft.Bcl.AsyncInterfaces.dll
+    |           |   Microsoft.Data.SqlClient.dll
+    |           |   Microsoft.EntityFrameworkCore.Abstractions.dll
+    |           |   Microsoft.EntityFrameworkCore.dll
+    |           |   Microsoft.EntityFrameworkCore.Relational.dll
+    |           |   Microsoft.EntityFrameworkCore.SqlServer.dll
+    |           |   Microsoft.Extensions.Caching.Memory.dll
+    |           |   Microsoft.Extensions.DependencyInjection.Abstractions.dll
+    |           |   Microsoft.Extensions.DependencyInjection.dll
+    |           |   Microsoft.Extensions.Identity.Core.dll
+    |           |   Microsoft.Extensions.Logging.Abstractions.dll
+    |           |   Microsoft.Extensions.Logging.dll
+    |           |   Microsoft.Extensions.Options.dll
+    |           |   Microsoft.Identity.Client.dll
+    |           |   Microsoft.Identity.Client.Extensions.Msal.dll
+    |           |   Microsoft.IdentityModel.Abstractions.dll
+    |           |   Microsoft.IdentityModel.JsonWebTokens.dll
+    |           |   Microsoft.IdentityModel.Logging.dll
+    |           |   Microsoft.IdentityModel.Protocols.dll
+    |           |   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+    |           |   Microsoft.IdentityModel.Tokens.dll
+    |           |   Microsoft.SqlServer.Server.dll
+    |           |   Microsoft.Win32.SystemEvents.dll
+    |           |   System.ClientModel.dll
+    |           |   System.Configuration.ConfigurationManager.dll
+    |           |   System.Drawing.Common.dll
+    |           |   System.IdentityModel.Tokens.Jwt.dll
+    |           |   System.Memory.Data.dll
+    |           |   System.Runtime.Caching.dll
+    |           |   System.Security.Cryptography.ProtectedData.dll
+    |           |   System.Security.Permissions.dll
+    |           |   System.Windows.Extensions.dll
+    |           |   
+    |           \---runtimes
+    |               +---unix
+    |               |   \---lib
+    |               |       \---net6.0
+    |               |               Microsoft.Data.SqlClient.dll
+    |               |               System.Drawing.Common.dll
+    |               |               
+    |               +---win
+    |               |   \---lib
+    |               |       \---net6.0
+    |               |               Microsoft.Data.SqlClient.dll
+    |               |               Microsoft.Win32.SystemEvents.dll
+    |               |               System.Drawing.Common.dll
+    |               |               System.Runtime.Caching.dll
+    |               |               System.Security.Cryptography.ProtectedData.dll
+    |               |               System.Windows.Extensions.dll
+    |               |               
+    |               +---win-arm
+    |               |   \---native
+    |               |           Microsoft.Data.SqlClient.SNI.dll
+    |               |           
+    |               +---win-arm64
+    |               |   \---native
+    |               |           Microsoft.Data.SqlClient.SNI.dll
+    |               |           
+    |               +---win-x64
+    |               |   \---native
+    |               |           Microsoft.Data.SqlClient.SNI.dll
+    |               |           
+    |               \---win-x86
+    |                   \---native
+    |                           Microsoft.Data.SqlClient.SNI.dll
+    |                           
+    \---obj
+        |   LMS.Tests.csproj.nuget.dgspec.json
+        |   LMS.Tests.csproj.nuget.g.props
+        |   LMS.Tests.csproj.nuget.g.targets
+        |   project.assets.json
+        |   project.nuget.cache
+        |   
+        +---Debug
+        |   \---net8.0
+        |       |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+        |       |   apphost.exe
+        |       |   LMS.Tests.AssemblyInfo.cs
+        |       |   LMS.Tests.AssemblyInfoInputs.cache
+        |       |   LMS.Tests.assets.cache
+        |       |   LMS.Tests.csproj.AssemblyReference.cache
+        |       |   LMS.Tests.csproj.CoreCompileInputs.cache
+        |       |   LMS.Tests.csproj.FileListAbsolute.txt
+        |       |   LMS.Tests.csproj.Up2Date
+        |       |   LMS.Tests.dll
+        |       |   LMS.Tests.GeneratedMSBuildEditorConfig.editorconfig
+        |       |   LMS.Tests.genruntimeconfig.cache
+        |       |   LMS.Tests.GlobalUsings.g.cs
+        |       |   LMS.Tests.pdb
+        |       |   LMS.Tests.sourcelink.json
+        |       |   
+        |       +---ref
+        |       |       LMS.Tests.dll
+        |       |       
+        |       \---refint
+        |               LMS.Tests.dll
+        |               
+        \---Release
+            \---net8.0
+                |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+                |   apphost.exe
+                |   LMS.Tests.AssemblyInfo.cs
+                |   LMS.Tests.AssemblyInfoInputs.cache
+                |   LMS.Tests.assets.cache
+                |   LMS.Tests.csproj.AssemblyReference.cache
+                |   LMS.Tests.csproj.CoreCompileInputs.cache
+                |   LMS.Tests.csproj.FileListAbsolute.txt
+                |   LMS.Tests.csproj.Up2Date
+                |   LMS.Tests.dll
+                |   LMS.Tests.GeneratedMSBuildEditorConfig.editorconfig
+                |   LMS.Tests.genruntimeconfig.cache
+                |   LMS.Tests.GlobalUsings.g.cs
+                |   LMS.Tests.pdb
+                |   LMS.Tests.sourcelink.json
+                |   
+                +---ref
+                |       LMS.Tests.dll
+                |       
+                \---refint
+                        LMS.Tests.dll
+                        
