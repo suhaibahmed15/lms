@@ -9,8 +9,7 @@ import {
     TrendingUp,
     PieChart,
     CreditCard,
-    FileSpreadsheet,
-    Zap
+    FileSpreadsheet
 } from "lucide-react";
 
 import MainLayout from "../components/layout/MainLayout";

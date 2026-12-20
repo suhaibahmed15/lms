@@ -4,17 +4,14 @@ import {
     RefreshCw,
     Search,
     Play,
-    ShieldAlert,
     CheckCircle2,
-    XCircle,
     Eye,
-    FileSpreadsheet,
     DollarSign,
     CalendarClock
 } from "lucide-react";
 
 import MainLayout from "../components/layout/MainLayout";
-import { Button, Input, Modal, Form, Select, Textarea } from "../components/common";
+import { Button, Modal, Form, Textarea } from "../components/common";
 import {
     getOverdueInstallments,
     getLoanPenalties,

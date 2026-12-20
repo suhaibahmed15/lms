@@ -2,24 +2,42 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
     ArrowLeft,
+    Briefcase,
+    ChevronDown,
     Eye,
     EyeOff,
     Loader2,
     Lock,
     Mail,
     Phone,
+    Shield,
     ShieldCheck,
     Sparkles,
-    User
+    User,
+    UserCheck
 } from "lucide-react";
 import api from "../../services/api";
+import {
+    DEMO_ACCOUNTS,
+    authenticateDemoCredentials,
+    isDemoEmail
+} from "../../demo/demoConfig";
+
+const DEMO_ROLE_ICONS = {
+    ADMIN: ShieldCheck,
+    MANAGER: Briefcase,
+    OFFICER: UserCheck,
+    CUSTOMER: User
+};
 
 export default function AuthSwitch({
     initialSignUp = false,
     onLoginSuccess,
+    onDemoLoginSuccess,
     onModeChange
 }) {
     const [isSignUp, setIsSignUp] = useState(Boolean(initialSignUp));
+    const [demoLoadingRole, setDemoLoadingRole] = useState(null);
 
     // Sign-in state
     const [loginEmail, setLoginEmail] = useState("");
@@ -74,14 +92,45 @@ export default function AuthSwitch({
     const strength = getPasswordStrength(signupData.password);
     const strengthLabels = ["", "Weak", "Fair", "Strong", "Vault Grade"];
 
+    const handleDemoLogin = async (demoAccount) => {
+        setLoginError("");
+        setSignupError("");
+        setDemoLoadingRole(demoAccount.role);
+
+        try {
+            // Short visual feedback only — NEVER calls the backend login API
+            await new Promise((resolve) => setTimeout(resolve, 250));
+
+            if (onDemoLoginSuccess) {
+                onDemoLoginSuccess(demoAccount);
+            }
+        } finally {
+            setDemoLoadingRole(null);
+        }
+    };
+
     const handleLoginSubmit = async (e) => {
         e.preventDefault();
         setLoginError("");
+
+        const trimmedEmail = loginEmail.trim();
+
+        // Strictly prevent demo credentials from ever calling the real backend login API
+        if (isDemoEmail(trimmedEmail)) {
+            const matchedDemo = authenticateDemoCredentials(trimmedEmail, loginPassword);
+            if (!matchedDemo) {
+                setLoginError("Invalid demo credentials. Use one of the Try Demo cards below.");
+                return;
+            }
+            await handleDemoLogin(matchedDemo);
+            return;
+        }
+
         setLoginLoading(true);
 
         try {
             const response = await api.post("/auth/login", {
-                email: loginEmail.trim(),
+                email: trimmedEmail,
                 password: loginPassword
             });
 
@@ -107,6 +156,11 @@ export default function AuthSwitch({
     const handleSignupSubmit = async (e) => {
         e.preventDefault();
         setSignupError("");
+
+        if (isDemoEmail(signupData.email)) {
+            setSignupError("Demo emails (@lms.demo) are reserved for local Demo Mode and cannot register on the backend.");
+            return;
+        }
 
         if (signupData.password !== signupData.confirmPassword) {
             setSignupError("Passwords do not match.");
@@ -148,6 +202,13 @@ export default function AuthSwitch({
         }
     };
 
+    const scrollToDemoCredentials = () => {
+        const el = document.getElementById("demo-credentials");
+        if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    };
+
     const inputPillClass =
         "w-full max-w-[380px] bg-pink-50/70 border border-pink-200 my-1.5 h-12 rounded-full flex items-center gap-2.5 px-4 transition-all duration-200 focus-within:bg-white focus-within:border-pink-500 focus-within:ring-2 focus-within:ring-pink-500/20";
     const inputFieldClass =
@@ -172,13 +233,22 @@ export default function AuthSwitch({
                     <span>Back to Website</span>
                 </Link>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                    <button
+                        type="button"
+                        onClick={scrollToDemoCredentials}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 shadow-sm transition hover:border-amber-400 hover:bg-amber-100 cursor-pointer"
+                    >
+                        <Shield size={14} className="text-amber-600" />
+                        <span>Demo Credentials</span>
+                        <ChevronDown size={15} className="text-amber-600 animate-bounce" />
+                    </button>
                     <img
                         src="/logo.png"
                         alt="LMS Capital"
-                        className="h-9 w-auto object-contain"
+                        className="hidden sm:block h-9 w-auto object-contain"
                     />
-                    <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-white/90 px-3 py-1 text-[11px] font-semibold text-zinc-600">
+                    <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-white/90 px-3 py-1 text-[11px] font-semibold text-zinc-600">
                         <ShieldCheck size={13} className="text-pink-600" />
                         Institutional Banking Portal
                     </span>
@@ -315,6 +385,16 @@ export default function AuthSwitch({
                                 ) : (
                                     <span>Sign In</span>
                                 )}
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={scrollToDemoCredentials}
+                                className="mt-3 inline-flex w-full max-w-[380px] items-center justify-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/90 px-4 py-2 text-xs font-bold text-amber-800 shadow-sm transition hover:border-amber-300 hover:bg-amber-100 cursor-pointer"
+                            >
+                                <Shield size={13} className="text-amber-600" />
+                                <span>View Demo Credentials</span>
+                                <ChevronDown size={15} className="text-amber-600 animate-bounce" />
                             </button>
                         </form>
 
@@ -535,6 +615,104 @@ export default function AuthSwitch({
                     </div>
                 </div>
             </div>
+
+            {/* Downward Arrow Indicator to Demo Credentials */}
+            <div className="mt-4 flex justify-center">
+                <button
+                    type="button"
+                    onClick={scrollToDemoCredentials}
+                    aria-label="Scroll down to demo credentials"
+                    className="group inline-flex flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 transition hover:text-amber-800 cursor-pointer"
+                >
+                    <span>Demo Login Credentials Below</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber-300 bg-amber-50 text-amber-700 shadow-md shadow-amber-500/15 transition group-hover:bg-amber-100">
+                        <ChevronDown size={20} className="animate-bounce" />
+                    </span>
+                </button>
+            </div>
+
+            {/* Portfolio Demo Mode Quick Access */}
+            <section
+                id="demo-credentials"
+                className="mt-3 scroll-mt-6 w-full max-w-[980px] rounded-3xl border border-pink-200/80 bg-white/95 p-5 sm:p-6 shadow-xl shadow-pink-500/10 backdrop-blur-md"
+            >
+                <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[1.5px] text-amber-700">
+                            <Shield size={12} />
+                            Portfolio Demo Mode
+                        </div>
+                        <h3 className="mt-2 text-lg font-extrabold text-zinc-900">
+                            Explore LMS Without Backend Setup
+                        </h3>
+                        <p className="text-xs text-zinc-500">
+                            Try any role instantly with isolated sample data. Demo logins never call the backend API or modify SQL Server.
+                        </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 self-start rounded-xl border border-pink-100 bg-pink-50/70 px-3 py-1.5 text-[11px] font-semibold text-pink-700 sm:self-center">
+                        <Sparkles size={13} className="text-pink-600" />
+                        No database changes
+                    </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {DEMO_ACCOUNTS.map((account) => {
+                        const IconComponent = DEMO_ROLE_ICONS[account.role] || User;
+                        const isBusy = demoLoadingRole === account.role;
+                        const isAnyBusy = Boolean(demoLoadingRole) || loginLoading || signupLoading;
+
+                        return (
+                            <div
+                                key={account.role}
+                                className="flex flex-col justify-between rounded-2xl border border-pink-100 bg-gradient-to-b from-white to-pink-50/35 p-4 transition hover:border-pink-300 hover:shadow-md hover:shadow-pink-500/10"
+                            >
+                                <div>
+                                    <div className="mb-3 flex items-center justify-between">
+                                        <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${account.accent} text-white shadow-sm`}>
+                                            <IconComponent size={18} />
+                                        </div>
+                                        <span className="rounded-full border border-pink-200 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pink-700">
+                                            Role ID {account.roleId}
+                                        </span>
+                                    </div>
+
+                                    <h4 className="text-sm font-extrabold text-zinc-900">
+                                        {account.roleName}
+                                    </h4>
+                                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+                                        {account.tagline}
+                                    </p>
+
+                                    <div className="mt-3 space-y-1 rounded-xl border border-pink-100 bg-white/90 px-2.5 py-2 font-mono text-[10px] text-zinc-600">
+                                        <p className="truncate">
+                                            <span className="font-semibold text-zinc-400">Email:</span> {account.email}
+                                        </p>
+                                        <p className="truncate">
+                                            <span className="font-semibold text-zinc-400">Pass:</span> {account.password}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    disabled={isAnyBusy}
+                                    onClick={() => handleDemoLogin(account)}
+                                    className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 via-pink-500 to-rose-500 px-3 text-xs font-bold text-white shadow-sm shadow-pink-500/25 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                                >
+                                    {isBusy ? (
+                                        <>
+                                            <Loader2 size={14} className="animate-spin" />
+                                            <span>Opening Demo...</span>
+                                        </>
+                                    ) : (
+                                        <span>Try Demo</span>
+                                    )}
+                                </button>
+                            </div>
+                        );
+                    })}
+                </div>
+            </section>
         </div>
     );
 }

@@ -5,12 +5,7 @@ import {
     RefreshCw,
     UserPlus,
     AlertCircle,
-    CheckCircle2,
-    Clock,
-    Users,
-    ChevronLeft,
-    ChevronRight,
-    ArrowUpDown
+    Users
 } from "lucide-react";
 
 import MainLayout from "../components/layout/MainLayout";
@@ -61,10 +56,10 @@ export default function ApplicationAssignments() {
     const [modalError, setModalError] = useState("");
 
     const [search, setSearch] = useState("");
-    const [pageNumber, setPageNumber] = useState(1);
-    const [pageSize, setPageSize] = useState(10);
-    const [totalRecords, setTotalRecords] = useState(0);
-    const [totalPages, setTotalPages] = useState(0);
+    const [pageNumber] = useState(1);
+    const [pageSize] = useState(10);
+    const [, setTotalRecords] = useState(0);
+    const [, setTotalPages] = useState(0);
 
     const [canAssign, setCanAssign] = useState(false);
 

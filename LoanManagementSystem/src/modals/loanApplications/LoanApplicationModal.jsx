@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Modal, Button, Input, Select, Textarea, Form } from "../../components/common";
-import { UserCheck, ShieldAlert, Sparkles } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 
 const initialForm = {
     loanTypeId: "",

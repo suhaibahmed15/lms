@@ -271,7 +271,7 @@ export default function LoanApplications() {
                             ...guarantor
                         });
                         setSuccess("Loan application and guarantor particulars submitted successfully.");
-                    } catch (gErr) {
+                    } catch {
                         setSuccess("Loan application created. Please review guarantor under Guarantors.");
                     }
                 } else if (newAppId && requiresGuarantor) {

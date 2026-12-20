@@ -73,14 +73,12 @@ const FALLBACK_LOAN_TYPES = [
 
 export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculator }) {
     const [loanTypes, setLoanTypes] = useState([]);
-    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         let isMounted = true;
 
         const fetchTypes = async () => {
             try {
-                setLoading(true);
                 const res = await getActiveLoanTypes();
                 const list = Array.isArray(res?.data)
                     ? res.data
@@ -101,8 +99,6 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
                 if (isMounted) {
                     setLoanTypes(FALLBACK_LOAN_TYPES);
                 }
-            } finally {
-                if (isMounted) setLoading(false);
             }
         };
 

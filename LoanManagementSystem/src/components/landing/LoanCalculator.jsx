@@ -3,11 +3,7 @@ import {
     Calculator,
     RotateCcw,
     ArrowRight,
-    Sparkles,
     AlertCircle,
-    CheckCircle2,
-    DollarSign,
-    Calendar,
     Percent,
     ShieldAlert
 } from "lucide-react";
@@ -71,20 +67,34 @@ const DEFAULT_LOAN_TYPES = [
 
 export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParent = null }) {
     const [loanTypes, setLoanTypes] = useState(DEFAULT_LOAN_TYPES);
-    const [loading, setLoading] = useState(true);
     const [selectedTypeId, setSelectedTypeId] = useState("");
+    const [prevParentTypeId, setPrevParentTypeId] = useState(selectedTypeFromParent?.id ?? null);
     
     // Calculator state
     const [amount, setAmount] = useState(500000);
     const [tenureMonths, setTenureMonths] = useState(24);
     const [customRate, setCustomRate] = useState(null); // null means use scheme's default rate
 
+    // Sync local state when parent selects a different loan type card
+    if ((selectedTypeFromParent?.id ?? null) !== prevParentTypeId) {
+        setPrevParentTypeId(selectedTypeFromParent?.id ?? null);
+        if (selectedTypeFromParent) {
+            setSelectedTypeId(selectedTypeFromParent.id);
+            const defaultAmt = Math.max(
+                selectedTypeFromParent.minAmount || 50000,
+                Math.min(500000, selectedTypeFromParent.maxAmount || 500000)
+            );
+            setAmount(defaultAmt);
+            setTenureMonths(Math.min(24, selectedTypeFromParent.maxTermMonths || 24));
+            setCustomRate(null);
+        }
+    }
+
     // Fetch live active loan types from API
     useEffect(() => {
         let isMounted = true;
         const fetchTypes = async () => {
             try {
-                setLoading(true);
                 const res = await getActiveLoanTypes();
                 const list = Array.isArray(res?.data)
                     ? res.data
@@ -105,31 +115,14 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
             } catch {
                 if (isMounted) {
                     setLoanTypes(DEFAULT_LOAN_TYPES);
+                    setSelectedTypeId((prev) => prev || DEFAULT_LOAN_TYPES[0].id);
                 }
-            } finally {
-                if (isMounted) setLoading(false);
             }
         };
 
         fetchTypes();
         return () => { isMounted = false; };
     }, [selectedTypeFromParent]);
-
-    // React to parent selection when user clicks "Calculate" on Loan Types cards
-    useEffect(() => {
-        if (selectedTypeFromParent) {
-            setSelectedTypeId(selectedTypeFromParent.id);
-            const defaultAmt = Math.max(
-                selectedTypeFromParent.minAmount || 50000,
-                Math.min(500000, selectedTypeFromParent.maxAmount || 500000)
-            );
-            setAmount(defaultAmt);
-            setTenureMonths(Math.min(24, selectedTypeFromParent.maxTermMonths || 24));
-            setCustomRate(null);
-        } else if (!selectedTypeId && loanTypes.length > 0) {
-            setSelectedTypeId(loanTypes[0].id);
-        }
-    }, [selectedTypeFromParent, loanTypes, selectedTypeId]);
 
     // Identify active selected loan type object
     const activeLoanType = useMemo(() => {

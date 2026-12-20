@@ -259,7 +259,7 @@ export const generateLoanAgreementPdf = (loan, schedules = [], options = {}) => 
         alternateRowStyles: {
             fillColor: [248, 250, 252]
         },
-        didDrawPage: (data) => {
+        didDrawPage: () => {
             // Footer on every page
             const str = `Page ${doc.internal.getNumberOfPages()} | LMS Capital Financing Limited — Legally Binding Loan Agreement`;
             doc.setFont("helvetica", "normal");
@@ -462,7 +462,7 @@ export const generateReportPdf = ({
         alternateRowStyles: {
             fillColor: [248, 250, 252]
         },
-        didDrawPage: (data) => {
+        didDrawPage: () => {
             const pageStr = `Page ${doc.internal.getNumberOfPages()} | LMS Capital Financing Limited — Confidential Audit Report`;
             doc.setFont("helvetica", "normal");
             doc.setFontSize(7.5);

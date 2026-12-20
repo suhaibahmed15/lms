@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Modal, Button, Input, Select, Textarea, Form } from "../../components/common";
 import { getLoanSchedule } from "../../services/loanService";
 import { generateRepaymentSchedule } from "../../services/repaymentService";
-import { AlertCircle, RefreshCw, CheckCircle2, Wallet, Calendar, ArrowRight } from "lucide-react";
+import { AlertCircle, RefreshCw, Wallet } from "lucide-react";
 
 const formatAmount = (amount) =>
     Number(amount || 0).toLocaleString("en-PK", {

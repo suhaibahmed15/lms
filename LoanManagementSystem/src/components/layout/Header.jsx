@@ -8,6 +8,7 @@ import {
     AUTH_CHANGED_EVENT,
     getCurrentUser,
     getUserId,
+    isDemoMode,
     logoutUser
 } from "../../utils/auth";
 
@@ -71,6 +72,7 @@ function Header({ user, onLogout, onMenuClick }) {
                     const stored = getCurrentUser();
 
                     if (
+                        !isDemoMode() &&
                         stored &&
                         (
                             stored.fullName !== liveUser.fullName ||
@@ -190,6 +192,17 @@ function Header({ user, onLogout, onMenuClick }) {
 
             {/* Right Section */}
             <div className="flex items-center gap-3">
+                {/* Visible Demo Mode Badge (ONLY in Demo Mode) */}
+                {isDemoMode() && (
+                    <div
+                        className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 shadow-sm"
+                        title="Viewing isolated sample data — no backend database changes are made."
+                    >
+                        <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+                        <span>Demo Mode</span>
+                        <span className="hidden sm:inline text-amber-600">· {roleName}</span>
+                    </div>
+                )}
 
                 {/* User Profile */}
                 <div className="relative" ref={profileRef}>

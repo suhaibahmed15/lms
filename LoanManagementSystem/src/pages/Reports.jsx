@@ -7,7 +7,6 @@ import {
     PieChart,
     Wallet,
     Calendar,
-    Layers,
     AlertTriangle,
     CreditCard,
     Landmark
@@ -43,7 +42,7 @@ export default function Reports() {
     const [loading, setLoading] = useState(false);
     const [exportLoading, setExportLoading] = useState(false);
     const [error, setError] = useState("");
-    const [statusFilter, setStatusFilter] = useState("");
+    const [statusFilter] = useState("");
     const [fromDate, setFromDate] = useState("");
     const [toDate, setToDate] = useState("");
 
@@ -159,7 +158,7 @@ export default function Reports() {
             columns,
             rows,
             summaryKpis,
-            fileName: `${activeTab}_report_${Date.now()}.pdf`
+            fileName: `${activeTab}_report_${new Date().toISOString().slice(0, 10)}.pdf`
         });
     };
 

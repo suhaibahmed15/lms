@@ -53,7 +53,8 @@ import { APP_ERROR_REDIRECT_EVENT } from "./services/api";
 import {
     AUTH_CHANGED_EVENT,
     isAuthenticated,
-    setAuthSession
+    setAuthSession,
+    setDemoAuthSession
 } from "./utils/auth";
 
 
@@ -98,10 +99,21 @@ function AuthPage({ onAuthChange, initialMode }) {
         navigate(safeRedirect, { replace: true });
     };
 
+    const handleDemoLoginSuccess = (demoAccount) => {
+        setDemoAuthSession(demoAccount);
+
+        if (onAuthChange) {
+            onAuthChange(true);
+        }
+
+        navigate(safeRedirect, { replace: true });
+    };
+
     return (
         <AuthSwitch
             initialSignUp={!showLogin}
             onLoginSuccess={handleLoginSuccess}
+            onDemoLoginSuccess={handleDemoLoginSuccess}
             onModeChange={(nextMode) =>
                 setShowLogin(nextMode !== "signup")
             }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Modal, Button, Textarea, Form } from "../../components/common";
-import { ShieldAlert, AlertCircle, CheckCircle2 } from "lucide-react";
+import { ShieldAlert, CheckCircle2 } from "lucide-react";
 
 export default function ApproveRejectApplicationModal({
     isOpen,

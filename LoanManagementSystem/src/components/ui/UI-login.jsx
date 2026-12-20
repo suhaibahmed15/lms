@@ -1,10 +1,9 @@
-﻿import React, { useState } from "react";
+import { useState } from "react";
 import {
     Eye,
     EyeOff,
     Mail,
-    Lock,
-    ArrowRight
+    Lock
 } from "lucide-react";
 
 /* =====================================

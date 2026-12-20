@@ -4,7 +4,7 @@ import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Loading from "../common/Loading";
 import { getMenusByUser } from "../../services/menuService";
-import { getUserId, getCurrentUser, isAuthenticated, AUTH_CHANGED_EVENT, MENUS_UPDATED_EVENT } from "../../utils/auth";
+import { getUserId, getCurrentUser, isAuthenticated, isDemoMode, AUTH_CHANGED_EVENT, MENUS_UPDATED_EVENT } from "../../utils/auth";
 
 const MainLayoutContext = createContext(false);
 
@@ -265,6 +265,19 @@ function MainLayoutShell({ children, user, onLogout }) {
                 />
 
                 <main className="flex-1 p-4 sm:p-6 lg:p-8">
+
+                    {isDemoMode() && (
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-900 shadow-sm">
+                            <div className="flex items-center gap-2 font-medium">
+                                <span className="rounded-md bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-900">
+                                    Demo Mode
+                                </span>
+                                <span>
+                                    You are exploring sample data locally. Changes never affect the real SQL Server database and reset when you sign out.
+                                </span>
+                            </div>
+                        </div>
+                    )}
 
                     {loading ? (
                         <Loading message="Loading navigation..." />

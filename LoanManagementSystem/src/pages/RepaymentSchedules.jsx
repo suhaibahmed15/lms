@@ -1,28 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-    CalendarDays,
-    Search,
     RefreshCw,
     Download,
     CreditCard,
     CheckCircle2,
     Clock,
-    AlertCircle,
     Wallet,
     DollarSign,
     Sparkles
 } from "lucide-react";
 
 import MainLayout from "../components/layout/MainLayout";
-import { Button, Select, Modal } from "../components/common";
+import { Button, Modal } from "../components/common";
 import SubmitPaymentModal from "../modals/repayments/SubmitPaymentModal";
-import LoanAgreementPreviewModal from "../modals/loans/LoanAgreementPreviewModal";
 
 import { getAllLoans, getMyLoans, getLoanSchedule } from "../services/loanService";
 import { generateRepaymentSchedule, submitRepayment } from "../services/repaymentService";
 import { getInstallmentPenaltyBreakdown } from "../services/latePaymentService";
 import { getMyRole } from "../services/roleService";
-import { getCurrentUser, getUserId } from "../utils/auth";
+import { getCurrentUser } from "../utils/auth";
 import { generateLoanAgreementPdf } from "../utils/pdfGenerator";
 
 const formatAmount = (amount) =>
@@ -42,12 +38,11 @@ const getScheduleStatusBadge = (statusKey) => {
     if (key.includes("OVERDUE") || key.includes("DEFAULT")) {
         return "bg-red-50 text-red-600 border border-red-200";
     }
-    return "bg-pink-50 text-pink-700 border border-pink-200";
+    return "bg-sky-50 text-sky-700 border border-sky-200";
 };
 
 export default function RepaymentSchedules() {
     const currentUser = getCurrentUser();
-    const currentUserId = getUserId();
 
     const [loans, setLoans] = useState([]);
     const [myLoansList, setMyLoansList] = useState([]);
@@ -61,14 +56,12 @@ export default function RepaymentSchedules() {
     const [paymentSubmitting, setPaymentSubmitting] = useState(false);
 
     const [statusFilter, setStatusFilter] = useState("all");
-    const [searchLoan, setSearchLoan] = useState("");
 
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const [modalError, setModalError] = useState("");
 
     const [isPayModalOpen, setIsPayModalOpen] = useState(false);
-    const [isAgreementPreviewOpen, setIsAgreementPreviewOpen] = useState(false);
     const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
     const [breakdownData, setBreakdownData] = useState(null);
     const [breakdownLoading, setBreakdownLoading] = useState(false);
@@ -146,13 +139,6 @@ export default function RepaymentSchedules() {
     }, [selectedLoanId, fetchSchedule]);
 
     const selectedLoan = loans.find((l) => String(l.id) === String(selectedLoanId));
-
-    // Check if the selected loan belongs to the logged in user
-    const isMyLoan = Boolean(
-        selectedLoan &&
-        (String(selectedLoan.borrowerId || selectedLoan.customerId) === String(currentUserId) ||
-            myLoansList.some((ml) => String(ml.id) === String(selectedLoan.id)))
-    );
 
     // Generate schedule if empty
     const handleGenerateSchedule = async () => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { UserRound, RefreshCw, ShieldCheck } from "lucide-react";
+import { UserRound, RefreshCw } from "lucide-react";
 
 import MainLayout from "../components/layout/MainLayout";
 import UserMenuTable from "../modals/userMenus/UserMenuTable";

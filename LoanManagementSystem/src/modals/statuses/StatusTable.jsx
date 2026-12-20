@@ -1,6 +1,5 @@
-﻿import {
+import {
     Plus,
-    Search,
     RefreshCw,
     Edit3,
     Trash2,

@@ -1,5 +1,6 @@
 import axios from "axios";
-import { logoutUser } from "../utils/auth";
+import { isDemoMode, logoutUser } from "../utils/auth";
+import { handleDemoRequest } from "../demo/demoApiHandler";
 
 export const APP_ERROR_REDIRECT_EVENT = "lms-app-error-redirect";
 
@@ -12,6 +13,13 @@ const api = axios.create({
 
 api.interceptors.request.use(
     (config) => {
+        // In Demo Mode, completely intercept every request locally via custom adapter.
+        // Zero HTTP requests leave the browser and no real JWT token is attached.
+        if (isDemoMode()) {
+            config.adapter = () => handleDemoRequest(config);
+            return config;
+        }
+
         const token = localStorage.getItem("token");
 
         if (token) {
@@ -48,6 +56,11 @@ const PUBLIC_PATHS = [
 api.interceptors.response.use(
     (response) => response,
     (error) => {
+        // Never trigger real-mode session expiry redirects while exploring Demo Mode
+        if (isDemoMode()) {
+            return Promise.reject(error);
+        }
+
         const status = error.response?.status;
         const url = error.config?.url || "";
         const isAuthEndpoint =

@@ -1,26 +1,18 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
-    ShieldCheck,
     Menu,
     X,
     ArrowRight,
     LogIn,
-    UserCheck,
-    LayoutDashboard,
-    Calculator,
-    Layers,
-    HelpCircle,
-    PhoneCall
+    LayoutDashboard
 } from "lucide-react";
-import { isAuthenticated, getCurrentUser, logoutUser } from "../../utils/auth";
+import { isAuthenticated } from "../../utils/auth";
 
 export default function LandingNavbar({ onOpenApplyModal }) {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(() => isAuthenticated());
-    const currentUser = getCurrentUser();
-    const navigate = useNavigate();
 
     useEffect(() => {
         const handleScroll = () => {

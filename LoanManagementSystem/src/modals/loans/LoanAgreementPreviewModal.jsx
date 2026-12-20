@@ -4,7 +4,7 @@ import { getLoanSchedule } from "../../services/loanService";
 import { getAllLoanApplications } from "../../services/loanApplicationService";
 import { getAllUsers } from "../../services/userService";
 import { generateLoanAgreementPdf } from "../../utils/pdfGenerator";
-import { Download, Printer, CheckCircle, ShieldCheck, Building2, Calendar, FileText, User } from "lucide-react";
+import { Download, Printer, CheckCircle, ShieldCheck, Building2, Calendar, User } from "lucide-react";
 
 const formatCurrency = (amt) =>
     Number(amt || 0).toLocaleString("en-PK", {
@@ -20,6 +20,7 @@ export default function LoanAgreementPreviewModal({
     const [schedule, setSchedule] = useState([]);
     const [loading, setLoading] = useState(false);
     const [downloading, setDownloading] = useState(false);
+    const [fallbackDate] = useState(() => new Date().toISOString());
     const [officerName, setOfficerName] = useState(
         loan?.assignedOfficerName ||
         loan?.officerName ||
@@ -105,7 +106,7 @@ export default function LoanAgreementPreviewModal({
 
     const sanctionDate = loan.disbursedAt
         ? new Date(loan.disbursedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
-        : new Date(loan.createdAt || Date.now()).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+        : new Date(loan.createdAt || fallbackDate).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
     const handleDownload = () => {
         try {

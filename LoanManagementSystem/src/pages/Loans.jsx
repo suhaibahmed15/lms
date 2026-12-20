@@ -5,10 +5,9 @@ import LoanDetailsModal from "../modals/loans/LoanDetailsModal";
 import LoanScheduleModal from "../modals/loans/LoanScheduleModal";
 import LoanRepaymentsModal from "../modals/loans/LoanRepaymentsModal";
 import LoanAgreementPreviewModal from "../modals/loans/LoanAgreementPreviewModal";
-import { getAllLoans, getMyLoans, getLoanSchedule } from "../services/loanService";
+import { getAllLoans, getMyLoans } from "../services/loanService";
 import { getMyRole } from "../services/roleService";
 import { getCurrentUser } from "../utils/auth";
-import { generateLoanAgreementPdf } from "../utils/pdfGenerator";
 
 export default function Loans() {
     const user = getCurrentUser();

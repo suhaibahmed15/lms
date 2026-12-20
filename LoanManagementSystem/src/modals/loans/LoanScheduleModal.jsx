@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Modal, Button } from "../../components/common";
 import { getLoanSchedule } from "../../services/loanService";
 import { generateRepaymentSchedule } from "../../services/repaymentService";
 import LoanAgreementPreviewModal from "./LoanAgreementPreviewModal";
-import { generateLoanAgreementPdf } from "../../utils/pdfGenerator";
-import { FileDown, Eye } from "lucide-react";
+import { Eye } from "lucide-react";
 
 const formatAmount = (amount) =>
     Number(amount || 0).toLocaleString("en-PK", {
@@ -23,7 +22,7 @@ const getScheduleStatusBadge = (statusKey) => {
     if (key.includes("OVERDUE") || key.includes("DEFAULT")) {
         return "bg-red-50 text-red-600 border border-red-200";
     }
-    return "bg-pink-50 text-pink-700 border border-pink-200";
+    return "bg-sky-50 text-sky-700 border border-sky-200";
 };
 
 export default function LoanScheduleModal({
@@ -37,7 +36,8 @@ export default function LoanScheduleModal({
     const [error, setError] = useState("");
     const [showPreview, setShowPreview] = useState(false);
 
-    const loadSchedule = async () => {
+    const loadSchedule = useCallback(async () => {
+        if (!loan?.id) return;
         try {
             setLoading(true);
             setError("");
@@ -49,7 +49,7 @@ export default function LoanScheduleModal({
         } finally {
             setLoading(false);
         }
-    };
+    }, [loan]);
 
     useEffect(() => {
         if (isOpen && loan) {
@@ -57,7 +57,7 @@ export default function LoanScheduleModal({
         } else {
             setSchedule([]);
         }
-    }, [isOpen, loan]);
+    }, [isOpen, loan, loadSchedule]);
 
     const handleGenerate = async () => {
         if (!loan?.id) return;
@@ -75,14 +75,6 @@ export default function LoanScheduleModal({
         } finally {
             setGenerating(false);
         }
-    };
-
-    const handleDownloadAgreement = () => {
-        if (!loan) return;
-        const officer = loan?.assignedOfficerName || loan?.officerName || loan?.assignedToUserName || "Ayesha Fatima";
-        generateLoanAgreementPdf(loan, schedule, {
-            officerName: officer
-        });
     };
 
     if (!isOpen) return null;

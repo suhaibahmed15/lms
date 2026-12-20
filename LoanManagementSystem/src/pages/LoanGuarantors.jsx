@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import MainLayout from "../components/layout/MainLayout";
@@ -61,18 +61,6 @@ function LoanGuarantors() {
         hasPermission("LOAN_APPLICATION_REVIEW") &&
         ["ADMIN", "MANAGER", "OFFICER", "LOAN_OFFICER"].includes(roleKey);
 
-    useEffect(() => {
-        loadInitialData();
-    }, []);
-
-    useEffect(() => {
-        if (selectedApplicationId && canView) {
-            loadGuarantors(selectedApplicationId);
-        } else {
-            setGuarantors([]);
-        }
-    }, [selectedApplicationId, canView]);
-
     const getErrorMessage = (err) => {
         return (
             err.response?.data?.message ||
@@ -82,7 +70,7 @@ function LoanGuarantors() {
         );
     };
 
-    const loadInitialData = async () => {
+    const loadInitialData = useCallback(async () => {
         setLoading(true);
         setError("");
 
@@ -156,9 +144,9 @@ function LoanGuarantors() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [userId, urlAppId, autoOpen]);
 
-    const loadGuarantors = async (applicationId) => {
+    const loadGuarantors = useCallback(async (applicationId) => {
         setTableLoading(true);
         setError("");
 
@@ -176,7 +164,19 @@ function LoanGuarantors() {
         } finally {
             setTableLoading(false);
         }
-    };
+    }, []);
+
+    useEffect(() => {
+        loadInitialData();
+    }, [loadInitialData]);
+
+    useEffect(() => {
+        if (selectedApplicationId && canView) {
+            loadGuarantors(selectedApplicationId);
+        } else {
+            setGuarantors([]);
+        }
+    }, [selectedApplicationId, canView, loadGuarantors]);
 
     const openAddModal = () => {
         setSelectedGuarantor(null);

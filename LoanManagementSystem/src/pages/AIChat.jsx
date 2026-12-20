@@ -12,7 +12,6 @@ import {
     Sparkles,
     User,
     AlertCircle,
-    RefreshCw,
     Clock
 } from "lucide-react";
 
@@ -25,6 +24,7 @@ import {
     sendAIMessage,
     deleteAIConversation
 } from "../services/aiChatService";
+import { isDemoMode } from "../utils/auth";
 
 const suggestions = [
     "What is the loan repayment policy?",
@@ -503,11 +503,21 @@ export default function AIChat() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 rounded-full bg-green-50 px-3 py-1.5 text-xs font-medium text-green-700 dark:bg-green-950/40 dark:text-green-400">
-                        <span className="h-2 w-2 rounded-full bg-green-500" />
-                        Online
+                    <div className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${
+                        isDemoMode()
+                            ? "bg-amber-50 text-amber-800 border border-amber-200"
+                            : "bg-green-50 text-green-700 dark:bg-green-950/40 dark:text-green-400"
+                    }`}>
+                        <span className={`h-2 w-2 rounded-full ${isDemoMode() ? "bg-amber-500" : "bg-green-500"}`} />
+                        {isDemoMode() ? "Demo Preview" : "Online"}
                     </div>
                 </header>
+
+                {isDemoMode() && (
+                    <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900 sm:px-6">
+                        <strong>Demo Preview:</strong> Live RAG AI Chat (Qdrant + Groq + SQL Server) requires real authenticated login. Responses below are generated locally from sample demo data with zero backend requests.
+                    </div>
+                )}
 
                 {/* Messages Area */}
                 <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
