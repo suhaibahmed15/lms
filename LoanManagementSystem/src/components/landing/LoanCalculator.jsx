@@ -204,7 +204,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
     };
 
     return (
-        <section id="calculator" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-pink-100 text-zinc-900">
+        <section id="calculator" className="relative py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-pink-100 text-zinc-900">
             {/* Ambient background glows */}
             <div className="pointer-events-none absolute top-10 left-1/4 h-96 w-96 rounded-full bg-pink-200/30 blur-3xl" />
             <div className="pointer-events-none absolute bottom-10 right-1/4 h-96 w-96 rounded-full bg-pink-200/25 blur-3xl" />
@@ -262,7 +262,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 <label className="text-xs font-bold uppercase tracking-wider text-zinc-700">
                                     Desired Loan Amount (PKR)
                                 </label>
-                                <div className="flex items-center gap-1 rounded-xl border border-pink-200 bg-pink-50/60 px-3 py-1.5 font-mono text-sm font-bold text-pink-600 shadow-sm">
+                                <div className="flex min-w-0 items-center gap-1 rounded-xl border border-pink-200 bg-pink-50/60 px-2 py-1.5 font-mono text-sm font-bold text-pink-600 shadow-sm sm:px-3">
                                     <span className="text-xs text-zinc-500">PKR</span>
                                     <input
                                         type="number"
@@ -274,7 +274,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                             const v = Number(e.target.value);
                                             setAmount(v);
                                         }}
-                                        className="w-32 bg-transparent text-right font-mono font-bold text-pink-600 focus:outline-none"
+                                        className="w-24 max-w-[55vw] bg-transparent text-right font-mono font-bold text-pink-600 focus:outline-none sm:w-32"
                                     />
                                 </div>
                             </div>
@@ -301,7 +301,7 @@ export default function LoanCalculator({ onOpenApplyModal, selectedTypeFromParen
                                 <label className="text-xs font-bold uppercase tracking-wider text-zinc-700">
                                     Loan Tenure / Duration
                                 </label>
-                                <div className="flex items-center gap-1 rounded-xl border border-pink-200 bg-pink-50/60 px-3 py-1.5 font-mono text-sm font-bold text-zinc-900 shadow-sm">
+                                <div className="flex min-w-0 items-center gap-1 rounded-xl border border-pink-200 bg-pink-50/60 px-2 py-1.5 font-mono text-sm font-bold text-zinc-900 shadow-sm sm:px-3">
                                     <input
                                         type="number"
                                         min={minTenure}

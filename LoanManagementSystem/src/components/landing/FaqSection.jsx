@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 
 export default function FaqSection() {
@@ -36,7 +36,7 @@ export default function FaqSection() {
     };
 
     return (
-        <section id="faq" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-pink-100 text-zinc-900">
+        <section id="faq" className="relative py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] border-t border-pink-100 text-zinc-900">
             <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Header */}

@@ -137,7 +137,7 @@ export default function LoanTypesSection({ onOpenApplyModal, onSelectForCalculat
     };
 
     return (
-        <section id="loan-types" className="relative py-24 bg-white border-t border-pink-100 text-zinc-900">
+        <section id="loan-types" className="relative py-14 sm:py-20 lg:py-24 bg-white border-t border-pink-100 text-zinc-900">
             {/* Background accent light */}
             <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[900px] rounded-full bg-[radial-gradient(circle_at_center,rgba(244,114,182,0.12),transparent_70%)] blur-3xl" />
 

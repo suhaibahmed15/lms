@@ -1,4 +1,4 @@
-﻿import {
+import {
     Compass,
     Calculator,
     UserCheck,
@@ -35,7 +35,7 @@ export default function HowItWorks() {
     ];
 
     return (
-        <section id="how-it-works" className="relative py-24 bg-gradient-to-b from-[#f0f9ff] via-pink-50/25 to-[#ffffff] border-t border-pink-100 text-zinc-900">
+        <section id="how-it-works" className="relative py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#f0f9ff] via-pink-50/25 to-[#ffffff] border-t border-pink-100 text-zinc-900">
             {/* Ambient subtle glow */}
             <div className="pointer-events-none absolute top-12 right-10 h-72 w-72 rounded-full bg-pink-200/30 blur-3xl" />
 

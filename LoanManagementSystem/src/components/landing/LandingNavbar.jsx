@@ -77,7 +77,7 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                     </a>
 
                     {/* Desktop Navigation Links */}
-                    <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+                    <nav className="hidden xl:flex items-center gap-1.5 xl:gap-2">
                         {navLinks.map((link) => (
                             <a
                                 key={link.label}
@@ -91,7 +91,7 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                     </nav>
 
                     {/* Desktop Action CTAs */}
-                    <div className="hidden md:flex items-center gap-3">
+                    <div className="hidden xl:flex items-center gap-3">
                         {isLoggedIn ? (
                             <>
                                 <Link
@@ -130,7 +130,7 @@ export default function LandingNavbar({ onOpenApplyModal }) {
                     </div>
 
                     {/* Mobile Hamburger Button */}
-                    <div className="flex md:hidden items-center gap-2">
+                    <div className="flex xl:hidden items-center gap-2">
                         <button
                             onClick={() => onOpenApplyModal()}
                             className="rounded-lg bg-pink-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
@@ -150,7 +150,7 @@ export default function LandingNavbar({ onOpenApplyModal }) {
 
             {/* Mobile Drawer */}
             {mobileMenuOpen && (
-                <div className="md:hidden border-b border-pink-100 bg-white/95 backdrop-blur-xl animate-in slide-in-from-top-4 duration-200 shadow-xl">
+                <div className="xl:hidden border-b border-pink-100 bg-white/95 backdrop-blur-xl animate-in slide-in-from-top-4 duration-200 shadow-xl">
                     <div className="px-4 pt-3 pb-6 space-y-2">
                         {navLinks.map((link) => (
                             <a

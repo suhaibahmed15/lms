@@ -20,7 +20,7 @@ export default function LandingHero({ onOpenApplyModal }) {
     return (
         <section
             id="hero"
-            className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] text-zinc-900"
+            className="relative overflow-hidden bg-gradient-to-b from-[#f0f9ff] via-[#ffffff] to-[#f8fafc] pt-28 pb-14 text-zinc-900 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-28"
         >
             {/* Background glowing sky blue orbs */}
             <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[550px] w-[850px] rounded-full bg-[radial-gradient(circle_at_center,rgba(244,114,182,0.22),transparent_70%)] blur-3xl" />
@@ -31,20 +31,20 @@ export default function LandingHero({ onOpenApplyModal }) {
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(244,114,182,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(244,114,182,0.06)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_70%,transparent_100%)]" />
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
                     
                     {/* Left Column: Hero Text & CTAs */}
                     <div className="lg:col-span-7 text-center lg:text-left space-y-7">
                         
                         {/* Eyebrow badge */}
-                        <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100/70 px-3.5 py-1.5 text-xs font-bold text-pink-700 shadow-sm backdrop-blur-sm">
+                        <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-pink-200 bg-pink-100/70 px-3.5 py-1.5 text-[11px] font-bold text-pink-700 shadow-sm backdrop-blur-sm sm:text-xs">
                             <Sparkles size={14} className="text-pink-600" />
                             <span>Institutional Banking & Credit Management</span>
                         </div>
 
                         {/* Main Headline */}
-                        <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black text-zinc-900 tracking-tight leading-[1.12]">
-                            Make Your Financial Goals <br className="hidden sm:inline" />
+                        <h1 className="text-3xl font-black leading-[1.12] tracking-tight text-zinc-900 sm:text-5xl xl:text-6xl">
+                            Make Your Financial Goals <br className="hidden lg:inline" />
                             <span className="bg-gradient-to-r from-pink-600 via-blue-600 to-pink-500 bg-clip-text text-transparent">
                                 a Reality.
                             </span>
@@ -76,7 +76,7 @@ export default function LandingHero({ onOpenApplyModal }) {
                         </div>
 
                         {/* Key Trust Pillars */}
-                        <div className="pt-6 border-t border-pink-100 grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
+                        <div className="grid grid-cols-1 gap-4 border-t border-pink-100 pt-6 text-left sm:grid-cols-2 lg:grid-cols-3">
                             <div className="flex items-center gap-2.5">
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-100/80 text-pink-600 border border-pink-200">
                                     <CheckCircle2 size={16} />
@@ -97,7 +97,7 @@ export default function LandingHero({ onOpenApplyModal }) {
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-2.5 col-span-2 sm:col-span-1">
+                            <div className="flex items-center gap-2.5">
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-100/80 text-pink-600 border border-pink-200">
                                     <Clock size={16} />
                                 </div>
@@ -112,7 +112,7 @@ export default function LandingHero({ onOpenApplyModal }) {
 
                     {/* Right Column: Visual Fintech Preview Card */}
                     <div className="lg:col-span-5 relative">
-                        <div className="relative mx-auto max-w-md rounded-3xl border border-pink-200/90 bg-white/95 p-6 sm:p-7 shadow-2xl shadow-pink-500/10 backdrop-blur-xl">
+                        <div className="relative mx-auto w-full max-w-md rounded-3xl border border-pink-200/90 bg-white/95 p-4 shadow-2xl shadow-pink-500/10 backdrop-blur-xl sm:p-7">
                             
                             {/* Card Header */}
                             <div className="flex items-center justify-between border-b border-pink-100 pb-4 mb-5">

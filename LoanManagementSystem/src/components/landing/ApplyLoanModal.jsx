@@ -38,7 +38,7 @@ export default function ApplyLoanModal({ isOpen, onClose, selectedLoanType = nul
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-3 sm:p-6"
             role="dialog"
             aria-modal="true"
         >
@@ -50,7 +50,7 @@ export default function ApplyLoanModal({ isOpen, onClose, selectedLoanType = nul
 
             {/* Modal Dialog Card */}
             <div
-                className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-pink-200/90 bg-white p-6 sm:p-8 text-left shadow-2xl shadow-pink-500/10 backdrop-blur-xl transition-all animate-in zoom-in-95 duration-200 text-zinc-900"
+                className="relative my-auto w-full max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-3xl border border-pink-200/90 bg-white p-5 sm:p-8 text-left shadow-2xl shadow-pink-500/10 backdrop-blur-xl transition-all animate-in zoom-in-95 duration-200 text-zinc-900"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Decorative background glow */}
